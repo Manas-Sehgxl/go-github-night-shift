@@ -397,18 +397,20 @@ type Discussion struct {
 	DiscussionCategory *DiscussionCategory `json:"category,omitempty"`
 	AnswerHTMLURL      *string             `json:"answer_html_url,omitempty"`
 	AnswerChosenAt     *Timestamp          `json:"answer_chosen_at,omitempty"`
-	AnswerChosenBy     *string             `json:"answer_chosen_by,omitempty"`
-	HTMLURL            *string             `json:"html_url,omitempty"`
-	ID                 *int64              `json:"id,omitempty"`
-	NodeID             *string             `json:"node_id,omitempty"`
-	Number             *int                `json:"number,omitempty"`
-	Title              *string             `json:"title,omitempty"`
-	User               *User               `json:"user,omitempty"`
-	State              *string             `json:"state,omitempty"`
-	Locked             *bool               `json:"locked,omitempty"`
-	Comments           *int                `json:"comments,omitempty"`
-	CreatedAt          *Timestamp          `json:"created_at,omitempty"`
-	UpdatedAt          *Timestamp          `json:"updated_at,omitempty"`
+	// AnswerChosenBy holds the login of the user who chose the answer.
+	// Use GetAnswerChosenByUser to access the full user from a webhook payload.
+	AnswerChosenBy *string    `json:"answer_chosen_by,omitempty"`
+	HTMLURL        *string    `json:"html_url,omitempty"`
+	ID             *int64     `json:"id,omitempty"`
+	NodeID         *string    `json:"node_id,omitempty"`
+	Number         *int       `json:"number,omitempty"`
+	Title          *string    `json:"title,omitempty"`
+	User           *User      `json:"user,omitempty"`
+	State          *string    `json:"state,omitempty"`
+	Locked         *bool      `json:"locked,omitempty"`
+	Comments       *int       `json:"comments,omitempty"`
+	CreatedAt      *Timestamp `json:"created_at,omitempty"`
+	UpdatedAt      *Timestamp `json:"updated_at,omitempty"`
 	// AuthorAssociation is the discussion author's relationship to the repository.
 	// Possible values are "COLLABORATOR", "CONTRIBUTOR", "FIRST_TIMER", "FIRST_TIME_CONTRIBUTOR", "MEMBER", "OWNER", or "NONE".
 	//
@@ -418,6 +420,61 @@ type Discussion struct {
 	AuthorAssociation *string `json:"author_association,omitempty"`
 	ActiveLockReason  *string `json:"active_lock_reason,omitempty"`
 	Body              *string `json:"body,omitempty"`
+
+	answerChosenByUser *User
+}
+
+// GetAnswerChosenByUser returns the user who chose the answer, or nil if the
+// payload did not include a user object.
+func (d *Discussion) GetAnswerChosenByUser() *User {
+	if d == nil {
+		return nil
+	}
+	return d.answerChosenByUser
+}
+
+// UnmarshalJSON decodes a discussion with a nullable answer chooser user object.
+// It also accepts a login string for compatibility with earlier versions.
+func (d *Discussion) UnmarshalJSON(data []byte) error {
+	type discussion Discussion
+	decoded := struct {
+		*discussion
+		AnswerChosenBy json.RawMessage `json:"answer_chosen_by"`
+	}{discussion: (*discussion)(d)}
+	if err := json.Unmarshal(data, &decoded); err != nil {
+		return err
+	}
+	if len(decoded.AnswerChosenBy) == 0 {
+		return nil
+	}
+	if decoded.AnswerChosenBy[0] == '{' {
+		var user User
+		if err := json.Unmarshal(decoded.AnswerChosenBy, &user); err != nil {
+			return err
+		}
+		d.answerChosenByUser = &user
+		d.AnswerChosenBy = user.Login
+		return nil
+	}
+	var login *string
+	if err := json.Unmarshal(decoded.AnswerChosenBy, &login); err != nil {
+		return err
+	}
+	d.AnswerChosenBy = login
+	d.answerChosenByUser = nil
+	return nil
+}
+
+// MarshalJSON encodes the answer chooser as a user object when available.
+func (d Discussion) MarshalJSON() ([]byte, error) {
+	type discussion Discussion
+	if d.answerChosenByUser == nil {
+		return json.Marshal(discussion(d))
+	}
+	return json.Marshal(struct {
+		discussion
+		AnswerChosenBy *User `json:"answer_chosen_by"`
+	}{discussion: discussion(d), AnswerChosenBy: d.answerChosenByUser})
 }
 
 // DiscussionCategory represents a discussion category in a GitHub DiscussionEvent.
