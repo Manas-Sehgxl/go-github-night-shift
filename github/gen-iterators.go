@@ -684,6 +684,7 @@ import (
 // {{.IterMethod}} returns an iterator that paginates through all results of {{.MethodName}}.
 func ({{.RecvVar}} *{{.RecvType}}) {{.IterMethod}}({{.Args}}) iter.Seq2[{{.ReturnType}}, error] {
 	return func(yield func({{.ReturnType}}, error) bool) {
+		{{.OptsName}} := {{.OptsName}} // Keep pagination state local to this traversal.
 		{{if .OptsIsPtr -}}
 		// Create a copy of opts to avoid mutating the caller's struct
 		if {{.OptsName}} == nil {

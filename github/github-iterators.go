@@ -17,6 +17,7 @@ import (
 // ListArtifactsIter returns an iterator that paginates through all results of ListArtifacts.
 func (s *ActionsService) ListArtifactsIter(ctx context.Context, owner string, repo string, opts *ListArtifactsOptions) iter.Seq2[*Artifact, error] {
 	return func(yield func(*Artifact, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListArtifactsOptions{}
@@ -52,6 +53,7 @@ func (s *ActionsService) ListArtifactsIter(ctx context.Context, owner string, re
 // ListCacheUsageByRepoForOrgIter returns an iterator that paginates through all results of ListCacheUsageByRepoForOrg.
 func (s *ActionsService) ListCacheUsageByRepoForOrgIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*ActionsCacheUsage, error] {
 	return func(yield func(*ActionsCacheUsage, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -87,6 +89,7 @@ func (s *ActionsService) ListCacheUsageByRepoForOrgIter(ctx context.Context, org
 // ListCachesIter returns an iterator that paginates through all results of ListCaches.
 func (s *ActionsService) ListCachesIter(ctx context.Context, owner string, repo string, opts *ActionsCacheListOptions) iter.Seq2[*ActionsCache, error] {
 	return func(yield func(*ActionsCache, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ActionsCacheListOptions{}
@@ -122,6 +125,7 @@ func (s *ActionsService) ListCachesIter(ctx context.Context, owner string, repo 
 // ListConcurrencyGroupsIter returns an iterator that paginates through all results of ListConcurrencyGroups.
 func (s *ActionsService) ListConcurrencyGroupsIter(ctx context.Context, owner string, repo string, opts *ListCursorOptions) iter.Seq2[*ConcurrencyGroup, error] {
 	return func(yield func(*ConcurrencyGroup, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListCursorOptions{}
@@ -157,6 +161,7 @@ func (s *ActionsService) ListConcurrencyGroupsIter(ctx context.Context, owner st
 // ListEnabledOrgsInEnterpriseIter returns an iterator that paginates through all results of ListEnabledOrgsInEnterprise.
 func (s *ActionsService) ListEnabledOrgsInEnterpriseIter(ctx context.Context, owner string, opts *ListOptions) iter.Seq2[*Organization, error] {
 	return func(yield func(*Organization, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -192,6 +197,7 @@ func (s *ActionsService) ListEnabledOrgsInEnterpriseIter(ctx context.Context, ow
 // ListEnabledReposInOrgIter returns an iterator that paginates through all results of ListEnabledReposInOrg.
 func (s *ActionsService) ListEnabledReposInOrgIter(ctx context.Context, owner string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -227,6 +233,7 @@ func (s *ActionsService) ListEnabledReposInOrgIter(ctx context.Context, owner st
 // ListEnvSecretsIter returns an iterator that paginates through all results of ListEnvSecrets.
 func (s *ActionsService) ListEnvSecretsIter(ctx context.Context, owner string, repo string, env string, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -262,6 +269,7 @@ func (s *ActionsService) ListEnvSecretsIter(ctx context.Context, owner string, r
 // ListEnvVariablesIter returns an iterator that paginates through all results of ListEnvVariables.
 func (s *ActionsService) ListEnvVariablesIter(ctx context.Context, owner string, repo string, env string, opts *ListOptions) iter.Seq2[*ActionsVariable, error] {
 	return func(yield func(*ActionsVariable, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -297,6 +305,7 @@ func (s *ActionsService) ListEnvVariablesIter(ctx context.Context, owner string,
 // ListHostedRunnersIter returns an iterator that paginates through all results of ListHostedRunners.
 func (s *ActionsService) ListHostedRunnersIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*HostedRunner, error] {
 	return func(yield func(*HostedRunner, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -332,6 +341,7 @@ func (s *ActionsService) ListHostedRunnersIter(ctx context.Context, org string, 
 // ListOrgSecretsIter returns an iterator that paginates through all results of ListOrgSecrets.
 func (s *ActionsService) ListOrgSecretsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -367,6 +377,7 @@ func (s *ActionsService) ListOrgSecretsIter(ctx context.Context, org string, opt
 // ListOrgVariablesIter returns an iterator that paginates through all results of ListOrgVariables.
 func (s *ActionsService) ListOrgVariablesIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*ActionsVariable, error] {
 	return func(yield func(*ActionsVariable, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -402,6 +413,7 @@ func (s *ActionsService) ListOrgVariablesIter(ctx context.Context, org string, o
 // ListOrganizationPoliciesIter returns an iterator that paginates through all results of ListOrganizationPolicies.
 func (s *ActionsService) ListOrganizationPoliciesIter(ctx context.Context, org string, opts *ActionsPolicyListOptions) iter.Seq2[*ActionsPolicy, error] {
 	return func(yield func(*ActionsPolicy, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ActionsPolicyListOptions{}
@@ -437,6 +449,7 @@ func (s *ActionsService) ListOrganizationPoliciesIter(ctx context.Context, org s
 // ListOrganizationRunnerGroupsIter returns an iterator that paginates through all results of ListOrganizationRunnerGroups.
 func (s *ActionsService) ListOrganizationRunnerGroupsIter(ctx context.Context, org string, opts *ListOrgRunnerGroupOptions) iter.Seq2[*RunnerGroup, error] {
 	return func(yield func(*RunnerGroup, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOrgRunnerGroupOptions{}
@@ -472,6 +485,7 @@ func (s *ActionsService) ListOrganizationRunnerGroupsIter(ctx context.Context, o
 // ListOrganizationRunnersIter returns an iterator that paginates through all results of ListOrganizationRunners.
 func (s *ActionsService) ListOrganizationRunnersIter(ctx context.Context, org string, opts *ListRunnersOptions) iter.Seq2[*Runner, error] {
 	return func(yield func(*Runner, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListRunnersOptions{}
@@ -507,6 +521,7 @@ func (s *ActionsService) ListOrganizationRunnersIter(ctx context.Context, org st
 // ListRepoOrgSecretsIter returns an iterator that paginates through all results of ListRepoOrgSecrets.
 func (s *ActionsService) ListRepoOrgSecretsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -542,6 +557,7 @@ func (s *ActionsService) ListRepoOrgSecretsIter(ctx context.Context, owner strin
 // ListRepoOrgVariablesIter returns an iterator that paginates through all results of ListRepoOrgVariables.
 func (s *ActionsService) ListRepoOrgVariablesIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*ActionsVariable, error] {
 	return func(yield func(*ActionsVariable, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -577,6 +593,7 @@ func (s *ActionsService) ListRepoOrgVariablesIter(ctx context.Context, owner str
 // ListRepoSecretsIter returns an iterator that paginates through all results of ListRepoSecrets.
 func (s *ActionsService) ListRepoSecretsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -612,6 +629,7 @@ func (s *ActionsService) ListRepoSecretsIter(ctx context.Context, owner string, 
 // ListRepoVariablesIter returns an iterator that paginates through all results of ListRepoVariables.
 func (s *ActionsService) ListRepoVariablesIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*ActionsVariable, error] {
 	return func(yield func(*ActionsVariable, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -647,6 +665,7 @@ func (s *ActionsService) ListRepoVariablesIter(ctx context.Context, owner string
 // ListRepositoriesSelfHostedRunnersAllowedInOrganizationIter returns an iterator that paginates through all results of ListRepositoriesSelfHostedRunnersAllowedInOrganization.
 func (s *ActionsService) ListRepositoriesSelfHostedRunnersAllowedInOrganizationIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -682,6 +701,7 @@ func (s *ActionsService) ListRepositoriesSelfHostedRunnersAllowedInOrganizationI
 // ListRepositoryAccessRunnerGroupIter returns an iterator that paginates through all results of ListRepositoryAccessRunnerGroup.
 func (s *ActionsService) ListRepositoryAccessRunnerGroupIter(ctx context.Context, org string, groupID int64, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -717,6 +737,7 @@ func (s *ActionsService) ListRepositoryAccessRunnerGroupIter(ctx context.Context
 // ListRepositoryPoliciesIter returns an iterator that paginates through all results of ListRepositoryPolicies.
 func (s *ActionsService) ListRepositoryPoliciesIter(ctx context.Context, owner string, repo string, opts *ActionsPolicyListOptions) iter.Seq2[*ActionsPolicy, error] {
 	return func(yield func(*ActionsPolicy, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ActionsPolicyListOptions{}
@@ -752,6 +773,7 @@ func (s *ActionsService) ListRepositoryPoliciesIter(ctx context.Context, owner s
 // ListRepositoryWorkflowRunsIter returns an iterator that paginates through all results of ListRepositoryWorkflowRuns.
 func (s *ActionsService) ListRepositoryWorkflowRunsIter(ctx context.Context, owner string, repo string, opts *ListWorkflowRunsOptions) iter.Seq2[*WorkflowRun, error] {
 	return func(yield func(*WorkflowRun, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListWorkflowRunsOptions{}
@@ -787,6 +809,7 @@ func (s *ActionsService) ListRepositoryWorkflowRunsIter(ctx context.Context, own
 // ListRunnerGroupHostedRunnersIter returns an iterator that paginates through all results of ListRunnerGroupHostedRunners.
 func (s *ActionsService) ListRunnerGroupHostedRunnersIter(ctx context.Context, org string, groupID int64, opts *ListOptions) iter.Seq2[*HostedRunner, error] {
 	return func(yield func(*HostedRunner, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -822,6 +845,7 @@ func (s *ActionsService) ListRunnerGroupHostedRunnersIter(ctx context.Context, o
 // ListRunnerGroupRunnersIter returns an iterator that paginates through all results of ListRunnerGroupRunners.
 func (s *ActionsService) ListRunnerGroupRunnersIter(ctx context.Context, org string, groupID int64, opts *ListOptions) iter.Seq2[*Runner, error] {
 	return func(yield func(*Runner, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -857,6 +881,7 @@ func (s *ActionsService) ListRunnerGroupRunnersIter(ctx context.Context, org str
 // ListRunnersIter returns an iterator that paginates through all results of ListRunners.
 func (s *ActionsService) ListRunnersIter(ctx context.Context, owner string, repo string, opts *ListRunnersOptions) iter.Seq2[*Runner, error] {
 	return func(yield func(*Runner, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListRunnersOptions{}
@@ -892,6 +917,7 @@ func (s *ActionsService) ListRunnersIter(ctx context.Context, owner string, repo
 // ListSelectedReposForOrgSecretIter returns an iterator that paginates through all results of ListSelectedReposForOrgSecret.
 func (s *ActionsService) ListSelectedReposForOrgSecretIter(ctx context.Context, org string, name string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -927,6 +953,7 @@ func (s *ActionsService) ListSelectedReposForOrgSecretIter(ctx context.Context, 
 // ListSelectedReposForOrgVariableIter returns an iterator that paginates through all results of ListSelectedReposForOrgVariable.
 func (s *ActionsService) ListSelectedReposForOrgVariableIter(ctx context.Context, org string, name string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -962,6 +989,7 @@ func (s *ActionsService) ListSelectedReposForOrgVariableIter(ctx context.Context
 // ListWorkflowJobsIter returns an iterator that paginates through all results of ListWorkflowJobs.
 func (s *ActionsService) ListWorkflowJobsIter(ctx context.Context, owner string, repo string, runID int64, opts *ListWorkflowJobsOptions) iter.Seq2[*WorkflowJob, error] {
 	return func(yield func(*WorkflowJob, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListWorkflowJobsOptions{}
@@ -997,6 +1025,7 @@ func (s *ActionsService) ListWorkflowJobsIter(ctx context.Context, owner string,
 // ListWorkflowJobsAttemptIter returns an iterator that paginates through all results of ListWorkflowJobsAttempt.
 func (s *ActionsService) ListWorkflowJobsAttemptIter(ctx context.Context, owner string, repo string, runID int64, attemptNumber int64, opts *ListOptions) iter.Seq2[*WorkflowJob, error] {
 	return func(yield func(*WorkflowJob, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -1032,6 +1061,7 @@ func (s *ActionsService) ListWorkflowJobsAttemptIter(ctx context.Context, owner 
 // ListWorkflowRunArtifactsIter returns an iterator that paginates through all results of ListWorkflowRunArtifacts.
 func (s *ActionsService) ListWorkflowRunArtifactsIter(ctx context.Context, owner string, repo string, runID int64, opts *ListOptions) iter.Seq2[*Artifact, error] {
 	return func(yield func(*Artifact, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -1067,6 +1097,7 @@ func (s *ActionsService) ListWorkflowRunArtifactsIter(ctx context.Context, owner
 // ListWorkflowRunConcurrencyGroupsIter returns an iterator that paginates through all results of ListWorkflowRunConcurrencyGroups.
 func (s *ActionsService) ListWorkflowRunConcurrencyGroupsIter(ctx context.Context, owner string, repo string, runID int64, opts *ListCursorOptions) iter.Seq2[*ConcurrencyGroup, error] {
 	return func(yield func(*ConcurrencyGroup, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListCursorOptions{}
@@ -1102,6 +1133,7 @@ func (s *ActionsService) ListWorkflowRunConcurrencyGroupsIter(ctx context.Contex
 // ListWorkflowRunsByFileNameIter returns an iterator that paginates through all results of ListWorkflowRunsByFileName.
 func (s *ActionsService) ListWorkflowRunsByFileNameIter(ctx context.Context, owner string, repo string, workflowFileName string, opts *ListWorkflowRunsOptions) iter.Seq2[*WorkflowRun, error] {
 	return func(yield func(*WorkflowRun, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListWorkflowRunsOptions{}
@@ -1137,6 +1169,7 @@ func (s *ActionsService) ListWorkflowRunsByFileNameIter(ctx context.Context, own
 // ListWorkflowRunsByIDIter returns an iterator that paginates through all results of ListWorkflowRunsByID.
 func (s *ActionsService) ListWorkflowRunsByIDIter(ctx context.Context, owner string, repo string, workflowID int64, opts *ListWorkflowRunsOptions) iter.Seq2[*WorkflowRun, error] {
 	return func(yield func(*WorkflowRun, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListWorkflowRunsOptions{}
@@ -1172,6 +1205,7 @@ func (s *ActionsService) ListWorkflowRunsByIDIter(ctx context.Context, owner str
 // ListWorkflowsIter returns an iterator that paginates through all results of ListWorkflows.
 func (s *ActionsService) ListWorkflowsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Workflow, error] {
 	return func(yield func(*Workflow, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -1207,6 +1241,7 @@ func (s *ActionsService) ListWorkflowsIter(ctx context.Context, owner string, re
 // ListEventsIter returns an iterator that paginates through all results of ListEvents.
 func (s *ActivityService) ListEventsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*Event, error] {
 	return func(yield func(*Event, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -1238,6 +1273,7 @@ func (s *ActivityService) ListEventsIter(ctx context.Context, opts *ListOptions)
 // ListEventsForOrganizationIter returns an iterator that paginates through all results of ListEventsForOrganization.
 func (s *ActivityService) ListEventsForOrganizationIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Event, error] {
 	return func(yield func(*Event, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -1269,6 +1305,7 @@ func (s *ActivityService) ListEventsForOrganizationIter(ctx context.Context, org
 // ListEventsForRepoNetworkIter returns an iterator that paginates through all results of ListEventsForRepoNetwork.
 func (s *ActivityService) ListEventsForRepoNetworkIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Event, error] {
 	return func(yield func(*Event, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -1300,6 +1337,7 @@ func (s *ActivityService) ListEventsForRepoNetworkIter(ctx context.Context, owne
 // ListEventsPerformedByUserIter returns an iterator that paginates through all results of ListEventsPerformedByUser.
 func (s *ActivityService) ListEventsPerformedByUserIter(ctx context.Context, user string, publicOnly bool, opts *ListOptions) iter.Seq2[*Event, error] {
 	return func(yield func(*Event, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -1331,6 +1369,7 @@ func (s *ActivityService) ListEventsPerformedByUserIter(ctx context.Context, use
 // ListEventsReceivedByUserIter returns an iterator that paginates through all results of ListEventsReceivedByUser.
 func (s *ActivityService) ListEventsReceivedByUserIter(ctx context.Context, user string, publicOnly bool, opts *ListOptions) iter.Seq2[*Event, error] {
 	return func(yield func(*Event, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -1362,6 +1401,7 @@ func (s *ActivityService) ListEventsReceivedByUserIter(ctx context.Context, user
 // ListIssueEventsForRepositoryIter returns an iterator that paginates through all results of ListIssueEventsForRepository.
 func (s *ActivityService) ListIssueEventsForRepositoryIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*IssueEvent, error] {
 	return func(yield func(*IssueEvent, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -1393,6 +1433,7 @@ func (s *ActivityService) ListIssueEventsForRepositoryIter(ctx context.Context, 
 // ListNotificationsIter returns an iterator that paginates through all results of ListNotifications.
 func (s *ActivityService) ListNotificationsIter(ctx context.Context, opts *NotificationListOptions) iter.Seq2[*Notification, error] {
 	return func(yield func(*Notification, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &NotificationListOptions{}
@@ -1424,6 +1465,7 @@ func (s *ActivityService) ListNotificationsIter(ctx context.Context, opts *Notif
 // ListRepositoryEventsIter returns an iterator that paginates through all results of ListRepositoryEvents.
 func (s *ActivityService) ListRepositoryEventsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Event, error] {
 	return func(yield func(*Event, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -1455,6 +1497,7 @@ func (s *ActivityService) ListRepositoryEventsIter(ctx context.Context, owner st
 // ListRepositoryNotificationsIter returns an iterator that paginates through all results of ListRepositoryNotifications.
 func (s *ActivityService) ListRepositoryNotificationsIter(ctx context.Context, owner string, repo string, opts *NotificationListOptions) iter.Seq2[*Notification, error] {
 	return func(yield func(*Notification, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &NotificationListOptions{}
@@ -1486,6 +1529,7 @@ func (s *ActivityService) ListRepositoryNotificationsIter(ctx context.Context, o
 // ListStargazerHistoryIter returns an iterator that paginates through all results of ListStargazerHistory.
 func (s *ActivityService) ListStargazerHistoryIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*StargazerHistory, error] {
 	return func(yield func(*StargazerHistory, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -1517,6 +1561,7 @@ func (s *ActivityService) ListStargazerHistoryIter(ctx context.Context, owner st
 // ListStargazersIter returns an iterator that paginates through all results of ListStargazers.
 func (s *ActivityService) ListStargazersIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Stargazer, error] {
 	return func(yield func(*Stargazer, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -1548,6 +1593,7 @@ func (s *ActivityService) ListStargazersIter(ctx context.Context, owner string, 
 // ListStarredIter returns an iterator that paginates through all results of ListStarred.
 func (s *ActivityService) ListStarredIter(ctx context.Context, user string, opts *ActivityListStarredOptions) iter.Seq2[*StarredRepository, error] {
 	return func(yield func(*StarredRepository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ActivityListStarredOptions{}
@@ -1579,6 +1625,7 @@ func (s *ActivityService) ListStarredIter(ctx context.Context, user string, opts
 // ListUserEventsForOrganizationIter returns an iterator that paginates through all results of ListUserEventsForOrganization.
 func (s *ActivityService) ListUserEventsForOrganizationIter(ctx context.Context, org string, user string, opts *ListOptions) iter.Seq2[*Event, error] {
 	return func(yield func(*Event, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -1610,6 +1657,7 @@ func (s *ActivityService) ListUserEventsForOrganizationIter(ctx context.Context,
 // ListWatchedIter returns an iterator that paginates through all results of ListWatched.
 func (s *ActivityService) ListWatchedIter(ctx context.Context, user string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -1641,6 +1689,7 @@ func (s *ActivityService) ListWatchedIter(ctx context.Context, user string, opts
 // ListWatchersIter returns an iterator that paginates through all results of ListWatchers.
 func (s *ActivityService) ListWatchersIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -1672,6 +1721,7 @@ func (s *ActivityService) ListWatchersIter(ctx context.Context, owner string, re
 // ListIter returns an iterator that paginates through all results of List.
 func (s *AgentTasksService) ListIter(ctx context.Context, opts *AgentTaskListOptions) iter.Seq2[*AgentTask, error] {
 	return func(yield func(*AgentTask, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &AgentTaskListOptions{}
@@ -1707,6 +1757,7 @@ func (s *AgentTasksService) ListIter(ctx context.Context, opts *AgentTaskListOpt
 // ListByRepoIter returns an iterator that paginates through all results of ListByRepo.
 func (s *AgentTasksService) ListByRepoIter(ctx context.Context, owner string, repo string, opts *AgentTaskListByRepoOptions) iter.Seq2[*AgentTask, error] {
 	return func(yield func(*AgentTask, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &AgentTaskListByRepoOptions{}
@@ -1742,6 +1793,7 @@ func (s *AgentTasksService) ListByRepoIter(ctx context.Context, owner string, re
 // ListOrgSecretsIter returns an iterator that paginates through all results of ListOrgSecrets.
 func (s *AgentsService) ListOrgSecretsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -1777,6 +1829,7 @@ func (s *AgentsService) ListOrgSecretsIter(ctx context.Context, org string, opts
 // ListOrgVariablesIter returns an iterator that paginates through all results of ListOrgVariables.
 func (s *AgentsService) ListOrgVariablesIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*ActionsVariable, error] {
 	return func(yield func(*ActionsVariable, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -1812,6 +1865,7 @@ func (s *AgentsService) ListOrgVariablesIter(ctx context.Context, org string, op
 // ListRepoOrgSecretsIter returns an iterator that paginates through all results of ListRepoOrgSecrets.
 func (s *AgentsService) ListRepoOrgSecretsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -1847,6 +1901,7 @@ func (s *AgentsService) ListRepoOrgSecretsIter(ctx context.Context, owner string
 // ListRepoOrgVariablesIter returns an iterator that paginates through all results of ListRepoOrgVariables.
 func (s *AgentsService) ListRepoOrgVariablesIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*ActionsVariable, error] {
 	return func(yield func(*ActionsVariable, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -1882,6 +1937,7 @@ func (s *AgentsService) ListRepoOrgVariablesIter(ctx context.Context, owner stri
 // ListRepoSecretsIter returns an iterator that paginates through all results of ListRepoSecrets.
 func (s *AgentsService) ListRepoSecretsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -1917,6 +1973,7 @@ func (s *AgentsService) ListRepoSecretsIter(ctx context.Context, owner string, r
 // ListRepoVariablesIter returns an iterator that paginates through all results of ListRepoVariables.
 func (s *AgentsService) ListRepoVariablesIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*ActionsVariable, error] {
 	return func(yield func(*ActionsVariable, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -1952,6 +2009,7 @@ func (s *AgentsService) ListRepoVariablesIter(ctx context.Context, owner string,
 // ListSelectedReposForOrgSecretIter returns an iterator that paginates through all results of ListSelectedReposForOrgSecret.
 func (s *AgentsService) ListSelectedReposForOrgSecretIter(ctx context.Context, org string, name string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -1987,6 +2045,7 @@ func (s *AgentsService) ListSelectedReposForOrgSecretIter(ctx context.Context, o
 // ListSelectedReposForOrgVariableIter returns an iterator that paginates through all results of ListSelectedReposForOrgVariable.
 func (s *AgentsService) ListSelectedReposForOrgVariableIter(ctx context.Context, org string, name string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -2022,6 +2081,7 @@ func (s *AgentsService) ListSelectedReposForOrgVariableIter(ctx context.Context,
 // ListHookDeliveriesIter returns an iterator that paginates through all results of ListHookDeliveries.
 func (s *AppsService) ListHookDeliveriesIter(ctx context.Context, opts *ListHookDeliveriesOptions) iter.Seq2[*HookDelivery, error] {
 	return func(yield func(*HookDelivery, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListHookDeliveriesOptions{}
@@ -2053,6 +2113,7 @@ func (s *AppsService) ListHookDeliveriesIter(ctx context.Context, opts *ListHook
 // ListInstallationRequestsIter returns an iterator that paginates through all results of ListInstallationRequests.
 func (s *AppsService) ListInstallationRequestsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*InstallationRequest, error] {
 	return func(yield func(*InstallationRequest, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -2084,6 +2145,7 @@ func (s *AppsService) ListInstallationRequestsIter(ctx context.Context, opts *Li
 // ListInstallationsIter returns an iterator that paginates through all results of ListInstallations.
 func (s *AppsService) ListInstallationsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*Installation, error] {
 	return func(yield func(*Installation, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -2115,6 +2177,7 @@ func (s *AppsService) ListInstallationsIter(ctx context.Context, opts *ListOptio
 // ListReposIter returns an iterator that paginates through all results of ListRepos.
 func (s *AppsService) ListReposIter(ctx context.Context, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -2150,6 +2213,7 @@ func (s *AppsService) ListReposIter(ctx context.Context, opts *ListOptions) iter
 // ListUserInstallationsIter returns an iterator that paginates through all results of ListUserInstallations.
 func (s *AppsService) ListUserInstallationsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*Installation, error] {
 	return func(yield func(*Installation, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -2181,6 +2245,7 @@ func (s *AppsService) ListUserInstallationsIter(ctx context.Context, opts *ListO
 // ListUserReposIter returns an iterator that paginates through all results of ListUserRepos.
 func (s *AppsService) ListUserReposIter(ctx context.Context, id int64, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -2216,6 +2281,7 @@ func (s *AppsService) ListUserReposIter(ctx context.Context, id int64, opts *Lis
 // ListCheckRunAnnotationsIter returns an iterator that paginates through all results of ListCheckRunAnnotations.
 func (s *ChecksService) ListCheckRunAnnotationsIter(ctx context.Context, owner string, repo string, checkRunID int64, opts *ListOptions) iter.Seq2[*CheckRunAnnotation, error] {
 	return func(yield func(*CheckRunAnnotation, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -2247,6 +2313,7 @@ func (s *ChecksService) ListCheckRunAnnotationsIter(ctx context.Context, owner s
 // ListCheckRunsCheckSuiteIter returns an iterator that paginates through all results of ListCheckRunsCheckSuite.
 func (s *ChecksService) ListCheckRunsCheckSuiteIter(ctx context.Context, owner string, repo string, checkSuiteID int64, opts *ListCheckRunsOptions) iter.Seq2[*CheckRun, error] {
 	return func(yield func(*CheckRun, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListCheckRunsOptions{}
@@ -2282,6 +2349,7 @@ func (s *ChecksService) ListCheckRunsCheckSuiteIter(ctx context.Context, owner s
 // ListCheckRunsForRefIter returns an iterator that paginates through all results of ListCheckRunsForRef.
 func (s *ChecksService) ListCheckRunsForRefIter(ctx context.Context, owner string, repo string, ref string, opts *ListCheckRunsOptions) iter.Seq2[*CheckRun, error] {
 	return func(yield func(*CheckRun, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListCheckRunsOptions{}
@@ -2317,6 +2385,7 @@ func (s *ChecksService) ListCheckRunsForRefIter(ctx context.Context, owner strin
 // ListCheckSuitesForRefIter returns an iterator that paginates through all results of ListCheckSuitesForRef.
 func (s *ChecksService) ListCheckSuitesForRefIter(ctx context.Context, owner string, repo string, ref string, opts *ListCheckSuiteOptions) iter.Seq2[*CheckSuite, error] {
 	return func(yield func(*CheckSuite, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListCheckSuiteOptions{}
@@ -2352,6 +2421,7 @@ func (s *ChecksService) ListCheckSuitesForRefIter(ctx context.Context, owner str
 // ListAcceptedAssignmentsIter returns an iterator that paginates through all results of ListAcceptedAssignments.
 func (s *ClassroomService) ListAcceptedAssignmentsIter(ctx context.Context, assignmentID int64, opts *ListOptions) iter.Seq2[*AcceptedAssignment, error] {
 	return func(yield func(*AcceptedAssignment, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -2383,6 +2453,7 @@ func (s *ClassroomService) ListAcceptedAssignmentsIter(ctx context.Context, assi
 // ListClassroomAssignmentsIter returns an iterator that paginates through all results of ListClassroomAssignments.
 func (s *ClassroomService) ListClassroomAssignmentsIter(ctx context.Context, classroomID int64, opts *ListOptions) iter.Seq2[*ClassroomAssignment, error] {
 	return func(yield func(*ClassroomAssignment, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -2414,6 +2485,7 @@ func (s *ClassroomService) ListClassroomAssignmentsIter(ctx context.Context, cla
 // ListClassroomsIter returns an iterator that paginates through all results of ListClassrooms.
 func (s *ClassroomService) ListClassroomsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*Classroom, error] {
 	return func(yield func(*Classroom, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -2445,6 +2517,7 @@ func (s *ClassroomService) ListClassroomsIter(ctx context.Context, opts *ListOpt
 // ListFindingsIter returns an iterator that paginates through all results of ListFindings.
 func (s *CodeQualityService) ListFindingsIter(ctx context.Context, owner string, repo string, opts *ListCodeQualityFindingsOptions) iter.Seq2[*CodeQualityFinding, error] {
 	return func(yield func(*CodeQualityFinding, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListCodeQualityFindingsOptions{}
@@ -2477,6 +2550,7 @@ func (s *CodeQualityService) ListFindingsIter(ctx context.Context, owner string,
 // ListAlertInstancesIter returns an iterator that paginates through all results of ListAlertInstances.
 func (s *CodeScanningService) ListAlertInstancesIter(ctx context.Context, owner string, repo string, id int64, opts *AlertInstancesListOptions) iter.Seq2[*MostRecentInstance, error] {
 	return func(yield func(*MostRecentInstance, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &AlertInstancesListOptions{}
@@ -2508,6 +2582,7 @@ func (s *CodeScanningService) ListAlertInstancesIter(ctx context.Context, owner 
 // ListAlertsForOrgIter returns an iterator that paginates through all results of ListAlertsForOrg.
 func (s *CodeScanningService) ListAlertsForOrgIter(ctx context.Context, org string, opts *AlertListOptions) iter.Seq2[*Alert, error] {
 	return func(yield func(*Alert, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &AlertListOptions{}
@@ -2540,6 +2615,7 @@ func (s *CodeScanningService) ListAlertsForOrgIter(ctx context.Context, org stri
 // ListAlertsForRepoIter returns an iterator that paginates through all results of ListAlertsForRepo.
 func (s *CodeScanningService) ListAlertsForRepoIter(ctx context.Context, owner string, repo string, opts *AlertListOptions) iter.Seq2[*Alert, error] {
 	return func(yield func(*Alert, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &AlertListOptions{}
@@ -2572,6 +2648,7 @@ func (s *CodeScanningService) ListAlertsForRepoIter(ctx context.Context, owner s
 // ListAnalysesForRepoIter returns an iterator that paginates through all results of ListAnalysesForRepo.
 func (s *CodeScanningService) ListAnalysesForRepoIter(ctx context.Context, owner string, repo string, opts *AnalysesListOptions) iter.Seq2[*ScanningAnalysis, error] {
 	return func(yield func(*ScanningAnalysis, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &AnalysesListOptions{}
@@ -2603,6 +2680,7 @@ func (s *CodeScanningService) ListAnalysesForRepoIter(ctx context.Context, owner
 // ListIter returns an iterator that paginates through all results of List.
 func (s *CodespacesService) ListIter(ctx context.Context, opts *ListCodespacesOptions) iter.Seq2[*Codespace, error] {
 	return func(yield func(*Codespace, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListCodespacesOptions{}
@@ -2638,6 +2716,7 @@ func (s *CodespacesService) ListIter(ctx context.Context, opts *ListCodespacesOp
 // ListDevContainerConfigurationsIter returns an iterator that paginates through all results of ListDevContainerConfigurations.
 func (s *CodespacesService) ListDevContainerConfigurationsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*DevContainer, error] {
 	return func(yield func(*DevContainer, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -2673,6 +2752,7 @@ func (s *CodespacesService) ListDevContainerConfigurationsIter(ctx context.Conte
 // ListInOrgIter returns an iterator that paginates through all results of ListInOrg.
 func (s *CodespacesService) ListInOrgIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Codespace, error] {
 	return func(yield func(*Codespace, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -2708,6 +2788,7 @@ func (s *CodespacesService) ListInOrgIter(ctx context.Context, org string, opts 
 // ListInRepoIter returns an iterator that paginates through all results of ListInRepo.
 func (s *CodespacesService) ListInRepoIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Codespace, error] {
 	return func(yield func(*Codespace, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -2743,6 +2824,7 @@ func (s *CodespacesService) ListInRepoIter(ctx context.Context, owner string, re
 // ListOrgSecretsIter returns an iterator that paginates through all results of ListOrgSecrets.
 func (s *CodespacesService) ListOrgSecretsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -2778,6 +2860,7 @@ func (s *CodespacesService) ListOrgSecretsIter(ctx context.Context, org string, 
 // ListRepoSecretsIter returns an iterator that paginates through all results of ListRepoSecrets.
 func (s *CodespacesService) ListRepoSecretsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -2813,6 +2896,7 @@ func (s *CodespacesService) ListRepoSecretsIter(ctx context.Context, owner strin
 // ListSelectedReposForOrgSecretIter returns an iterator that paginates through all results of ListSelectedReposForOrgSecret.
 func (s *CodespacesService) ListSelectedReposForOrgSecretIter(ctx context.Context, org string, name string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -2848,6 +2932,7 @@ func (s *CodespacesService) ListSelectedReposForOrgSecretIter(ctx context.Contex
 // ListSelectedReposForUserSecretIter returns an iterator that paginates through all results of ListSelectedReposForUserSecret.
 func (s *CodespacesService) ListSelectedReposForUserSecretIter(ctx context.Context, name string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -2883,6 +2968,7 @@ func (s *CodespacesService) ListSelectedReposForUserSecretIter(ctx context.Conte
 // ListUserCodespacesInOrgIter returns an iterator that paginates through all results of ListUserCodespacesInOrg.
 func (s *CodespacesService) ListUserCodespacesInOrgIter(ctx context.Context, org string, username string, opts *ListOptions) iter.Seq2[*Codespace, error] {
 	return func(yield func(*Codespace, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -2918,6 +3004,7 @@ func (s *CodespacesService) ListUserCodespacesInOrgIter(ctx context.Context, org
 // ListUserSecretsIter returns an iterator that paginates through all results of ListUserSecrets.
 func (s *CodespacesService) ListUserSecretsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -2953,6 +3040,7 @@ func (s *CodespacesService) ListUserSecretsIter(ctx context.Context, opts *ListO
 // ListCopilotEnterpriseSeatsIter returns an iterator that paginates through all results of ListCopilotEnterpriseSeats.
 func (s *CopilotService) ListCopilotEnterpriseSeatsIter(ctx context.Context, enterprise string, opts *ListOptions) iter.Seq2[*CopilotSeatDetails, error] {
 	return func(yield func(*CopilotSeatDetails, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -2988,6 +3076,7 @@ func (s *CopilotService) ListCopilotEnterpriseSeatsIter(ctx context.Context, ent
 // ListCopilotSeatsIter returns an iterator that paginates through all results of ListCopilotSeats.
 func (s *CopilotService) ListCopilotSeatsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*CopilotSeatDetails, error] {
 	return func(yield func(*CopilotSeatDetails, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -3023,6 +3112,7 @@ func (s *CopilotService) ListCopilotSeatsIter(ctx context.Context, org string, o
 // ListEnterpriseCustomAgentsIter returns an iterator that paginates through all results of ListEnterpriseCustomAgents.
 func (s *CopilotService) ListEnterpriseCustomAgentsIter(ctx context.Context, enterprise string, opts *ListOptions) iter.Seq2[*CopilotCustomAgent, error] {
 	return func(yield func(*CopilotCustomAgent, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -3058,6 +3148,7 @@ func (s *CopilotService) ListEnterpriseCustomAgentsIter(ctx context.Context, ent
 // ListOrganizationCodingAgentRepositoriesIter returns an iterator that paginates through all results of ListOrganizationCodingAgentRepositories.
 func (s *CopilotService) ListOrganizationCodingAgentRepositoriesIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -3093,6 +3184,7 @@ func (s *CopilotService) ListOrganizationCodingAgentRepositoriesIter(ctx context
 // ListOrganizationCopilotSpacesIter returns an iterator that paginates through all results of ListOrganizationCopilotSpaces.
 func (s *CopilotService) ListOrganizationCopilotSpacesIter(ctx context.Context, org string, opts *ListCursorOptions) iter.Seq2[*CopilotSpace, error] {
 	return func(yield func(*CopilotSpace, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListCursorOptions{}
@@ -3128,6 +3220,7 @@ func (s *CopilotService) ListOrganizationCopilotSpacesIter(ctx context.Context, 
 // ListOrgAlertsIter returns an iterator that paginates through all results of ListOrgAlerts.
 func (s *DependabotService) ListOrgAlertsIter(ctx context.Context, org string, opts *ListAlertsOptions) iter.Seq2[*DependabotAlert, error] {
 	return func(yield func(*DependabotAlert, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListAlertsOptions{}
@@ -3160,6 +3253,7 @@ func (s *DependabotService) ListOrgAlertsIter(ctx context.Context, org string, o
 // ListOrgSecretsIter returns an iterator that paginates through all results of ListOrgSecrets.
 func (s *DependabotService) ListOrgSecretsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -3195,6 +3289,7 @@ func (s *DependabotService) ListOrgSecretsIter(ctx context.Context, org string, 
 // ListRepoAlertsIter returns an iterator that paginates through all results of ListRepoAlerts.
 func (s *DependabotService) ListRepoAlertsIter(ctx context.Context, owner string, repo string, opts *ListAlertsOptions) iter.Seq2[*DependabotAlert, error] {
 	return func(yield func(*DependabotAlert, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListAlertsOptions{}
@@ -3227,6 +3322,7 @@ func (s *DependabotService) ListRepoAlertsIter(ctx context.Context, owner string
 // ListRepoSecretsIter returns an iterator that paginates through all results of ListRepoSecrets.
 func (s *DependabotService) ListRepoSecretsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -3262,6 +3358,7 @@ func (s *DependabotService) ListRepoSecretsIter(ctx context.Context, owner strin
 // ListSelectedReposForOrgSecretIter returns an iterator that paginates through all results of ListSelectedReposForOrgSecret.
 func (s *DependabotService) ListSelectedReposForOrgSecretIter(ctx context.Context, org string, name string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -3297,6 +3394,7 @@ func (s *DependabotService) ListSelectedReposForOrgSecretIter(ctx context.Contex
 // ListUserStatesForBudgetIter returns an iterator that paginates through all results of GetUserStatesForBudget.
 func (s *EnterpriseService) ListUserStatesForBudgetIter(ctx context.Context, enterprise string, budgetID string, opts *EnterpriseGetUserStatesOptions) iter.Seq2[*EnterpriseBudgetUserState, error] {
 	return func(yield func(*EnterpriseBudgetUserState, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &EnterpriseGetUserStatesOptions{}
@@ -3332,6 +3430,7 @@ func (s *EnterpriseService) ListUserStatesForBudgetIter(ctx context.Context, ent
 // ListAppAccessibleOrganizationRepositoriesIter returns an iterator that paginates through all results of ListAppAccessibleOrganizationRepositories.
 func (s *EnterpriseService) ListAppAccessibleOrganizationRepositoriesIter(ctx context.Context, enterprise string, org string, opts *ListOptions) iter.Seq2[*AccessibleRepository, error] {
 	return func(yield func(*AccessibleRepository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -3363,6 +3462,7 @@ func (s *EnterpriseService) ListAppAccessibleOrganizationRepositoriesIter(ctx co
 // ListAppInstallableOrganizationsIter returns an iterator that paginates through all results of ListAppInstallableOrganizations.
 func (s *EnterpriseService) ListAppInstallableOrganizationsIter(ctx context.Context, enterprise string, opts *ListOptions) iter.Seq2[*InstallableOrganization, error] {
 	return func(yield func(*InstallableOrganization, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -3394,6 +3494,7 @@ func (s *EnterpriseService) ListAppInstallableOrganizationsIter(ctx context.Cont
 // ListAppInstallationsIter returns an iterator that paginates through all results of ListAppInstallations.
 func (s *EnterpriseService) ListAppInstallationsIter(ctx context.Context, enterprise string, org string, opts *ListOptions) iter.Seq2[*Installation, error] {
 	return func(yield func(*Installation, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -3425,6 +3526,7 @@ func (s *EnterpriseService) ListAppInstallationsIter(ctx context.Context, enterp
 // ListAssignmentsIter returns an iterator that paginates through all results of ListAssignments.
 func (s *EnterpriseService) ListAssignmentsIter(ctx context.Context, enterprise string, enterpriseTeam string, opts *ListOptions) iter.Seq2[*Organization, error] {
 	return func(yield func(*Organization, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -3456,6 +3558,7 @@ func (s *EnterpriseService) ListAssignmentsIter(ctx context.Context, enterprise 
 // ListBudgetsIter returns an iterator that paginates through all results of ListBudgets.
 func (s *EnterpriseService) ListBudgetsIter(ctx context.Context, enterprise string, opts *EnterpriseListBudgetsOptions) iter.Seq2[*EnterpriseBudget, error] {
 	return func(yield func(*EnterpriseBudget, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &EnterpriseListBudgetsOptions{}
@@ -3491,6 +3594,7 @@ func (s *EnterpriseService) ListBudgetsIter(ctx context.Context, enterprise stri
 // ListCodeSecurityConfigurationRepositoriesIter returns an iterator that paginates through all results of ListCodeSecurityConfigurationRepositories.
 func (s *EnterpriseService) ListCodeSecurityConfigurationRepositoriesIter(ctx context.Context, enterprise string, configurationID int64, opts *ListCodeSecurityConfigurationRepositoriesOptions) iter.Seq2[*RepositoryAttachment, error] {
 	return func(yield func(*RepositoryAttachment, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListCodeSecurityConfigurationRepositoriesOptions{}
@@ -3522,6 +3626,7 @@ func (s *EnterpriseService) ListCodeSecurityConfigurationRepositoriesIter(ctx co
 // ListCodeSecurityConfigurationsIter returns an iterator that paginates through all results of ListCodeSecurityConfigurations.
 func (s *EnterpriseService) ListCodeSecurityConfigurationsIter(ctx context.Context, enterprise string, opts *ListEnterpriseCodeSecurityConfigurationOptions) iter.Seq2[*CodeSecurityConfiguration, error] {
 	return func(yield func(*CodeSecurityConfiguration, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListEnterpriseCodeSecurityConfigurationOptions{}
@@ -3553,6 +3658,7 @@ func (s *EnterpriseService) ListCodeSecurityConfigurationsIter(ctx context.Conte
 // ListConsumedLicensesIter returns an iterator that paginates through all results of ListConsumedLicenses.
 func (s *EnterpriseService) ListConsumedLicensesIter(ctx context.Context, enterprise string, opts *ListOptions) iter.Seq2[*EnterpriseLicensedUsers, error] {
 	return func(yield func(*EnterpriseLicensedUsers, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -3588,6 +3694,7 @@ func (s *EnterpriseService) ListConsumedLicensesIter(ctx context.Context, enterp
 // ListEnterpriseNetworkConfigurationsIter returns an iterator that paginates through all results of ListEnterpriseNetworkConfigurations.
 func (s *EnterpriseService) ListEnterpriseNetworkConfigurationsIter(ctx context.Context, enterprise string, opts *ListOptions) iter.Seq2[*NetworkConfiguration, error] {
 	return func(yield func(*NetworkConfiguration, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -3623,6 +3730,7 @@ func (s *EnterpriseService) ListEnterpriseNetworkConfigurationsIter(ctx context.
 // ListHostedRunnersIter returns an iterator that paginates through all results of ListHostedRunners.
 func (s *EnterpriseService) ListHostedRunnersIter(ctx context.Context, enterprise string, opts *ListOptions) iter.Seq2[*HostedRunner, error] {
 	return func(yield func(*HostedRunner, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -3658,6 +3766,7 @@ func (s *EnterpriseService) ListHostedRunnersIter(ctx context.Context, enterpris
 // ListOrganizationAccessRunnerGroupIter returns an iterator that paginates through all results of ListOrganizationAccessRunnerGroup.
 func (s *EnterpriseService) ListOrganizationAccessRunnerGroupIter(ctx context.Context, enterprise string, groupID int64, opts *ListOptions) iter.Seq2[*Organization, error] {
 	return func(yield func(*Organization, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -3693,6 +3802,7 @@ func (s *EnterpriseService) ListOrganizationAccessRunnerGroupIter(ctx context.Co
 // ListOrganizationCustomPropertyValuesIter returns an iterator that paginates through all results of ListOrganizationCustomPropertyValues.
 func (s *EnterpriseService) ListOrganizationCustomPropertyValuesIter(ctx context.Context, enterprise string, opts *ListOptions) iter.Seq2[*EnterpriseCustomPropertiesValues, error] {
 	return func(yield func(*EnterpriseCustomPropertiesValues, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -3724,6 +3834,7 @@ func (s *EnterpriseService) ListOrganizationCustomPropertyValuesIter(ctx context
 // ListRepositoriesForOrgAppInstallationIter returns an iterator that paginates through all results of ListRepositoriesForOrgAppInstallation.
 func (s *EnterpriseService) ListRepositoriesForOrgAppInstallationIter(ctx context.Context, enterprise string, org string, installationID int64, opts *ListOptions) iter.Seq2[*AccessibleRepository, error] {
 	return func(yield func(*AccessibleRepository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -3755,6 +3866,7 @@ func (s *EnterpriseService) ListRepositoriesForOrgAppInstallationIter(ctx contex
 // ListRunnerGroupRunnersIter returns an iterator that paginates through all results of ListRunnerGroupRunners.
 func (s *EnterpriseService) ListRunnerGroupRunnersIter(ctx context.Context, enterprise string, groupID int64, opts *ListOptions) iter.Seq2[*Runner, error] {
 	return func(yield func(*Runner, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -3790,6 +3902,7 @@ func (s *EnterpriseService) ListRunnerGroupRunnersIter(ctx context.Context, ente
 // ListRunnerGroupsIter returns an iterator that paginates through all results of ListRunnerGroups.
 func (s *EnterpriseService) ListRunnerGroupsIter(ctx context.Context, enterprise string, opts *ListEnterpriseRunnerGroupOptions) iter.Seq2[*EnterpriseRunnerGroup, error] {
 	return func(yield func(*EnterpriseRunnerGroup, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListEnterpriseRunnerGroupOptions{}
@@ -3825,6 +3938,7 @@ func (s *EnterpriseService) ListRunnerGroupsIter(ctx context.Context, enterprise
 // ListRunnersIter returns an iterator that paginates through all results of ListRunners.
 func (s *EnterpriseService) ListRunnersIter(ctx context.Context, enterprise string, opts *ListRunnersOptions) iter.Seq2[*Runner, error] {
 	return func(yield func(*Runner, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListRunnersOptions{}
@@ -3860,6 +3974,7 @@ func (s *EnterpriseService) ListRunnersIter(ctx context.Context, enterprise stri
 // ListTeamMembersIter returns an iterator that paginates through all results of ListTeamMembers.
 func (s *EnterpriseService) ListTeamMembersIter(ctx context.Context, enterprise string, enterpriseTeam string, opts *ListOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -3891,6 +4006,7 @@ func (s *EnterpriseService) ListTeamMembersIter(ctx context.Context, enterprise 
 // ListTeamsIter returns an iterator that paginates through all results of ListTeams.
 func (s *EnterpriseService) ListTeamsIter(ctx context.Context, enterprise string, opts *ListOptions) iter.Seq2[*EnterpriseTeam, error] {
 	return func(yield func(*EnterpriseTeam, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -3922,6 +4038,7 @@ func (s *EnterpriseService) ListTeamsIter(ctx context.Context, enterprise string
 // ListVisualStudioSubscriptionsIter returns an iterator that paginates through all results of ListVisualStudioSubscriptions.
 func (s *EnterpriseService) ListVisualStudioSubscriptionsIter(ctx context.Context, enterprise string, opts *ListVisualStudioSubscriptionsOptions) iter.Seq2[*VisualStudioSubscriptionAssignment, error] {
 	return func(yield func(*VisualStudioSubscriptionAssignment, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListVisualStudioSubscriptionsOptions{}
@@ -3957,6 +4074,7 @@ func (s *EnterpriseService) ListVisualStudioSubscriptionsIter(ctx context.Contex
 // ListIter returns an iterator that paginates through all results of List.
 func (s *GistsService) ListIter(ctx context.Context, user string, opts *GistListOptions) iter.Seq2[*Gist, error] {
 	return func(yield func(*Gist, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &GistListOptions{}
@@ -3988,6 +4106,7 @@ func (s *GistsService) ListIter(ctx context.Context, user string, opts *GistList
 // ListAllIter returns an iterator that paginates through all results of ListAll.
 func (s *GistsService) ListAllIter(ctx context.Context, opts *GistListOptions) iter.Seq2[*Gist, error] {
 	return func(yield func(*Gist, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &GistListOptions{}
@@ -4019,6 +4138,7 @@ func (s *GistsService) ListAllIter(ctx context.Context, opts *GistListOptions) i
 // ListCommentsIter returns an iterator that paginates through all results of ListComments.
 func (s *GistsService) ListCommentsIter(ctx context.Context, gistID string, opts *ListOptions) iter.Seq2[*GistComment, error] {
 	return func(yield func(*GistComment, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -4050,6 +4170,7 @@ func (s *GistsService) ListCommentsIter(ctx context.Context, gistID string, opts
 // ListCommitsIter returns an iterator that paginates through all results of ListCommits.
 func (s *GistsService) ListCommitsIter(ctx context.Context, id string, opts *ListOptions) iter.Seq2[*GistCommit, error] {
 	return func(yield func(*GistCommit, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -4081,6 +4202,7 @@ func (s *GistsService) ListCommitsIter(ctx context.Context, id string, opts *Lis
 // ListForksIter returns an iterator that paginates through all results of ListForks.
 func (s *GistsService) ListForksIter(ctx context.Context, id string, opts *ListOptions) iter.Seq2[*GistFork, error] {
 	return func(yield func(*GistFork, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -4112,6 +4234,7 @@ func (s *GistsService) ListForksIter(ctx context.Context, id string, opts *ListO
 // ListStarredIter returns an iterator that paginates through all results of ListStarred.
 func (s *GistsService) ListStarredIter(ctx context.Context, opts *GistListOptions) iter.Seq2[*Gist, error] {
 	return func(yield func(*Gist, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &GistListOptions{}
@@ -4143,6 +4266,7 @@ func (s *GistsService) ListStarredIter(ctx context.Context, opts *GistListOption
 // ListAllIssuesIter returns an iterator that paginates through all results of ListAllIssues.
 func (s *IssuesService) ListAllIssuesIter(ctx context.Context, opts *ListAllIssuesOptions) iter.Seq2[*Issue, error] {
 	return func(yield func(*Issue, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListAllIssuesOptions{}
@@ -4174,6 +4298,7 @@ func (s *IssuesService) ListAllIssuesIter(ctx context.Context, opts *ListAllIssu
 // ListArtifactsIter returns an iterator that paginates through all results of ListArtifacts.
 func (s *IssuesService) ListArtifactsIter(ctx context.Context, owner string, repo string, issueNumber int, opts *IssueArtifactListOptions) iter.Seq2[*IssueArtifact, error] {
 	return func(yield func(*IssueArtifact, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &IssueArtifactListOptions{}
@@ -4205,6 +4330,7 @@ func (s *IssuesService) ListArtifactsIter(ctx context.Context, owner string, rep
 // ListAssigneesIter returns an iterator that paginates through all results of ListAssignees.
 func (s *IssuesService) ListAssigneesIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -4236,6 +4362,7 @@ func (s *IssuesService) ListAssigneesIter(ctx context.Context, owner string, rep
 // ListBlockedByIter returns an iterator that paginates through all results of ListBlockedBy.
 func (s *IssuesService) ListBlockedByIter(ctx context.Context, owner string, repo string, issueNumber int64, opts *ListOptions) iter.Seq2[*Issue, error] {
 	return func(yield func(*Issue, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -4267,6 +4394,7 @@ func (s *IssuesService) ListBlockedByIter(ctx context.Context, owner string, rep
 // ListBlockingIter returns an iterator that paginates through all results of ListBlocking.
 func (s *IssuesService) ListBlockingIter(ctx context.Context, owner string, repo string, issueNumber int64, opts *ListOptions) iter.Seq2[*Issue, error] {
 	return func(yield func(*Issue, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -4298,6 +4426,7 @@ func (s *IssuesService) ListBlockingIter(ctx context.Context, owner string, repo
 // ListByOrgIter returns an iterator that paginates through all results of ListByOrg.
 func (s *IssuesService) ListByOrgIter(ctx context.Context, org string, opts *IssueListByOrgOptions) iter.Seq2[*Issue, error] {
 	return func(yield func(*Issue, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &IssueListByOrgOptions{}
@@ -4329,6 +4458,7 @@ func (s *IssuesService) ListByOrgIter(ctx context.Context, org string, opts *Iss
 // ListByRepoIter returns an iterator that paginates through all results of ListByRepo.
 func (s *IssuesService) ListByRepoIter(ctx context.Context, owner string, repo string, opts *IssueListByRepoOptions) iter.Seq2[*Issue, error] {
 	return func(yield func(*Issue, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &IssueListByRepoOptions{}
@@ -4361,6 +4491,7 @@ func (s *IssuesService) ListByRepoIter(ctx context.Context, owner string, repo s
 // ListCommentsIter returns an iterator that paginates through all results of ListComments.
 func (s *IssuesService) ListCommentsIter(ctx context.Context, owner string, repo string, number int, opts *IssueListCommentsOptions) iter.Seq2[*IssueComment, error] {
 	return func(yield func(*IssueComment, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &IssueListCommentsOptions{}
@@ -4392,6 +4523,7 @@ func (s *IssuesService) ListCommentsIter(ctx context.Context, owner string, repo
 // ListIssueEventsIter returns an iterator that paginates through all results of ListIssueEvents.
 func (s *IssuesService) ListIssueEventsIter(ctx context.Context, owner string, repo string, number int, opts *ListOptions) iter.Seq2[*IssueEvent, error] {
 	return func(yield func(*IssueEvent, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -4423,6 +4555,7 @@ func (s *IssuesService) ListIssueEventsIter(ctx context.Context, owner string, r
 // ListIssueTimelineIter returns an iterator that paginates through all results of ListIssueTimeline.
 func (s *IssuesService) ListIssueTimelineIter(ctx context.Context, owner string, repo string, number int, opts *ListOptions) iter.Seq2[*Timeline, error] {
 	return func(yield func(*Timeline, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -4454,6 +4587,7 @@ func (s *IssuesService) ListIssueTimelineIter(ctx context.Context, owner string,
 // ListLabelsIter returns an iterator that paginates through all results of ListLabels.
 func (s *IssuesService) ListLabelsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Label, error] {
 	return func(yield func(*Label, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -4485,6 +4619,7 @@ func (s *IssuesService) ListLabelsIter(ctx context.Context, owner string, repo s
 // ListLabelsByIssueIter returns an iterator that paginates through all results of ListLabelsByIssue.
 func (s *IssuesService) ListLabelsByIssueIter(ctx context.Context, owner string, repo string, number int, opts *ListOptions) iter.Seq2[*Label, error] {
 	return func(yield func(*Label, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -4516,6 +4651,7 @@ func (s *IssuesService) ListLabelsByIssueIter(ctx context.Context, owner string,
 // ListLabelsForMilestoneIter returns an iterator that paginates through all results of ListLabelsForMilestone.
 func (s *IssuesService) ListLabelsForMilestoneIter(ctx context.Context, owner string, repo string, number int, opts *ListOptions) iter.Seq2[*Label, error] {
 	return func(yield func(*Label, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -4547,6 +4683,7 @@ func (s *IssuesService) ListLabelsForMilestoneIter(ctx context.Context, owner st
 // ListMilestonesIter returns an iterator that paginates through all results of ListMilestones.
 func (s *IssuesService) ListMilestonesIter(ctx context.Context, owner string, repo string, opts *MilestoneListOptions) iter.Seq2[*Milestone, error] {
 	return func(yield func(*Milestone, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &MilestoneListOptions{}
@@ -4578,6 +4715,7 @@ func (s *IssuesService) ListMilestonesIter(ctx context.Context, owner string, re
 // ListRepositoryEventsIter returns an iterator that paginates through all results of ListRepositoryEvents.
 func (s *IssuesService) ListRepositoryEventsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*IssueEvent, error] {
 	return func(yield func(*IssueEvent, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -4609,6 +4747,7 @@ func (s *IssuesService) ListRepositoryEventsIter(ctx context.Context, owner stri
 // ListUserIssuesIter returns an iterator that paginates through all results of ListUserIssues.
 func (s *IssuesService) ListUserIssuesIter(ctx context.Context, opts *ListUserIssuesOptions) iter.Seq2[*Issue, error] {
 	return func(yield func(*Issue, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListUserIssuesOptions{}
@@ -4640,6 +4779,7 @@ func (s *IssuesService) ListUserIssuesIter(ctx context.Context, opts *ListUserIs
 // ListIter returns an iterator that paginates through all results of List.
 func (s *LicensesService) ListIter(ctx context.Context, opts *ListLicensesOptions) iter.Seq2[*License, error] {
 	return func(yield func(*License, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListLicensesOptions{}
@@ -4671,6 +4811,7 @@ func (s *LicensesService) ListIter(ctx context.Context, opts *ListLicensesOption
 // ListMarketplacePurchasesForUserIter returns an iterator that paginates through all results of ListMarketplacePurchasesForUser.
 func (s *MarketplaceService) ListMarketplacePurchasesForUserIter(ctx context.Context, opts *ListOptions) iter.Seq2[*MarketplacePurchase, error] {
 	return func(yield func(*MarketplacePurchase, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -4702,6 +4843,7 @@ func (s *MarketplaceService) ListMarketplacePurchasesForUserIter(ctx context.Con
 // ListPlanAccountsForPlanIter returns an iterator that paginates through all results of ListPlanAccountsForPlan.
 func (s *MarketplaceService) ListPlanAccountsForPlanIter(ctx context.Context, planID int64, opts *ListOptions) iter.Seq2[*MarketplacePlanAccount, error] {
 	return func(yield func(*MarketplacePlanAccount, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -4733,6 +4875,7 @@ func (s *MarketplaceService) ListPlanAccountsForPlanIter(ctx context.Context, pl
 // ListPlansIter returns an iterator that paginates through all results of ListPlans.
 func (s *MarketplaceService) ListPlansIter(ctx context.Context, opts *ListOptions) iter.Seq2[*MarketplacePlan, error] {
 	return func(yield func(*MarketplacePlan, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -4764,6 +4907,7 @@ func (s *MarketplaceService) ListPlansIter(ctx context.Context, opts *ListOption
 // ListMigrationsIter returns an iterator that paginates through all results of ListMigrations.
 func (s *MigrationService) ListMigrationsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Migration, error] {
 	return func(yield func(*Migration, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -4795,6 +4939,7 @@ func (s *MigrationService) ListMigrationsIter(ctx context.Context, org string, o
 // ListRepositoriesIter returns an iterator that paginates through all results of ListRepositories.
 func (s *MigrationService) ListRepositoriesIter(ctx context.Context, org string, migrationID int64, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -4826,6 +4971,7 @@ func (s *MigrationService) ListRepositoriesIter(ctx context.Context, org string,
 // ListUserMigrationsIter returns an iterator that paginates through all results of ListUserMigrations.
 func (s *MigrationService) ListUserMigrationsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*UserMigration, error] {
 	return func(yield func(*UserMigration, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -4857,6 +5003,7 @@ func (s *MigrationService) ListUserMigrationsIter(ctx context.Context, opts *Lis
 // ListUserRepositoriesIter returns an iterator that paginates through all results of ListUserRepositories.
 func (s *MigrationService) ListUserRepositoriesIter(ctx context.Context, migrationID int64, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -4888,6 +5035,7 @@ func (s *MigrationService) ListUserRepositoriesIter(ctx context.Context, migrati
 // ListIter returns an iterator that paginates through all results of List.
 func (s *OrganizationsService) ListIter(ctx context.Context, user string, opts *ListOptions) iter.Seq2[*Organization, error] {
 	return func(yield func(*Organization, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -4919,6 +5067,7 @@ func (s *OrganizationsService) ListIter(ctx context.Context, user string, opts *
 // ListAllRepositoryRulesetsIter returns an iterator that paginates through all results of ListAllRepositoryRulesets.
 func (s *OrganizationsService) ListAllRepositoryRulesetsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*RepositoryRuleset, error] {
 	return func(yield func(*RepositoryRuleset, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -4950,6 +5099,7 @@ func (s *OrganizationsService) ListAllRepositoryRulesetsIter(ctx context.Context
 // ListAttestationsIter returns an iterator that paginates through all results of ListAttestations.
 func (s *OrganizationsService) ListAttestationsIter(ctx context.Context, org string, subjectDigest string, opts *ListOptions) iter.Seq2[*Attestation, error] {
 	return func(yield func(*Attestation, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -4985,6 +5135,7 @@ func (s *OrganizationsService) ListAttestationsIter(ctx context.Context, org str
 // ListBlockedUsersIter returns an iterator that paginates through all results of ListBlockedUsers.
 func (s *OrganizationsService) ListBlockedUsersIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -5016,6 +5167,7 @@ func (s *OrganizationsService) ListBlockedUsersIter(ctx context.Context, org str
 // ListCodeSecurityConfigurationRepositoriesIter returns an iterator that paginates through all results of ListCodeSecurityConfigurationRepositories.
 func (s *OrganizationsService) ListCodeSecurityConfigurationRepositoriesIter(ctx context.Context, org string, configurationID int64, opts *ListCodeSecurityConfigurationRepositoriesOptions) iter.Seq2[*RepositoryAttachment, error] {
 	return func(yield func(*RepositoryAttachment, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListCodeSecurityConfigurationRepositoriesOptions{}
@@ -5047,6 +5199,7 @@ func (s *OrganizationsService) ListCodeSecurityConfigurationRepositoriesIter(ctx
 // ListCodeSecurityConfigurationsIter returns an iterator that paginates through all results of ListCodeSecurityConfigurations.
 func (s *OrganizationsService) ListCodeSecurityConfigurationsIter(ctx context.Context, org string, opts *ListOrgCodeSecurityConfigurationOptions) iter.Seq2[*CodeSecurityConfiguration, error] {
 	return func(yield func(*CodeSecurityConfiguration, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOrgCodeSecurityConfigurationOptions{}
@@ -5078,6 +5231,7 @@ func (s *OrganizationsService) ListCodeSecurityConfigurationsIter(ctx context.Co
 // ListCredentialAuthorizationsIter returns an iterator that paginates through all results of ListCredentialAuthorizations.
 func (s *OrganizationsService) ListCredentialAuthorizationsIter(ctx context.Context, org string, opts *CredentialAuthorizationsListOptions) iter.Seq2[*CredentialAuthorization, error] {
 	return func(yield func(*CredentialAuthorization, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &CredentialAuthorizationsListOptions{}
@@ -5109,6 +5263,7 @@ func (s *OrganizationsService) ListCredentialAuthorizationsIter(ctx context.Cont
 // ListCustomPropertyValuesIter returns an iterator that paginates through all results of ListCustomPropertyValues.
 func (s *OrganizationsService) ListCustomPropertyValuesIter(ctx context.Context, org string, opts *ListCustomPropertyValuesOptions) iter.Seq2[*RepoCustomPropertyValue, error] {
 	return func(yield func(*RepoCustomPropertyValue, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListCustomPropertyValuesOptions{}
@@ -5140,6 +5295,7 @@ func (s *OrganizationsService) ListCustomPropertyValuesIter(ctx context.Context,
 // ListFailedOrgInvitationsIter returns an iterator that paginates through all results of ListFailedOrgInvitations.
 func (s *OrganizationsService) ListFailedOrgInvitationsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Invitation, error] {
 	return func(yield func(*Invitation, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -5171,6 +5327,7 @@ func (s *OrganizationsService) ListFailedOrgInvitationsIter(ctx context.Context,
 // ListFineGrainedPersonalAccessTokenRequestsIter returns an iterator that paginates through all results of ListFineGrainedPersonalAccessTokenRequests.
 func (s *OrganizationsService) ListFineGrainedPersonalAccessTokenRequestsIter(ctx context.Context, org string, opts *ListFineGrainedPATOptions) iter.Seq2[*FineGrainedPersonalAccessTokenRequest, error] {
 	return func(yield func(*FineGrainedPersonalAccessTokenRequest, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListFineGrainedPATOptions{}
@@ -5202,6 +5359,7 @@ func (s *OrganizationsService) ListFineGrainedPersonalAccessTokenRequestsIter(ct
 // ListFineGrainedPersonalAccessTokensIter returns an iterator that paginates through all results of ListFineGrainedPersonalAccessTokens.
 func (s *OrganizationsService) ListFineGrainedPersonalAccessTokensIter(ctx context.Context, org string, opts *ListFineGrainedPATOptions) iter.Seq2[*PersonalAccessToken, error] {
 	return func(yield func(*PersonalAccessToken, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListFineGrainedPATOptions{}
@@ -5233,6 +5391,7 @@ func (s *OrganizationsService) ListFineGrainedPersonalAccessTokensIter(ctx conte
 // ListHookDeliveriesIter returns an iterator that paginates through all results of ListHookDeliveries.
 func (s *OrganizationsService) ListHookDeliveriesIter(ctx context.Context, org string, id int64, opts *ListHookDeliveriesOptions) iter.Seq2[*HookDelivery, error] {
 	return func(yield func(*HookDelivery, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListHookDeliveriesOptions{}
@@ -5264,6 +5423,7 @@ func (s *OrganizationsService) ListHookDeliveriesIter(ctx context.Context, org s
 // ListHooksIter returns an iterator that paginates through all results of ListHooks.
 func (s *OrganizationsService) ListHooksIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Hook, error] {
 	return func(yield func(*Hook, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -5295,6 +5455,7 @@ func (s *OrganizationsService) ListHooksIter(ctx context.Context, org string, op
 // ListImmutableReleaseRepositoriesIter returns an iterator that paginates through all results of ListImmutableReleaseRepositories.
 func (s *OrganizationsService) ListImmutableReleaseRepositoriesIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -5330,6 +5491,7 @@ func (s *OrganizationsService) ListImmutableReleaseRepositoriesIter(ctx context.
 // ListInstallationsIter returns an iterator that paginates through all results of ListInstallations.
 func (s *OrganizationsService) ListInstallationsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Installation, error] {
 	return func(yield func(*Installation, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -5365,6 +5527,7 @@ func (s *OrganizationsService) ListInstallationsIter(ctx context.Context, org st
 // ListMembersIter returns an iterator that paginates through all results of ListMembers.
 func (s *OrganizationsService) ListMembersIter(ctx context.Context, org string, opts *ListMembersOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListMembersOptions{}
@@ -5396,6 +5559,7 @@ func (s *OrganizationsService) ListMembersIter(ctx context.Context, org string, 
 // ListNetworkConfigurationsIter returns an iterator that paginates through all results of ListNetworkConfigurations.
 func (s *OrganizationsService) ListNetworkConfigurationsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*NetworkConfiguration, error] {
 	return func(yield func(*NetworkConfiguration, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -5431,6 +5595,7 @@ func (s *OrganizationsService) ListNetworkConfigurationsIter(ctx context.Context
 // ListOrgInvitationTeamsIter returns an iterator that paginates through all results of ListOrgInvitationTeams.
 func (s *OrganizationsService) ListOrgInvitationTeamsIter(ctx context.Context, org string, invitationID string, opts *ListOptions) iter.Seq2[*Team, error] {
 	return func(yield func(*Team, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -5462,6 +5627,7 @@ func (s *OrganizationsService) ListOrgInvitationTeamsIter(ctx context.Context, o
 // ListOrgMembershipsIter returns an iterator that paginates through all results of ListOrgMemberships.
 func (s *OrganizationsService) ListOrgMembershipsIter(ctx context.Context, opts *ListOrgMembershipsOptions) iter.Seq2[*Membership, error] {
 	return func(yield func(*Membership, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOrgMembershipsOptions{}
@@ -5493,6 +5659,7 @@ func (s *OrganizationsService) ListOrgMembershipsIter(ctx context.Context, opts 
 // ListOutsideCollaboratorsIter returns an iterator that paginates through all results of ListOutsideCollaborators.
 func (s *OrganizationsService) ListOutsideCollaboratorsIter(ctx context.Context, org string, opts *ListOutsideCollaboratorsOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOutsideCollaboratorsOptions{}
@@ -5524,6 +5691,7 @@ func (s *OrganizationsService) ListOutsideCollaboratorsIter(ctx context.Context,
 // ListPackagesIter returns an iterator that paginates through all results of ListPackages.
 func (s *OrganizationsService) ListPackagesIter(ctx context.Context, org string, opts *PackageListOptions) iter.Seq2[*Package, error] {
 	return func(yield func(*Package, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &PackageListOptions{}
@@ -5555,6 +5723,7 @@ func (s *OrganizationsService) ListPackagesIter(ctx context.Context, org string,
 // ListPendingOrgInvitationsIter returns an iterator that paginates through all results of ListPendingOrgInvitations.
 func (s *OrganizationsService) ListPendingOrgInvitationsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Invitation, error] {
 	return func(yield func(*Invitation, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -5586,6 +5755,7 @@ func (s *OrganizationsService) ListPendingOrgInvitationsIter(ctx context.Context
 // ListRuleSuitesIter returns an iterator that paginates through all results of ListRuleSuites.
 func (s *OrganizationsService) ListRuleSuitesIter(ctx context.Context, org string, opts *ListRuleSuitesOptions) iter.Seq2[*RuleSuite, error] {
 	return func(yield func(*RuleSuite, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListRuleSuitesOptions{}
@@ -5617,6 +5787,7 @@ func (s *OrganizationsService) ListRuleSuitesIter(ctx context.Context, org strin
 // ListTeamsAssignedToOrgRoleIter returns an iterator that paginates through all results of ListTeamsAssignedToOrgRole.
 func (s *OrganizationsService) ListTeamsAssignedToOrgRoleIter(ctx context.Context, org string, roleID int64, opts *ListOptions) iter.Seq2[*Team, error] {
 	return func(yield func(*Team, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -5648,6 +5819,7 @@ func (s *OrganizationsService) ListTeamsAssignedToOrgRoleIter(ctx context.Contex
 // ListUsersAssignedToOrgRoleIter returns an iterator that paginates through all results of ListUsersAssignedToOrgRole.
 func (s *OrganizationsService) ListUsersAssignedToOrgRoleIter(ctx context.Context, org string, roleID int64, opts *ListOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -5679,6 +5851,7 @@ func (s *OrganizationsService) ListUsersAssignedToOrgRoleIter(ctx context.Contex
 // ListOrganizationPrivateRegistriesIter returns an iterator that paginates through all results of ListOrganizationPrivateRegistries.
 func (s *PrivateRegistriesService) ListOrganizationPrivateRegistriesIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*PrivateRegistry, error] {
 	return func(yield func(*PrivateRegistry, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -5714,6 +5887,7 @@ func (s *PrivateRegistriesService) ListOrganizationPrivateRegistriesIter(ctx con
 // ListOrganizationProjectFieldsIter returns an iterator that paginates through all results of ListOrganizationProjectFields.
 func (s *ProjectsService) ListOrganizationProjectFieldsIter(ctx context.Context, org string, projectNumber int, opts *ListProjectsOptions) iter.Seq2[*ProjectV2Field, error] {
 	return func(yield func(*ProjectV2Field, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListProjectsOptions{}
@@ -5745,6 +5919,7 @@ func (s *ProjectsService) ListOrganizationProjectFieldsIter(ctx context.Context,
 // ListOrganizationProjectItemsIter returns an iterator that paginates through all results of ListOrganizationProjectItems.
 func (s *ProjectsService) ListOrganizationProjectItemsIter(ctx context.Context, org string, projectNumber int, opts *ListProjectItemsOptions) iter.Seq2[*ProjectV2Item, error] {
 	return func(yield func(*ProjectV2Item, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListProjectItemsOptions{}
@@ -5776,6 +5951,7 @@ func (s *ProjectsService) ListOrganizationProjectItemsIter(ctx context.Context, 
 // ListOrganizationProjectViewItemsIter returns an iterator that paginates through all results of ListOrganizationProjectViewItems.
 func (s *ProjectsService) ListOrganizationProjectViewItemsIter(ctx context.Context, org string, projectNumber int, viewNumber int, opts *ListProjectItemsOptions) iter.Seq2[*ProjectV2Item, error] {
 	return func(yield func(*ProjectV2Item, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListProjectItemsOptions{}
@@ -5807,6 +5983,7 @@ func (s *ProjectsService) ListOrganizationProjectViewItemsIter(ctx context.Conte
 // ListOrganizationProjectsIter returns an iterator that paginates through all results of ListOrganizationProjects.
 func (s *ProjectsService) ListOrganizationProjectsIter(ctx context.Context, org string, opts *ListProjectsOptions) iter.Seq2[*ProjectV2, error] {
 	return func(yield func(*ProjectV2, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListProjectsOptions{}
@@ -5838,6 +6015,7 @@ func (s *ProjectsService) ListOrganizationProjectsIter(ctx context.Context, org 
 // ListUserProjectFieldsIter returns an iterator that paginates through all results of ListUserProjectFields.
 func (s *ProjectsService) ListUserProjectFieldsIter(ctx context.Context, user string, projectNumber int, opts *ListProjectsOptions) iter.Seq2[*ProjectV2Field, error] {
 	return func(yield func(*ProjectV2Field, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListProjectsOptions{}
@@ -5869,6 +6047,7 @@ func (s *ProjectsService) ListUserProjectFieldsIter(ctx context.Context, user st
 // ListUserProjectItemsIter returns an iterator that paginates through all results of ListUserProjectItems.
 func (s *ProjectsService) ListUserProjectItemsIter(ctx context.Context, username string, projectNumber int, opts *ListProjectItemsOptions) iter.Seq2[*ProjectV2Item, error] {
 	return func(yield func(*ProjectV2Item, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListProjectItemsOptions{}
@@ -5900,6 +6079,7 @@ func (s *ProjectsService) ListUserProjectItemsIter(ctx context.Context, username
 // ListUserProjectViewItemsIter returns an iterator that paginates through all results of ListUserProjectViewItems.
 func (s *ProjectsService) ListUserProjectViewItemsIter(ctx context.Context, username string, projectNumber int, viewNumber int, opts *ListProjectItemsOptions) iter.Seq2[*ProjectV2Item, error] {
 	return func(yield func(*ProjectV2Item, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListProjectItemsOptions{}
@@ -5931,6 +6111,7 @@ func (s *ProjectsService) ListUserProjectViewItemsIter(ctx context.Context, user
 // ListUserProjectsIter returns an iterator that paginates through all results of ListUserProjects.
 func (s *ProjectsService) ListUserProjectsIter(ctx context.Context, username string, opts *ListProjectsOptions) iter.Seq2[*ProjectV2, error] {
 	return func(yield func(*ProjectV2, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListProjectsOptions{}
@@ -5962,6 +6143,7 @@ func (s *ProjectsService) ListUserProjectsIter(ctx context.Context, username str
 // ListIter returns an iterator that paginates through all results of List.
 func (s *PullRequestsService) ListIter(ctx context.Context, owner string, repo string, opts *PullRequestListOptions) iter.Seq2[*PullRequest, error] {
 	return func(yield func(*PullRequest, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &PullRequestListOptions{}
@@ -5993,6 +6175,7 @@ func (s *PullRequestsService) ListIter(ctx context.Context, owner string, repo s
 // ListCommentsIter returns an iterator that paginates through all results of ListComments.
 func (s *PullRequestsService) ListCommentsIter(ctx context.Context, owner string, repo string, number int, opts *PullRequestListCommentsOptions) iter.Seq2[*PullRequestComment, error] {
 	return func(yield func(*PullRequestComment, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &PullRequestListCommentsOptions{}
@@ -6024,6 +6207,7 @@ func (s *PullRequestsService) ListCommentsIter(ctx context.Context, owner string
 // ListCommitsIter returns an iterator that paginates through all results of ListCommits.
 func (s *PullRequestsService) ListCommitsIter(ctx context.Context, owner string, repo string, number int, opts *ListOptions) iter.Seq2[*RepositoryCommit, error] {
 	return func(yield func(*RepositoryCommit, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -6055,6 +6239,7 @@ func (s *PullRequestsService) ListCommitsIter(ctx context.Context, owner string,
 // ListFilesIter returns an iterator that paginates through all results of ListFiles.
 func (s *PullRequestsService) ListFilesIter(ctx context.Context, owner string, repo string, number int, opts *ListOptions) iter.Seq2[*CommitFile, error] {
 	return func(yield func(*CommitFile, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -6086,6 +6271,7 @@ func (s *PullRequestsService) ListFilesIter(ctx context.Context, owner string, r
 // ListPullRequestsWithCommitIter returns an iterator that paginates through all results of ListPullRequestsWithCommit.
 func (s *PullRequestsService) ListPullRequestsWithCommitIter(ctx context.Context, owner string, repo string, sha string, opts *ListOptions) iter.Seq2[*PullRequest, error] {
 	return func(yield func(*PullRequest, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -6117,6 +6303,7 @@ func (s *PullRequestsService) ListPullRequestsWithCommitIter(ctx context.Context
 // ListReviewCommentsIter returns an iterator that paginates through all results of ListReviewComments.
 func (s *PullRequestsService) ListReviewCommentsIter(ctx context.Context, owner string, repo string, number int, reviewID int64, opts *ListOptions) iter.Seq2[*PullRequestComment, error] {
 	return func(yield func(*PullRequestComment, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -6148,6 +6335,7 @@ func (s *PullRequestsService) ListReviewCommentsIter(ctx context.Context, owner 
 // ListReviewsIter returns an iterator that paginates through all results of ListReviews.
 func (s *PullRequestsService) ListReviewsIter(ctx context.Context, owner string, repo string, number int, opts *ListOptions) iter.Seq2[*PullRequestReview, error] {
 	return func(yield func(*PullRequestReview, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -6179,6 +6367,7 @@ func (s *PullRequestsService) ListReviewsIter(ctx context.Context, owner string,
 // ListStacksIter returns an iterator that paginates through all results of ListStacks.
 func (s *PullRequestsService) ListStacksIter(ctx context.Context, owner string, repo string, opts *PullRequestListStacksOptions) iter.Seq2[*PullRequestStackMinimal, error] {
 	return func(yield func(*PullRequestStackMinimal, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &PullRequestListStacksOptions{}
@@ -6210,6 +6399,7 @@ func (s *PullRequestsService) ListStacksIter(ctx context.Context, owner string, 
 // ListCommentReactionsIter returns an iterator that paginates through all results of ListCommentReactions.
 func (s *ReactionsService) ListCommentReactionsIter(ctx context.Context, owner string, repo string, id int64, opts *ListReactionOptions) iter.Seq2[*Reaction, error] {
 	return func(yield func(*Reaction, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListReactionOptions{}
@@ -6241,6 +6431,7 @@ func (s *ReactionsService) ListCommentReactionsIter(ctx context.Context, owner s
 // ListIssueCommentReactionsIter returns an iterator that paginates through all results of ListIssueCommentReactions.
 func (s *ReactionsService) ListIssueCommentReactionsIter(ctx context.Context, owner string, repo string, id int64, opts *ListReactionOptions) iter.Seq2[*Reaction, error] {
 	return func(yield func(*Reaction, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListReactionOptions{}
@@ -6272,6 +6463,7 @@ func (s *ReactionsService) ListIssueCommentReactionsIter(ctx context.Context, ow
 // ListIssueReactionsIter returns an iterator that paginates through all results of ListIssueReactions.
 func (s *ReactionsService) ListIssueReactionsIter(ctx context.Context, owner string, repo string, number int, opts *ListReactionOptions) iter.Seq2[*Reaction, error] {
 	return func(yield func(*Reaction, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListReactionOptions{}
@@ -6303,6 +6495,7 @@ func (s *ReactionsService) ListIssueReactionsIter(ctx context.Context, owner str
 // ListPullRequestCommentReactionsIter returns an iterator that paginates through all results of ListPullRequestCommentReactions.
 func (s *ReactionsService) ListPullRequestCommentReactionsIter(ctx context.Context, owner string, repo string, id int64, opts *ListReactionOptions) iter.Seq2[*Reaction, error] {
 	return func(yield func(*Reaction, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListReactionOptions{}
@@ -6334,6 +6527,7 @@ func (s *ReactionsService) ListPullRequestCommentReactionsIter(ctx context.Conte
 // ListReleaseReactionsIter returns an iterator that paginates through all results of ListReleaseReactions.
 func (s *ReactionsService) ListReleaseReactionsIter(ctx context.Context, owner string, repo string, releaseID int64, opts *ListReactionOptions) iter.Seq2[*Reaction, error] {
 	return func(yield func(*Reaction, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListReactionOptions{}
@@ -6365,6 +6559,7 @@ func (s *ReactionsService) ListReleaseReactionsIter(ctx context.Context, owner s
 // ListTeamDiscussionCommentReactionsIter returns an iterator that paginates through all results of ListTeamDiscussionCommentReactions.
 func (s *ReactionsService) ListTeamDiscussionCommentReactionsIter(ctx context.Context, teamID int64, discussionNumber int, commentNumber int, opts *ListReactionOptions) iter.Seq2[*Reaction, error] {
 	return func(yield func(*Reaction, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListReactionOptions{}
@@ -6396,6 +6591,7 @@ func (s *ReactionsService) ListTeamDiscussionCommentReactionsIter(ctx context.Co
 // ListTeamDiscussionReactionsIter returns an iterator that paginates through all results of ListTeamDiscussionReactions.
 func (s *ReactionsService) ListTeamDiscussionReactionsIter(ctx context.Context, teamID int64, discussionNumber int, opts *ListReactionOptions) iter.Seq2[*Reaction, error] {
 	return func(yield func(*Reaction, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListReactionOptions{}
@@ -6427,6 +6623,7 @@ func (s *ReactionsService) ListTeamDiscussionReactionsIter(ctx context.Context, 
 // ListCommitComparisonFilesIter returns an iterator that paginates through all results of CompareCommits.
 func (s *RepositoriesService) ListCommitComparisonFilesIter(ctx context.Context, owner string, repo string, base string, head string, opts *ListOptions) iter.Seq2[*CommitFile, error] {
 	return func(yield func(*CommitFile, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -6462,6 +6659,7 @@ func (s *RepositoriesService) ListCommitComparisonFilesIter(ctx context.Context,
 // ListCombinedStatusIter returns an iterator that paginates through all results of GetCombinedStatus.
 func (s *RepositoriesService) ListCombinedStatusIter(ctx context.Context, owner string, repo string, ref string, opts *ListOptions) iter.Seq2[*RepoStatus, error] {
 	return func(yield func(*RepoStatus, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -6497,6 +6695,7 @@ func (s *RepositoriesService) ListCombinedStatusIter(ctx context.Context, owner 
 // ListCommitFilesIter returns an iterator that paginates through all results of GetCommit.
 func (s *RepositoriesService) ListCommitFilesIter(ctx context.Context, owner string, repo string, sha string, opts *ListOptions) iter.Seq2[*CommitFile, error] {
 	return func(yield func(*CommitFile, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -6532,6 +6731,7 @@ func (s *RepositoriesService) ListCommitFilesIter(ctx context.Context, owner str
 // ListIter returns an iterator that paginates through all results of List.
 func (s *RepositoriesService) ListIter(ctx context.Context, user string, opts *RepositoryListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &RepositoryListOptions{}
@@ -6563,6 +6763,7 @@ func (s *RepositoriesService) ListIter(ctx context.Context, user string, opts *R
 // ListAllTopicsIter returns an iterator that paginates through all results of ListAllTopics.
 func (s *RepositoriesService) ListAllTopicsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[string, error] {
 	return func(yield func(string, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -6594,6 +6795,7 @@ func (s *RepositoriesService) ListAllTopicsIter(ctx context.Context, owner strin
 // ListAttestationsIter returns an iterator that paginates through all results of ListAttestations.
 func (s *RepositoriesService) ListAttestationsIter(ctx context.Context, owner string, repo string, subjectDigest string, opts *ListOptions) iter.Seq2[*Attestation, error] {
 	return func(yield func(*Attestation, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -6629,6 +6831,7 @@ func (s *RepositoriesService) ListAttestationsIter(ctx context.Context, owner st
 // ListBranchesIter returns an iterator that paginates through all results of ListBranches.
 func (s *RepositoriesService) ListBranchesIter(ctx context.Context, owner string, repo string, opts *BranchListOptions) iter.Seq2[*Branch, error] {
 	return func(yield func(*Branch, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &BranchListOptions{}
@@ -6660,6 +6863,7 @@ func (s *RepositoriesService) ListBranchesIter(ctx context.Context, owner string
 // ListByAuthenticatedUserIter returns an iterator that paginates through all results of ListByAuthenticatedUser.
 func (s *RepositoriesService) ListByAuthenticatedUserIter(ctx context.Context, opts *RepositoryListByAuthenticatedUserOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &RepositoryListByAuthenticatedUserOptions{}
@@ -6691,6 +6895,7 @@ func (s *RepositoriesService) ListByAuthenticatedUserIter(ctx context.Context, o
 // ListByOrgIter returns an iterator that paginates through all results of ListByOrg.
 func (s *RepositoriesService) ListByOrgIter(ctx context.Context, org string, opts *RepositoryListByOrgOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &RepositoryListByOrgOptions{}
@@ -6722,6 +6927,7 @@ func (s *RepositoriesService) ListByOrgIter(ctx context.Context, org string, opt
 // ListByUserIter returns an iterator that paginates through all results of ListByUser.
 func (s *RepositoriesService) ListByUserIter(ctx context.Context, user string, opts *RepositoryListByUserOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &RepositoryListByUserOptions{}
@@ -6753,6 +6959,7 @@ func (s *RepositoriesService) ListByUserIter(ctx context.Context, user string, o
 // ListCollaboratorsIter returns an iterator that paginates through all results of ListCollaborators.
 func (s *RepositoriesService) ListCollaboratorsIter(ctx context.Context, owner string, repo string, opts *ListCollaboratorsOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListCollaboratorsOptions{}
@@ -6784,6 +6991,7 @@ func (s *RepositoriesService) ListCollaboratorsIter(ctx context.Context, owner s
 // ListCommentsIter returns an iterator that paginates through all results of ListComments.
 func (s *RepositoriesService) ListCommentsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*RepositoryComment, error] {
 	return func(yield func(*RepositoryComment, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -6815,6 +7023,7 @@ func (s *RepositoriesService) ListCommentsIter(ctx context.Context, owner string
 // ListCommitCommentsIter returns an iterator that paginates through all results of ListCommitComments.
 func (s *RepositoriesService) ListCommitCommentsIter(ctx context.Context, owner string, repo string, sha string, opts *ListOptions) iter.Seq2[*RepositoryComment, error] {
 	return func(yield func(*RepositoryComment, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -6846,6 +7055,7 @@ func (s *RepositoriesService) ListCommitCommentsIter(ctx context.Context, owner 
 // ListCommitsIter returns an iterator that paginates through all results of ListCommits.
 func (s *RepositoriesService) ListCommitsIter(ctx context.Context, owner string, repo string, opts *CommitsListOptions) iter.Seq2[*RepositoryCommit, error] {
 	return func(yield func(*RepositoryCommit, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &CommitsListOptions{}
@@ -6877,6 +7087,7 @@ func (s *RepositoriesService) ListCommitsIter(ctx context.Context, owner string,
 // ListContributorsIter returns an iterator that paginates through all results of ListContributors.
 func (s *RepositoriesService) ListContributorsIter(ctx context.Context, owner string, repository string, opts *ListContributorsOptions) iter.Seq2[*Contributor, error] {
 	return func(yield func(*Contributor, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListContributorsOptions{}
@@ -6908,6 +7119,7 @@ func (s *RepositoriesService) ListContributorsIter(ctx context.Context, owner st
 // ListCustomDeploymentRuleIntegrationsIter returns an iterator that paginates through all results of ListCustomDeploymentRuleIntegrations.
 func (s *RepositoriesService) ListCustomDeploymentRuleIntegrationsIter(ctx context.Context, owner string, repo string, environment string, opts *ListOptions) iter.Seq2[*CustomDeploymentProtectionRuleApp, error] {
 	return func(yield func(*CustomDeploymentProtectionRuleApp, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -6943,6 +7155,7 @@ func (s *RepositoriesService) ListCustomDeploymentRuleIntegrationsIter(ctx conte
 // ListDeploymentBranchPoliciesIter returns an iterator that paginates through all results of ListDeploymentBranchPolicies.
 func (s *RepositoriesService) ListDeploymentBranchPoliciesIter(ctx context.Context, owner string, repo string, environment string, opts *ListOptions) iter.Seq2[*DeploymentBranchPolicy, error] {
 	return func(yield func(*DeploymentBranchPolicy, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -6978,6 +7191,7 @@ func (s *RepositoriesService) ListDeploymentBranchPoliciesIter(ctx context.Conte
 // ListDeploymentStatusesIter returns an iterator that paginates through all results of ListDeploymentStatuses.
 func (s *RepositoriesService) ListDeploymentStatusesIter(ctx context.Context, owner string, repo string, deployment int64, opts *ListOptions) iter.Seq2[*DeploymentStatus, error] {
 	return func(yield func(*DeploymentStatus, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -7009,6 +7223,7 @@ func (s *RepositoriesService) ListDeploymentStatusesIter(ctx context.Context, ow
 // ListDeploymentsIter returns an iterator that paginates through all results of ListDeployments.
 func (s *RepositoriesService) ListDeploymentsIter(ctx context.Context, owner string, repo string, opts *DeploymentsListOptions) iter.Seq2[*Deployment, error] {
 	return func(yield func(*Deployment, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &DeploymentsListOptions{}
@@ -7040,6 +7255,7 @@ func (s *RepositoriesService) ListDeploymentsIter(ctx context.Context, owner str
 // ListEnvironmentsIter returns an iterator that paginates through all results of ListEnvironments.
 func (s *RepositoriesService) ListEnvironmentsIter(ctx context.Context, owner string, repo string, opts *EnvironmentListOptions) iter.Seq2[*Environment, error] {
 	return func(yield func(*Environment, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &EnvironmentListOptions{}
@@ -7075,6 +7291,7 @@ func (s *RepositoriesService) ListEnvironmentsIter(ctx context.Context, owner st
 // ListForksIter returns an iterator that paginates through all results of ListForks.
 func (s *RepositoriesService) ListForksIter(ctx context.Context, owner string, repo string, opts *RepositoryListForksOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &RepositoryListForksOptions{}
@@ -7106,6 +7323,7 @@ func (s *RepositoriesService) ListForksIter(ctx context.Context, owner string, r
 // ListHookDeliveriesIter returns an iterator that paginates through all results of ListHookDeliveries.
 func (s *RepositoriesService) ListHookDeliveriesIter(ctx context.Context, owner string, repo string, id int64, opts *ListHookDeliveriesOptions) iter.Seq2[*HookDelivery, error] {
 	return func(yield func(*HookDelivery, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListHookDeliveriesOptions{}
@@ -7137,6 +7355,7 @@ func (s *RepositoriesService) ListHookDeliveriesIter(ctx context.Context, owner 
 // ListHooksIter returns an iterator that paginates through all results of ListHooks.
 func (s *RepositoriesService) ListHooksIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Hook, error] {
 	return func(yield func(*Hook, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -7168,6 +7387,7 @@ func (s *RepositoriesService) ListHooksIter(ctx context.Context, owner string, r
 // ListInvitationsIter returns an iterator that paginates through all results of ListInvitations.
 func (s *RepositoriesService) ListInvitationsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*RepositoryInvitation, error] {
 	return func(yield func(*RepositoryInvitation, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -7199,6 +7419,7 @@ func (s *RepositoriesService) ListInvitationsIter(ctx context.Context, owner str
 // ListKeysIter returns an iterator that paginates through all results of ListKeys.
 func (s *RepositoriesService) ListKeysIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Key, error] {
 	return func(yield func(*Key, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -7230,6 +7451,7 @@ func (s *RepositoriesService) ListKeysIter(ctx context.Context, owner string, re
 // ListPagesBuildsIter returns an iterator that paginates through all results of ListPagesBuilds.
 func (s *RepositoriesService) ListPagesBuildsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*PagesBuild, error] {
 	return func(yield func(*PagesBuild, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -7261,6 +7483,7 @@ func (s *RepositoriesService) ListPagesBuildsIter(ctx context.Context, owner str
 // ListPreReceiveHooksIter returns an iterator that paginates through all results of ListPreReceiveHooks.
 func (s *RepositoriesService) ListPreReceiveHooksIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*PreReceiveHook, error] {
 	return func(yield func(*PreReceiveHook, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -7292,6 +7515,7 @@ func (s *RepositoriesService) ListPreReceiveHooksIter(ctx context.Context, owner
 // ListReleaseAssetsIter returns an iterator that paginates through all results of ListReleaseAssets.
 func (s *RepositoriesService) ListReleaseAssetsIter(ctx context.Context, owner string, repo string, id int64, opts *ListOptions) iter.Seq2[*ReleaseAsset, error] {
 	return func(yield func(*ReleaseAsset, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -7323,6 +7547,7 @@ func (s *RepositoriesService) ListReleaseAssetsIter(ctx context.Context, owner s
 // ListReleasesIter returns an iterator that paginates through all results of ListReleases.
 func (s *RepositoriesService) ListReleasesIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*RepositoryRelease, error] {
 	return func(yield func(*RepositoryRelease, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -7354,6 +7579,7 @@ func (s *RepositoriesService) ListReleasesIter(ctx context.Context, owner string
 // ListRepositoryActivitiesIter returns an iterator that paginates through all results of ListRepositoryActivities.
 func (s *RepositoriesService) ListRepositoryActivitiesIter(ctx context.Context, owner string, repo string, opts *ListRepositoryActivityOptions) iter.Seq2[*RepositoryActivity, error] {
 	return func(yield func(*RepositoryActivity, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListRepositoryActivityOptions{}
@@ -7385,6 +7611,7 @@ func (s *RepositoriesService) ListRepositoryActivitiesIter(ctx context.Context, 
 // ListStatusesIter returns an iterator that paginates through all results of ListStatuses.
 func (s *RepositoriesService) ListStatusesIter(ctx context.Context, owner string, repo string, ref string, opts *ListOptions) iter.Seq2[*RepoStatus, error] {
 	return func(yield func(*RepoStatus, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -7416,6 +7643,7 @@ func (s *RepositoriesService) ListStatusesIter(ctx context.Context, owner string
 // ListTagsIter returns an iterator that paginates through all results of ListTags.
 func (s *RepositoriesService) ListTagsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*RepositoryTag, error] {
 	return func(yield func(*RepositoryTag, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -7447,6 +7675,7 @@ func (s *RepositoriesService) ListTagsIter(ctx context.Context, owner string, re
 // ListTeamsIter returns an iterator that paginates through all results of ListTeams.
 func (s *RepositoriesService) ListTeamsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Team, error] {
 	return func(yield func(*Team, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -7478,6 +7707,7 @@ func (s *RepositoriesService) ListTeamsIter(ctx context.Context, owner string, r
 // ListAlertsForEnterpriseIter returns an iterator that paginates through all results of ListAlertsForEnterprise.
 func (s *SecretScanningService) ListAlertsForEnterpriseIter(ctx context.Context, enterprise string, opts *SecretScanningAlertListOptions) iter.Seq2[*SecretScanningAlert, error] {
 	return func(yield func(*SecretScanningAlert, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &SecretScanningAlertListOptions{}
@@ -7510,6 +7740,7 @@ func (s *SecretScanningService) ListAlertsForEnterpriseIter(ctx context.Context,
 // ListAlertsForOrgIter returns an iterator that paginates through all results of ListAlertsForOrg.
 func (s *SecretScanningService) ListAlertsForOrgIter(ctx context.Context, org string, opts *SecretScanningAlertListOptions) iter.Seq2[*SecretScanningAlert, error] {
 	return func(yield func(*SecretScanningAlert, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &SecretScanningAlertListOptions{}
@@ -7542,6 +7773,7 @@ func (s *SecretScanningService) ListAlertsForOrgIter(ctx context.Context, org st
 // ListAlertsForRepoIter returns an iterator that paginates through all results of ListAlertsForRepo.
 func (s *SecretScanningService) ListAlertsForRepoIter(ctx context.Context, owner string, repo string, opts *SecretScanningAlertListOptions) iter.Seq2[*SecretScanningAlert, error] {
 	return func(yield func(*SecretScanningAlert, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &SecretScanningAlertListOptions{}
@@ -7574,6 +7806,7 @@ func (s *SecretScanningService) ListAlertsForRepoIter(ctx context.Context, owner
 // ListCustomPatternsForEnterpriseIter returns an iterator that paginates through all results of ListCustomPatternsForEnterprise.
 func (s *SecretScanningService) ListCustomPatternsForEnterpriseIter(ctx context.Context, enterprise string, opts *SecretScanningCustomPatternListOptions) iter.Seq2[*SecretScanningCustomPattern, error] {
 	return func(yield func(*SecretScanningCustomPattern, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &SecretScanningCustomPatternListOptions{}
@@ -7605,6 +7838,7 @@ func (s *SecretScanningService) ListCustomPatternsForEnterpriseIter(ctx context.
 // ListCustomPatternsForOrgIter returns an iterator that paginates through all results of ListCustomPatternsForOrg.
 func (s *SecretScanningService) ListCustomPatternsForOrgIter(ctx context.Context, org string, opts *SecretScanningCustomPatternListOptions) iter.Seq2[*SecretScanningCustomPattern, error] {
 	return func(yield func(*SecretScanningCustomPattern, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &SecretScanningCustomPatternListOptions{}
@@ -7636,6 +7870,7 @@ func (s *SecretScanningService) ListCustomPatternsForOrgIter(ctx context.Context
 // ListCustomPatternsForRepoIter returns an iterator that paginates through all results of ListCustomPatternsForRepo.
 func (s *SecretScanningService) ListCustomPatternsForRepoIter(ctx context.Context, owner string, repo string, opts *SecretScanningCustomPatternListOptions) iter.Seq2[*SecretScanningCustomPattern, error] {
 	return func(yield func(*SecretScanningCustomPattern, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &SecretScanningCustomPatternListOptions{}
@@ -7667,6 +7902,7 @@ func (s *SecretScanningService) ListCustomPatternsForRepoIter(ctx context.Contex
 // ListLocationsForAlertIter returns an iterator that paginates through all results of ListLocationsForAlert.
 func (s *SecretScanningService) ListLocationsForAlertIter(ctx context.Context, owner string, repo string, number int64, opts *ListOptions) iter.Seq2[*SecretScanningAlertLocation, error] {
 	return func(yield func(*SecretScanningAlertLocation, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -7698,6 +7934,7 @@ func (s *SecretScanningService) ListLocationsForAlertIter(ctx context.Context, o
 // ListGlobalSecurityAdvisoriesIter returns an iterator that paginates through all results of ListGlobalSecurityAdvisories.
 func (s *SecurityAdvisoriesService) ListGlobalSecurityAdvisoriesIter(ctx context.Context, opts *ListGlobalSecurityAdvisoriesOptions) iter.Seq2[*GlobalSecurityAdvisory, error] {
 	return func(yield func(*GlobalSecurityAdvisory, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListGlobalSecurityAdvisoriesOptions{}
@@ -7730,6 +7967,7 @@ func (s *SecurityAdvisoriesService) ListGlobalSecurityAdvisoriesIter(ctx context
 // ListRepositorySecurityAdvisoriesIter returns an iterator that paginates through all results of ListRepositorySecurityAdvisories.
 func (s *SecurityAdvisoriesService) ListRepositorySecurityAdvisoriesIter(ctx context.Context, owner string, repo string, opts *ListRepositorySecurityAdvisoriesOptions) iter.Seq2[*SecurityAdvisory, error] {
 	return func(yield func(*SecurityAdvisory, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListRepositorySecurityAdvisoriesOptions{}
@@ -7762,6 +8000,7 @@ func (s *SecurityAdvisoriesService) ListRepositorySecurityAdvisoriesIter(ctx con
 // ListRepositorySecurityAdvisoriesForOrgIter returns an iterator that paginates through all results of ListRepositorySecurityAdvisoriesForOrg.
 func (s *SecurityAdvisoriesService) ListRepositorySecurityAdvisoriesForOrgIter(ctx context.Context, org string, opts *ListRepositorySecurityAdvisoriesOptions) iter.Seq2[*SecurityAdvisory, error] {
 	return func(yield func(*SecurityAdvisory, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListRepositorySecurityAdvisoriesOptions{}
@@ -7794,6 +8033,7 @@ func (s *SecurityAdvisoriesService) ListRepositorySecurityAdvisoriesForOrgIter(c
 // ListByIssueIter returns an iterator that paginates through all results of ListByIssue.
 func (s *SubIssueService) ListByIssueIter(ctx context.Context, owner string, repo string, issueNumber int64, opts *ListOptions) iter.Seq2[*SubIssue, error] {
 	return func(yield func(*SubIssue, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -7825,6 +8065,7 @@ func (s *SubIssueService) ListByIssueIter(ctx context.Context, owner string, rep
 // ListChildTeamsByParentIDIter returns an iterator that paginates through all results of ListChildTeamsByParentID.
 func (s *TeamsService) ListChildTeamsByParentIDIter(ctx context.Context, orgID int64, teamID int64, opts *ListOptions) iter.Seq2[*Team, error] {
 	return func(yield func(*Team, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -7856,6 +8097,7 @@ func (s *TeamsService) ListChildTeamsByParentIDIter(ctx context.Context, orgID i
 // ListChildTeamsByParentSlugIter returns an iterator that paginates through all results of ListChildTeamsByParentSlug.
 func (s *TeamsService) ListChildTeamsByParentSlugIter(ctx context.Context, org string, slug string, opts *ListOptions) iter.Seq2[*Team, error] {
 	return func(yield func(*Team, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -7887,6 +8129,7 @@ func (s *TeamsService) ListChildTeamsByParentSlugIter(ctx context.Context, org s
 // ListCommentsByIDIter returns an iterator that paginates through all results of ListCommentsByID.
 func (s *TeamsService) ListCommentsByIDIter(ctx context.Context, orgID int64, teamID int64, discussionNumber int, opts *DiscussionCommentListOptions) iter.Seq2[*DiscussionComment, error] {
 	return func(yield func(*DiscussionComment, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &DiscussionCommentListOptions{}
@@ -7918,6 +8161,7 @@ func (s *TeamsService) ListCommentsByIDIter(ctx context.Context, orgID int64, te
 // ListCommentsBySlugIter returns an iterator that paginates through all results of ListCommentsBySlug.
 func (s *TeamsService) ListCommentsBySlugIter(ctx context.Context, org string, slug string, discussionNumber int, opts *DiscussionCommentListOptions) iter.Seq2[*DiscussionComment, error] {
 	return func(yield func(*DiscussionComment, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &DiscussionCommentListOptions{}
@@ -7949,6 +8193,7 @@ func (s *TeamsService) ListCommentsBySlugIter(ctx context.Context, org string, s
 // ListDiscussionsByIDIter returns an iterator that paginates through all results of ListDiscussionsByID.
 func (s *TeamsService) ListDiscussionsByIDIter(ctx context.Context, orgID int64, teamID int64, opts *DiscussionListOptions) iter.Seq2[*TeamDiscussion, error] {
 	return func(yield func(*TeamDiscussion, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &DiscussionListOptions{}
@@ -7980,6 +8225,7 @@ func (s *TeamsService) ListDiscussionsByIDIter(ctx context.Context, orgID int64,
 // ListDiscussionsBySlugIter returns an iterator that paginates through all results of ListDiscussionsBySlug.
 func (s *TeamsService) ListDiscussionsBySlugIter(ctx context.Context, org string, slug string, opts *DiscussionListOptions) iter.Seq2[*TeamDiscussion, error] {
 	return func(yield func(*TeamDiscussion, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &DiscussionListOptions{}
@@ -8011,6 +8257,7 @@ func (s *TeamsService) ListDiscussionsBySlugIter(ctx context.Context, org string
 // ListExternalGroupsIter returns an iterator that paginates through all results of ListExternalGroups.
 func (s *TeamsService) ListExternalGroupsIter(ctx context.Context, org string, opts *ListExternalGroupsOptions) iter.Seq2[*ExternalGroup, error] {
 	return func(yield func(*ExternalGroup, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListExternalGroupsOptions{}
@@ -8046,6 +8293,7 @@ func (s *TeamsService) ListExternalGroupsIter(ctx context.Context, org string, o
 // ListIDPGroupsInOrganizationIter returns an iterator that paginates through all results of ListIDPGroupsInOrganization.
 func (s *TeamsService) ListIDPGroupsInOrganizationIter(ctx context.Context, org string, opts *ListIDPGroupsOptions) iter.Seq2[*IDPGroup, error] {
 	return func(yield func(*IDPGroup, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListIDPGroupsOptions{}
@@ -8082,6 +8330,7 @@ func (s *TeamsService) ListIDPGroupsInOrganizationIter(ctx context.Context, org 
 // ListPendingTeamInvitationsByIDIter returns an iterator that paginates through all results of ListPendingTeamInvitationsByID.
 func (s *TeamsService) ListPendingTeamInvitationsByIDIter(ctx context.Context, orgID int64, teamID int64, opts *ListOptions) iter.Seq2[*Invitation, error] {
 	return func(yield func(*Invitation, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -8113,6 +8362,7 @@ func (s *TeamsService) ListPendingTeamInvitationsByIDIter(ctx context.Context, o
 // ListPendingTeamInvitationsBySlugIter returns an iterator that paginates through all results of ListPendingTeamInvitationsBySlug.
 func (s *TeamsService) ListPendingTeamInvitationsBySlugIter(ctx context.Context, org string, slug string, opts *ListOptions) iter.Seq2[*Invitation, error] {
 	return func(yield func(*Invitation, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -8144,6 +8394,7 @@ func (s *TeamsService) ListPendingTeamInvitationsBySlugIter(ctx context.Context,
 // ListTeamMembersByIDIter returns an iterator that paginates through all results of ListTeamMembersByID.
 func (s *TeamsService) ListTeamMembersByIDIter(ctx context.Context, orgID int64, teamID int64, opts *TeamListTeamMembersOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &TeamListTeamMembersOptions{}
@@ -8175,6 +8426,7 @@ func (s *TeamsService) ListTeamMembersByIDIter(ctx context.Context, orgID int64,
 // ListTeamMembersBySlugIter returns an iterator that paginates through all results of ListTeamMembersBySlug.
 func (s *TeamsService) ListTeamMembersBySlugIter(ctx context.Context, org string, slug string, opts *TeamListTeamMembersOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &TeamListTeamMembersOptions{}
@@ -8206,6 +8458,7 @@ func (s *TeamsService) ListTeamMembersBySlugIter(ctx context.Context, org string
 // ListTeamReposByIDIter returns an iterator that paginates through all results of ListTeamReposByID.
 func (s *TeamsService) ListTeamReposByIDIter(ctx context.Context, orgID int64, teamID int64, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -8237,6 +8490,7 @@ func (s *TeamsService) ListTeamReposByIDIter(ctx context.Context, orgID int64, t
 // ListTeamReposBySlugIter returns an iterator that paginates through all results of ListTeamReposBySlug.
 func (s *TeamsService) ListTeamReposBySlugIter(ctx context.Context, org string, slug string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -8268,6 +8522,7 @@ func (s *TeamsService) ListTeamReposBySlugIter(ctx context.Context, org string, 
 // ListTeamsIter returns an iterator that paginates through all results of ListTeams.
 func (s *TeamsService) ListTeamsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Team, error] {
 	return func(yield func(*Team, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -8299,6 +8554,7 @@ func (s *TeamsService) ListTeamsIter(ctx context.Context, org string, opts *List
 // ListUserTeamsIter returns an iterator that paginates through all results of ListUserTeams.
 func (s *TeamsService) ListUserTeamsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*Team, error] {
 	return func(yield func(*Team, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -8330,6 +8586,7 @@ func (s *TeamsService) ListUserTeamsIter(ctx context.Context, opts *ListOptions)
 // ListAttestationsIter returns an iterator that paginates through all results of ListAttestations.
 func (s *UsersService) ListAttestationsIter(ctx context.Context, user string, subjectDigest string, opts *ListOptions) iter.Seq2[*Attestation, error] {
 	return func(yield func(*Attestation, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -8365,6 +8622,7 @@ func (s *UsersService) ListAttestationsIter(ctx context.Context, user string, su
 // ListBlockedUsersIter returns an iterator that paginates through all results of ListBlockedUsers.
 func (s *UsersService) ListBlockedUsersIter(ctx context.Context, opts *ListOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -8396,6 +8654,7 @@ func (s *UsersService) ListBlockedUsersIter(ctx context.Context, opts *ListOptio
 // ListEmailsIter returns an iterator that paginates through all results of ListEmails.
 func (s *UsersService) ListEmailsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*UserEmail, error] {
 	return func(yield func(*UserEmail, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -8427,6 +8686,7 @@ func (s *UsersService) ListEmailsIter(ctx context.Context, opts *ListOptions) it
 // ListFollowersIter returns an iterator that paginates through all results of ListFollowers.
 func (s *UsersService) ListFollowersIter(ctx context.Context, user string, opts *ListOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -8458,6 +8718,7 @@ func (s *UsersService) ListFollowersIter(ctx context.Context, user string, opts 
 // ListFollowingIter returns an iterator that paginates through all results of ListFollowing.
 func (s *UsersService) ListFollowingIter(ctx context.Context, user string, opts *ListOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -8489,6 +8750,7 @@ func (s *UsersService) ListFollowingIter(ctx context.Context, user string, opts 
 // ListGPGKeysIter returns an iterator that paginates through all results of ListGPGKeys.
 func (s *UsersService) ListGPGKeysIter(ctx context.Context, user string, opts *ListOptions) iter.Seq2[*GPGKey, error] {
 	return func(yield func(*GPGKey, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -8520,6 +8782,7 @@ func (s *UsersService) ListGPGKeysIter(ctx context.Context, user string, opts *L
 // ListInvitationsIter returns an iterator that paginates through all results of ListInvitations.
 func (s *UsersService) ListInvitationsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*RepositoryInvitation, error] {
 	return func(yield func(*RepositoryInvitation, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -8551,6 +8814,7 @@ func (s *UsersService) ListInvitationsIter(ctx context.Context, opts *ListOption
 // ListKeysIter returns an iterator that paginates through all results of ListKeys.
 func (s *UsersService) ListKeysIter(ctx context.Context, user string, opts *ListOptions) iter.Seq2[*Key, error] {
 	return func(yield func(*Key, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -8582,6 +8846,7 @@ func (s *UsersService) ListKeysIter(ctx context.Context, user string, opts *List
 // ListPackageVersionsIter returns an iterator that paginates through all results of ListPackageVersions.
 func (s *UsersService) ListPackageVersionsIter(ctx context.Context, packageType string, packageName string, opts *ListPackageVersionsOptions) iter.Seq2[*PackageVersion, error] {
 	return func(yield func(*PackageVersion, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListPackageVersionsOptions{}
@@ -8613,6 +8878,7 @@ func (s *UsersService) ListPackageVersionsIter(ctx context.Context, packageType 
 // ListPackagesIter returns an iterator that paginates through all results of ListPackages.
 func (s *UsersService) ListPackagesIter(ctx context.Context, user string, opts *PackageListOptions) iter.Seq2[*Package, error] {
 	return func(yield func(*Package, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &PackageListOptions{}
@@ -8644,6 +8910,7 @@ func (s *UsersService) ListPackagesIter(ctx context.Context, user string, opts *
 // ListPublicEmailsIter returns an iterator that paginates through all results of ListPublicEmails.
 func (s *UsersService) ListPublicEmailsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*UserEmail, error] {
 	return func(yield func(*UserEmail, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -8675,6 +8942,7 @@ func (s *UsersService) ListPublicEmailsIter(ctx context.Context, opts *ListOptio
 // ListSSHSigningKeysIter returns an iterator that paginates through all results of ListSSHSigningKeys.
 func (s *UsersService) ListSSHSigningKeysIter(ctx context.Context, user string, opts *ListOptions) iter.Seq2[*SSHSigningKey, error] {
 	return func(yield func(*SSHSigningKey, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -8706,6 +8974,7 @@ func (s *UsersService) ListSSHSigningKeysIter(ctx context.Context, user string, 
 // ListSocialAccountsIter returns an iterator that paginates through all results of ListSocialAccounts.
 func (s *UsersService) ListSocialAccountsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*SocialAccount, error] {
 	return func(yield func(*SocialAccount, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
@@ -8737,6 +9006,7 @@ func (s *UsersService) ListSocialAccountsIter(ctx context.Context, opts *ListOpt
 // ListUserSocialAccountsIter returns an iterator that paginates through all results of ListUserSocialAccounts.
 func (s *UsersService) ListUserSocialAccountsIter(ctx context.Context, username string, opts *ListOptions) iter.Seq2[*SocialAccount, error] {
 	return func(yield func(*SocialAccount, error) bool) {
+		opts := opts // Keep pagination state local to this traversal.
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
 			opts = &ListOptions{}
