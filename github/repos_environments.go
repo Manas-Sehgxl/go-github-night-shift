@@ -62,7 +62,8 @@ type ProtectionRule struct {
 	Reviewers         []*RequiredReviewer `json:"reviewers,omitempty"`
 }
 
-// RequiredReviewer represents a required reviewer.
+// RequiredReviewer represents a required reviewer. Reviewer is a *User, *Team,
+// or *EnterpriseTeam, depending on Type.
 type RequiredReviewer struct {
 	Type     *string `json:"type,omitempty"`
 	Reviewer any     `json:"reviewer,omitempty"`
@@ -75,7 +76,6 @@ type EnvironmentListOptions struct {
 }
 
 // UnmarshalJSON implements the json.Unmarshaler interface.
-// This helps us handle the fact that RequiredReviewer can have either a User or Team type reviewer field.
 func (r *RequiredReviewer) UnmarshalJSON(data []byte) error {
 	type aliasReviewer RequiredReviewer
 	var reviewer aliasReviewer
@@ -86,28 +86,26 @@ func (r *RequiredReviewer) UnmarshalJSON(data []byte) error {
 	r.Type = reviewer.Type
 	if reviewer.Type == nil {
 		r.Reviewer = nil
-		return errors.New("reviewer.Type is nil, not a string of 'User' or 'Team', unable to unmarshal")
+		return errors.New("reviewer.Type is nil, not a string of 'User', 'Team', or 'EnterpriseTeam', unable to unmarshal")
 	}
 
 	switch *reviewer.Type {
 	case "User":
 		reviewer.Reviewer = &User{}
-		if err := json.Unmarshal(data, &reviewer); err != nil {
-			return err
-		}
-		r.Reviewer = reviewer.Reviewer
 	case "Team":
 		reviewer.Reviewer = &Team{}
-		if err := json.Unmarshal(data, &reviewer); err != nil {
-			return err
-		}
-		r.Reviewer = reviewer.Reviewer
+	case "EnterpriseTeam":
+		reviewer.Reviewer = &EnterpriseTeam{}
 	default:
 		r.Type = nil
 		r.Reviewer = nil
-		return fmt.Errorf("reviewer.Type is %T, not a string of 'User' or 'Team', unable to unmarshal", reviewer.Type)
+		return fmt.Errorf("reviewer.Type is %q, not a string of 'User', 'Team', or 'EnterpriseTeam', unable to unmarshal", *reviewer.Type)
 	}
 
+	if err := json.Unmarshal(data, &reviewer); err != nil {
+		return err
+	}
+	r.Reviewer = reviewer.Reviewer
 	return nil
 }
 
