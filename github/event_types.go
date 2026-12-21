@@ -397,7 +397,8 @@ type Discussion struct {
 	DiscussionCategory *DiscussionCategory `json:"category,omitempty"`
 	AnswerHTMLURL      *string             `json:"answer_html_url,omitempty"`
 	AnswerChosenAt     *Timestamp          `json:"answer_chosen_at,omitempty"`
-	AnswerChosenBy     *string             `json:"answer_chosen_by,omitempty"`
+	AnswerChosenBy     *string             `json:"-"` // Login of the user who chose the answer, or the legacy string value.
+	AnswerChosenByUser *User               `json:"-"` // User who chose the answer; takes precedence over AnswerChosenBy when marshaling.
 	HTMLURL            *string             `json:"html_url,omitempty"`
 	ID                 *int64              `json:"id,omitempty"`
 	NodeID             *string             `json:"node_id,omitempty"`
@@ -418,6 +419,61 @@ type Discussion struct {
 	AuthorAssociation *string `json:"author_association,omitempty"`
 	ActiveLockReason  *string `json:"active_lock_reason,omitempty"`
 	Body              *string `json:"body,omitempty"`
+}
+
+// GetAnswerChosenByUser returns the user who chose the answer, or nil if unavailable.
+func (d *Discussion) GetAnswerChosenByUser() *User {
+	if d == nil {
+		return nil
+	}
+	return d.AnswerChosenByUser
+}
+
+// UnmarshalJSON decodes the answer chooser as a user or a legacy login string.
+func (d *Discussion) UnmarshalJSON(data []byte) error {
+	type alias Discussion
+	wire := struct {
+		*alias
+		AnswerChosenBy json.RawMessage `json:"answer_chosen_by"`
+	}{alias: (*alias)(d)}
+	if err := json.Unmarshal(data, &wire); err != nil {
+		return err
+	}
+	if len(wire.AnswerChosenBy) == 0 {
+		return nil
+	}
+
+	var login *string
+	var user *User
+	if wire.AnswerChosenBy[0] == '"' {
+		if err := json.Unmarshal(wire.AnswerChosenBy, &login); err != nil {
+			return err
+		}
+	} else {
+		if err := json.Unmarshal(wire.AnswerChosenBy, &user); err != nil {
+			return err
+		}
+		if user != nil {
+			login = user.Login
+		}
+	}
+	d.AnswerChosenBy, d.AnswerChosenByUser = login, user
+	return nil
+}
+
+// MarshalJSON encodes the answer chooser as a user when available, or as a legacy login string.
+func (d Discussion) MarshalJSON() ([]byte, error) {
+	type alias Discussion
+	wire := struct {
+		alias
+		AnswerChosenBy any `json:"answer_chosen_by,omitempty"`
+	}{alias: alias(d)}
+	if d.AnswerChosenByUser != nil {
+		wire.AnswerChosenBy = d.AnswerChosenByUser
+	} else if d.AnswerChosenBy != nil {
+		wire.AnswerChosenBy = d.AnswerChosenBy
+	}
+	return json.Marshal(wire)
 }
 
 // DiscussionCategory represents a discussion category in a GitHub DiscussionEvent.
