@@ -39,9 +39,7 @@ var (
 	check   = flag.Bool("check", false, "Check whether generated files are up to date")
 	verbose = flag.Bool("v", false, "Print verbose log messages")
 
-	sourceTmpl = template.Must(template.New("source").Funcs(template.FuncMap{
-		"hasPrefix": strings.HasPrefix,
-	}).Parse(source))
+	sourceTmpl = template.Must(template.New("source").Parse(source))
 
 	testTmpl = template.Must(template.New("test").Parse(test))
 )
@@ -130,6 +128,7 @@ type method struct {
 	UseAfter             bool
 	UseCursor            bool
 	WrappedItemsField    string
+	WrapperType          string
 	TestJSON1            string
 	TestJSON2            string
 	TestJSON3            string
@@ -404,6 +403,10 @@ func (t *templateData) collectMethodInfo(fd *ast.FuncDecl) (*methodInfo, bool) {
 				optsName = name.Name
 				hasOpts = true
 				optsIsPtr = strings.HasPrefix(typeStr, "*")
+				if !optsIsPtr {
+					// The pagination callback always receives a pointer to its working options.
+					callArgs[len(callArgs)-1] = "*" + name.Name
+				}
 			}
 		}
 		// second pass: generate testCallArgs after optsName is identified
@@ -570,6 +573,7 @@ func (t *templateData) processReturnStarExpr(fd *ast.FuncDecl, starRet *ast.Star
 		UseAfter:             methodInfo.UseAfter,
 		UseCursor:            methodInfo.UseCursor,
 		WrappedItemsField:    itemsField,
+		WrapperType:          wrapperType,
 		TestJSON1:            testJSON1,
 		TestJSON2:            testJSON2,
 		TestJSON3:            testJSON3,
@@ -683,72 +687,23 @@ import (
 {{range .Methods}}
 // {{.IterMethod}} returns an iterator that paginates through all results of {{.MethodName}}.
 func ({{.RecvVar}} *{{.RecvType}}) {{.IterMethod}}({{.Args}}) iter.Seq2[{{.ReturnType}}, error] {
-	return func(yield func({{.ReturnType}}, error) bool) {
-		{{if .OptsIsPtr -}}
-		// Create a copy of opts to avoid mutating the caller's struct
-		if {{.OptsName}} == nil {
-			{{.OptsName}} = &{{.OptsType}}{}
-		} else {
-			{{.OptsName}} = new(*{{.OptsName}})
-		}
-
-		{{end}}
-		for {
-			results, resp, err := {{.RecvVar}}.{{.MethodName}}({{.CallArgs}})
-			if err != nil {
-				yield({{if hasPrefix .ReturnType "*"}}nil{{else}}*new({{.ReturnType}}){{end}}, err)
-				return
-			}
-
-			{{if .WrappedItemsField -}}
-			var iterItems []{{.ReturnType}}
-			if results != nil {
-				iterItems = results.{{.WrappedItemsField}}
-			}
-			for _, item := range iterItems {
-			{{else -}}
-			for _, item := range results {
-			{{end -}}
-				if !yield(item, nil) {
-					return
-				}
-			}
-
-			{{if and .UseListCursorOptions .UseListOptions}}
-			if resp.After == "" && resp.NextPage == 0 {
-				break
-			}
-			{{.OptsName}}.ListCursorOptions.After = resp.After
-			{{.OptsName}}.ListOptions.Page = resp.NextPage
-			{{else if .UseListCursorOptions}}
-			if resp.After == "" && resp.NextPageToken == "" {
-				break
-			}
-			{{.OptsName}}.ListCursorOptions.After = resp.After
-			{{.OptsName}}.ListCursorOptions.Page = resp.NextPageToken
-			{{else if .UseListOptions}}
-			if resp.NextPage == 0 {
-				break
-			}
-			{{.OptsName}}.ListOptions.Page = resp.NextPage
-			{{else if .UsePage}}
-			if resp.NextPage == 0 {
-				break
-			}
-			{{.OptsName}}.Page = resp.NextPage
-			{{else if .UseAfter}}
-			if resp.After == "" {
-				break
-			}
-			{{.OptsName}}.After = resp.After
-			{{else if .UseCursor}}
-			if resp.Cursor == "" {
-				break
-			}
-			{{.OptsName}}.Cursor = resp.Cursor
-			{{end -}}
-		}
-	}
+	return {{if .WrappedItemsField}}paginateWrapped{{else}}paginate{{end}}({{if not .OptsIsPtr}}&{{end}}{{.OptsName}}, func({{.OptsName}} *{{.OptsType}}) ({{if .WrappedItemsField}}*{{.WrapperType}}{{else}}[]{{.ReturnType}}{{end}}, *Response, error) {
+		return {{.RecvVar}}.{{.MethodName}}({{.CallArgs}})
+	}, {{if .WrappedItemsField}}func(result *{{.WrapperType}}) []{{.ReturnType}} { return result.{{.WrappedItemsField}} }, {{end}}func({{.OptsName}} *{{.OptsType}}, resp *Response) bool {
+		{{if and .UseListCursorOptions .UseListOptions -}}
+		return advanceMixedPage(&{{.OptsName}}.ListCursorOptions, &{{.OptsName}}.ListOptions, resp)
+		{{else if .UseListCursorOptions -}}
+		return advanceCursorPage(&{{.OptsName}}.ListCursorOptions, resp)
+		{{else if .UseListOptions -}}
+		return advancePage(&{{.OptsName}}.ListOptions.Page, resp.NextPage)
+		{{else if .UsePage -}}
+		return advancePage(&{{.OptsName}}.Page, resp.NextPage)
+		{{else if .UseAfter -}}
+		return advancePage(&{{.OptsName}}.After, resp.After)
+		{{else if .UseCursor -}}
+		return advancePage(&{{.OptsName}}.Cursor, resp.Cursor)
+		{{end -}}
+	})
 }
 {{end}}
 `

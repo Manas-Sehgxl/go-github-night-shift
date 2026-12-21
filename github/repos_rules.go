@@ -48,12 +48,7 @@ func (s *RepositoriesService) ListRulesForBranch(ctx context.Context, owner, rep
 // type switch to determine what item is being returned for each iteration.
 func (s *RepositoriesService) ListRulesForBranchIter(ctx context.Context, owner, repo, branch string, opts *ListOptions) iter.Seq2[any, error] {
 	return func(yield func(any, error) bool) {
-		// Create a copy of opts to avoid mutating the caller's struct
-		if opts == nil {
-			opts = &ListOptions{}
-		} else {
-			opts = new(*opts)
-		}
+		opts := copyIteratorOptions(opts)
 
 		for {
 			results, resp, err := s.ListRulesForBranch(ctx, owner, repo, branch, opts)
