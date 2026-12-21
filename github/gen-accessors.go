@@ -52,12 +52,14 @@ var (
 		"AbuseRateLimitError.GetResponse": true,
 		"Client.GetBaseURL":               true,
 		"Client.GetUploadURL":             true,
-		"ErrorResponse.GetResponse":       true,
-		"MarketplaceService.GetStubbed":   true,
-		"PackageVersion.GetBody":          true,
-		"PackageVersion.GetMetadata":      true,
-		"RateLimitError.GetResponse":      true,
-		"RepositoryContent.GetContent":    true,
+		// The compatibility field has a handwritten accessor and regression tests.
+		"Discussion.GetAnswerChosenByUser": true,
+		"ErrorResponse.GetResponse":        true,
+		"MarketplaceService.GetStubbed":    true,
+		"PackageVersion.GetBody":           true,
+		"PackageVersion.GetMetadata":       true,
+		"RateLimitError.GetResponse":       true,
+		"RepositoryContent.GetContent":     true,
 	}
 	// skipStructs lists structs to skip.
 	skipStructs = map[string]bool{
