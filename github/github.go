@@ -1373,6 +1373,9 @@ const (
 	//   context.WithValue(context.Background(), github.BypassRateLimitCheck, true)
 	BypassRateLimitCheck requestContext = iota
 
+	// SleepUntilPrimaryRateLimitResetWhenRateLimited lets a request wait for a
+	// primary rate limit to reset. After a rate-limit response, the client retries
+	// once, but only if the request has no body or its body can be recreated.
 	SleepUntilPrimaryRateLimitResetWhenRateLimited
 )
 
@@ -1409,7 +1412,13 @@ func (c *Client) checkRequestAPIVersionBeforeDo(req *http.Request) error {
 // response's Body. If rate limit is exceeded and reset time is in the future,
 // bareDo returns *RateLimitError immediately without making a network API call.
 func (c *Client) bareDo(caller *http.Client, req *http.Request) (*Response, error) {
+	return c.bareDoWithReplay(caller, req, nil)
+}
+
+// A non-nil rateLimitedResponse marks a retry after a primary rate-limit response.
+func (c *Client) bareDoWithReplay(caller *http.Client, req *http.Request, rateLimitedResponse *Response) (*Response, error) {
 	ctx := req.Context()
+	hasBody := req.Body != nil && req.Body != http.NoBody
 
 	if err := c.checkRequestAPIVersionBeforeDo(req); err != nil {
 		return nil, err
@@ -1436,6 +1445,16 @@ func (c *Client) bareDo(caller *http.Client, req *http.Request) (*Response, erro
 				}, err
 			}
 		}
+	}
+
+	if rateLimitedResponse != nil && hasBody {
+		// Clone shares the original, consumed Body. Recreate it only after the
+		// preflight checks so caller.Do is responsible for closing the new body.
+		body, err := req.GetBody()
+		if err != nil {
+			return rateLimitedResponse, err
+		}
+		req.Body = body
 	}
 
 	resp, err := caller.Do(req)
@@ -1498,12 +1517,15 @@ func (c *Client) bareDo(caller *http.Client, req *http.Request) (*Response, erro
 		var rateLimitError *RateLimitError
 		if errors.As(err, &rateLimitError) &&
 			ctx.Value(SleepUntilPrimaryRateLimitResetWhenRateLimited) != nil {
+			if hasBody && req.GetBody == nil {
+				return response, err
+			}
 			if err := sleepUntilResetWithBuffer(ctx, rateLimitError.Rate.Reset.Time); err != nil {
 				return response, err
 			}
-			// retry the request now the rate limit should have been reset
+			// Disable further retries for this request.
 			newReq := req.Clone(context.WithValue(ctx, SleepUntilPrimaryRateLimitResetWhenRateLimited, nil))
-			return c.bareDo(caller, newReq)
+			return c.bareDoWithReplay(caller, newReq, response)
 		}
 
 		// Update the secondary rate limit if we hit it.
