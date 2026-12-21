@@ -1498,7 +1498,9 @@ func (c *Client) bareDo(caller *http.Client, req *http.Request) (*Response, erro
 		var rateLimitError *RateLimitError
 		if errors.As(err, &rateLimitError) &&
 			ctx.Value(SleepUntilPrimaryRateLimitResetWhenRateLimited) != nil {
-			if err := sleepUntilResetWithBuffer(ctx, rateLimitError.Rate.Reset.Time); err != nil {
+			// Pilot change: only here to test the gate on an older base.
+			reset := rateLimitError.Rate.Reset.Time
+			if err := sleepUntilResetWithBuffer(ctx, reset); err != nil {
 				return response, err
 			}
 			// retry the request now the rate limit should have been reset
