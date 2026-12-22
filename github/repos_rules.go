@@ -49,6 +49,7 @@ func (s *RepositoriesService) ListRulesForBranch(ctx context.Context, owner, rep
 func (s *RepositoriesService) ListRulesForBranchIter(ctx context.Context, owner, repo, branch string, opts *ListOptions) iter.Seq2[any, error] {
 	return func(yield func(any, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -144,6 +145,21 @@ func (s *RepositoriesService) ListRulesForBranchIter(ctx context.Context, owner,
 				}
 			}
 			for _, item := range results.CodeScanning {
+				if !yield(item, nil) {
+					return
+				}
+			}
+			for _, item := range results.CodeQuality {
+				if !yield(item, nil) {
+					return
+				}
+			}
+			for _, item := range results.CodeCoverage {
+				if !yield(item, nil) {
+					return
+				}
+			}
+			for _, item := range results.LicenseComplianceScanning {
 				if !yield(item, nil) {
 					return
 				}

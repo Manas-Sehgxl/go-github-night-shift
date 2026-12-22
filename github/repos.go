@@ -10,7 +10,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"net/http"
 	"net/url"
 	"strings"
 )
@@ -535,6 +534,10 @@ type CreateRepositoryRequest struct {
 	MergeCommitTitle          *string        `json:"merge_commit_title,omitempty"`
 	MergeCommitMessage        *string        `json:"merge_commit_message,omitempty"`
 	CustomProperties          map[string]any `json:"custom_properties,omitempty"`
+
+	// HashAlgorithm is the hash algorithm used to store the repository's Git objects.
+	// Can be one of: "sha1", "sha256". It cannot be changed after the repository is created.
+	HashAlgorithm *string `json:"hash_algorithm,omitempty"`
 }
 
 func (r CreateRepositoryRequest) String() string { return Stringify(r) }
@@ -685,6 +688,33 @@ func (s *RepositoriesService) GetByID(ctx context.Context, id int64) (*Repositor
 	}
 
 	return repository, resp, nil
+}
+
+// RepositoryHashAlgorithm represents the hash algorithm used to store a repository's Git objects.
+type RepositoryHashAlgorithm struct {
+	// HashAlgorithm is one of: "sha1", "sha256".
+	HashAlgorithm string `json:"hash_algorithm"`
+}
+
+// GetHashAlgorithm gets the hash algorithm used to store a repository's Git objects.
+//
+// GitHub API docs: https://docs.github.com/rest/repos/repos?apiVersion=2022-11-28#get-the-hash-algorithm-for-a-repository
+//
+//meta:operation GET /repos/{owner}/{repo}/hash-algorithm
+func (s *RepositoriesService) GetHashAlgorithm(ctx context.Context, owner, repo string) (*RepositoryHashAlgorithm, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/hash-algorithm", owner, repo)
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var hashAlgorithm *RepositoryHashAlgorithm
+	resp, err := s.client.Do(req, &hashAlgorithm)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return hashAlgorithm, resp, nil
 }
 
 // Edit updates a repository.
@@ -1262,21 +1292,21 @@ type PullRequestReviewsEnforcementRequest struct {
 	RequireLastPushApproval *bool `json:"require_last_push_approval,omitempty"`
 }
 
-// PullRequestReviewsEnforcementUpdate represents request to patch the pull request review
+// UpdatePullRequestReviewEnforcementRequest represents request to patch the pull request review
 // enforcement of a protected branch. It is separate from PullRequestReviewsEnforcementRequest above
 // because the patch request does not require all fields to be initialized.
-type PullRequestReviewsEnforcementUpdate struct {
+type UpdatePullRequestReviewEnforcementRequest struct {
 	// Allow specific users, teams, or apps to bypass pull request requirements.
-	BypassPullRequestAllowancesRequest *BypassPullRequestAllowancesRequest `json:"bypass_pull_request_allowances,omitempty"`
+	BypassPullRequestAllowances *BypassPullRequestAllowancesRequest `json:"bypass_pull_request_allowances,omitempty"`
 	// Specifies which users, teams and apps can dismiss pull request reviews. Can be omitted.
-	DismissalRestrictionsRequest *DismissalRestrictionsRequest `json:"dismissal_restrictions,omitempty"`
+	DismissalRestrictions *DismissalRestrictionsRequest `json:"dismissal_restrictions,omitempty"`
 	// Specifies if approved reviews can be dismissed automatically, when a new commit is pushed. Can be omitted.
 	DismissStaleReviews *bool `json:"dismiss_stale_reviews,omitempty"`
 	// RequireCodeOwnerReviews specifies if merging pull requests is blocked until code owners have reviewed.
 	RequireCodeOwnerReviews *bool `json:"require_code_owner_reviews,omitempty"`
 	// RequiredApprovingReviewCount specifies the number of approvals required before the pull request can be merged.
 	// Valid values are 1 - 6 or 0 to not require reviewers.
-	RequiredApprovingReviewCount int `json:"required_approving_review_count"`
+	RequiredApprovingReviewCount *int `json:"required_approving_review_count,omitempty"`
 	// RequireLastPushApproval specifies whether the last pusher to a pull request branch can approve it.
 	RequireLastPushApproval *bool `json:"require_last_push_approval,omitempty"`
 }
@@ -1428,19 +1458,36 @@ func (s *RepositoriesService) ListBranches(ctx context.Context, owner, repo stri
 func (s *RepositoriesService) GetBranch(ctx context.Context, owner, repo, branch string, maxRedirects int) (*Branch, *Response, error) {
 	u := fmt.Sprintf("repos/%v/%v/branches/%v", owner, repo, url.PathEscape(branch))
 
-	resp, err := s.client.roundTripWithOptionalFollowRedirect(ctx, u, maxRedirects)
-	if err != nil {
-		return nil, nil, err
-	}
-	defer resp.Body.Close()
-
-	if resp.StatusCode != http.StatusOK {
-		return nil, newResponse(resp), fmt.Errorf("unexpected status code: %v", resp.Status)
+	var resp *Response
+	if s.client.rateLimitRedirectionalEndpoints {
+		req, err := s.client.NewRequest(ctx, "GET", u, nil)
+		if err != nil {
+			return nil, nil, err
+		}
+		location, r, err := s.client.bareDoUntilFound(req, maxRedirects)
+		if err != nil {
+			return nil, r, err
+		}
+		defer r.Body.Close()
+		if location != nil {
+			return nil, r, fmt.Errorf("unexpected status code: %v", r.Status)
+		}
+		resp = r
+	} else {
+		r, err := s.client.roundTripWithOptionalFollowRedirect(ctx, u, maxRedirects)
+		if err != nil {
+			return nil, nil, err
+		}
+		defer r.Body.Close()
+		if err := CheckResponse(r); err != nil {
+			return nil, newResponse(r), err
+		}
+		resp = newResponse(r)
 	}
 
 	var b *Branch
-	err = json.NewDecoder(resp.Body).Decode(&b)
-	return b, newResponse(resp), err
+	err := json.NewDecoder(resp.Body).Decode(&b)
+	return b, resp, err
 }
 
 // renameBranchRequest represents a request to rename a branch.
@@ -1763,7 +1810,7 @@ func (s *RepositoriesService) GetPullRequestReviewEnforcement(ctx context.Contex
 // GitHub API docs: https://docs.github.com/rest/branches/branch-protection?apiVersion=2022-11-28#update-pull-request-review-protection
 //
 //meta:operation PATCH /repos/{owner}/{repo}/branches/{branch}/protection/required_pull_request_reviews
-func (s *RepositoriesService) UpdatePullRequestReviewEnforcement(ctx context.Context, owner, repo, branch string, body *PullRequestReviewsEnforcementUpdate) (*PullRequestReviewsEnforcement, *Response, error) {
+func (s *RepositoriesService) UpdatePullRequestReviewEnforcement(ctx context.Context, owner, repo, branch string, body UpdatePullRequestReviewEnforcementRequest) (*PullRequestReviewsEnforcement, *Response, error) {
 	u := fmt.Sprintf("repos/%v/%v/branches/%v/protection/required_pull_request_reviews", owner, repo, url.PathEscape(branch))
 	req, err := s.client.NewRequest(ctx, "PATCH", u, body)
 	if err != nil {

@@ -2571,6 +2571,39 @@ func TestAnalysesListOptions_GetSarifID(tt *testing.T) {
 	a.GetSarifID()
 }
 
+func TestAnnouncementBanner_GetAnnouncement(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	a := &AnnouncementBanner{Announcement: &zeroValue}
+	a.GetAnnouncement()
+	a = &AnnouncementBanner{}
+	a.GetAnnouncement()
+	a = nil
+	a.GetAnnouncement()
+}
+
+func TestAnnouncementBanner_GetExpiresAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	a := &AnnouncementBanner{ExpiresAt: &zeroValue}
+	a.GetExpiresAt()
+	a = &AnnouncementBanner{}
+	a.GetExpiresAt()
+	a = nil
+	a.GetExpiresAt()
+}
+
+func TestAnnouncementBanner_GetUserDismissible(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	a := &AnnouncementBanner{UserDismissible: &zeroValue}
+	a.GetUserDismissible()
+	a = &AnnouncementBanner{}
+	a.GetUserDismissible()
+	a = nil
+	a.GetUserDismissible()
+}
+
 func TestAPIMeta_GetActions(tt *testing.T) {
 	tt.Parallel()
 	zeroValue := []string{}
@@ -5349,6 +5382,17 @@ func TestBranchRules_GetBranchNamePattern(tt *testing.T) {
 	b.GetBranchNamePattern()
 }
 
+func TestBranchRules_GetCodeCoverage(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*CodeCoverageBranchRule{}
+	b := &BranchRules{CodeCoverage: zeroValue}
+	b.GetCodeCoverage()
+	b = &BranchRules{}
+	b.GetCodeCoverage()
+	b = nil
+	b.GetCodeCoverage()
+}
+
 func TestBranchRules_GetCodeQuality(tt *testing.T) {
 	tt.Parallel()
 	zeroValue := []*CodeQualityBranchRule{}
@@ -5457,6 +5501,17 @@ func TestBranchRules_GetFilePathRestriction(tt *testing.T) {
 	b.GetFilePathRestriction()
 	b = nil
 	b.GetFilePathRestriction()
+}
+
+func TestBranchRules_GetLicenseComplianceScanning(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*BranchRuleMetadata{}
+	b := &BranchRules{LicenseComplianceScanning: zeroValue}
+	b.GetLicenseComplianceScanning()
+	b = &BranchRules{}
+	b.GetLicenseComplianceScanning()
+	b = nil
+	b.GetLicenseComplianceScanning()
 }
 
 func TestBranchRules_GetMaxFilePathLength(tt *testing.T) {
@@ -5709,6 +5764,168 @@ func TestBypassReviewer_GetSecurityConfigurationID(tt *testing.T) {
 	b.GetSecurityConfigurationID()
 	b = nil
 	b.GetSecurityConfigurationID()
+}
+
+func TestCampaign_GetAlertStats(tt *testing.T) {
+	tt.Parallel()
+	c := &Campaign{}
+	c.GetAlertStats()
+	c = nil
+	c.GetAlertStats()
+}
+
+func TestCampaign_GetClosedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	c := &Campaign{ClosedAt: &zeroValue}
+	c.GetClosedAt()
+	c = &Campaign{}
+	c.GetClosedAt()
+	c = nil
+	c.GetClosedAt()
+}
+
+func TestCampaign_GetContactLink(tt *testing.T) {
+	tt.Parallel()
+	c := &Campaign{}
+	c.GetContactLink()
+	c = nil
+	c.GetContactLink()
+}
+
+func TestCampaign_GetCreatedAt(tt *testing.T) {
+	tt.Parallel()
+	c := &Campaign{}
+	c.GetCreatedAt()
+	c = nil
+	c.GetCreatedAt()
+}
+
+func TestCampaign_GetDescription(tt *testing.T) {
+	tt.Parallel()
+	c := &Campaign{}
+	c.GetDescription()
+	c = nil
+	c.GetDescription()
+}
+
+func TestCampaign_GetEndsAt(tt *testing.T) {
+	tt.Parallel()
+	c := &Campaign{}
+	c.GetEndsAt()
+	c = nil
+	c.GetEndsAt()
+}
+
+func TestCampaign_GetManagers(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*User{}
+	c := &Campaign{Managers: zeroValue}
+	c.GetManagers()
+	c = &Campaign{}
+	c.GetManagers()
+	c = nil
+	c.GetManagers()
+}
+
+func TestCampaign_GetName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &Campaign{Name: &zeroValue}
+	c.GetName()
+	c = &Campaign{}
+	c.GetName()
+	c = nil
+	c.GetName()
+}
+
+func TestCampaign_GetNumber(tt *testing.T) {
+	tt.Parallel()
+	c := &Campaign{}
+	c.GetNumber()
+	c = nil
+	c.GetNumber()
+}
+
+func TestCampaign_GetPublishedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	c := &Campaign{PublishedAt: &zeroValue}
+	c.GetPublishedAt()
+	c = &Campaign{}
+	c.GetPublishedAt()
+	c = nil
+	c.GetPublishedAt()
+}
+
+func TestCampaign_GetState(tt *testing.T) {
+	tt.Parallel()
+	c := &Campaign{}
+	c.GetState()
+	c = nil
+	c.GetState()
+}
+
+func TestCampaign_GetTeamManagers(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*Team{}
+	c := &Campaign{TeamManagers: zeroValue}
+	c.GetTeamManagers()
+	c = &Campaign{}
+	c.GetTeamManagers()
+	c = nil
+	c.GetTeamManagers()
+}
+
+func TestCampaign_GetUpdatedAt(tt *testing.T) {
+	tt.Parallel()
+	c := &Campaign{}
+	c.GetUpdatedAt()
+	c = nil
+	c.GetUpdatedAt()
+}
+
+func TestCampaignAlertStats_GetClosedCount(tt *testing.T) {
+	tt.Parallel()
+	c := &CampaignAlertStats{}
+	c.GetClosedCount()
+	c = nil
+	c.GetClosedCount()
+}
+
+func TestCampaignAlertStats_GetInProgressCount(tt *testing.T) {
+	tt.Parallel()
+	c := &CampaignAlertStats{}
+	c.GetInProgressCount()
+	c = nil
+	c.GetInProgressCount()
+}
+
+func TestCampaignAlertStats_GetOpenCount(tt *testing.T) {
+	tt.Parallel()
+	c := &CampaignAlertStats{}
+	c.GetOpenCount()
+	c = nil
+	c.GetOpenCount()
+}
+
+func TestCampaignCodeScanningAlert_GetAlertNumbers(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []int64{}
+	c := &CampaignCodeScanningAlert{AlertNumbers: zeroValue}
+	c.GetAlertNumbers()
+	c = &CampaignCodeScanningAlert{}
+	c.GetAlertNumbers()
+	c = nil
+	c.GetAlertNumbers()
+}
+
+func TestCampaignCodeScanningAlert_GetRepositoryID(tt *testing.T) {
+	tt.Parallel()
+	c := &CampaignCodeScanningAlert{}
+	c.GetRepositoryID()
+	c = nil
+	c.GetRepositoryID()
 }
 
 func TestCheckRun_GetApp(tt *testing.T) {
@@ -6939,6 +7156,14 @@ func TestClusterStatusNodeServiceItem_GetStatus(tt *testing.T) {
 	c.GetStatus()
 	c = nil
 	c.GetStatus()
+}
+
+func TestCodeCoverageBranchRule_GetParameters(tt *testing.T) {
+	tt.Parallel()
+	c := &CodeCoverageBranchRule{}
+	c.GetParameters()
+	c = nil
+	c.GetParameters()
 }
 
 func TestCodeCoverageRuleParameters_GetMaxCoverageDrop(tt *testing.T) {
@@ -15773,6 +15998,85 @@ func TestCreateAutolinkRequest_GetURLTemplate(tt *testing.T) {
 	c.GetURLTemplate()
 }
 
+func TestCreateCampaignRequest_GetCodeScanningAlerts(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*CampaignCodeScanningAlert{}
+	c := &CreateCampaignRequest{CodeScanningAlerts: zeroValue}
+	c.GetCodeScanningAlerts()
+	c = &CreateCampaignRequest{}
+	c.GetCodeScanningAlerts()
+	c = nil
+	c.GetCodeScanningAlerts()
+}
+
+func TestCreateCampaignRequest_GetContactLink(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreateCampaignRequest{ContactLink: &zeroValue}
+	c.GetContactLink()
+	c = &CreateCampaignRequest{}
+	c.GetContactLink()
+	c = nil
+	c.GetContactLink()
+}
+
+func TestCreateCampaignRequest_GetDescription(tt *testing.T) {
+	tt.Parallel()
+	c := &CreateCampaignRequest{}
+	c.GetDescription()
+	c = nil
+	c.GetDescription()
+}
+
+func TestCreateCampaignRequest_GetEndsAt(tt *testing.T) {
+	tt.Parallel()
+	c := &CreateCampaignRequest{}
+	c.GetEndsAt()
+	c = nil
+	c.GetEndsAt()
+}
+
+func TestCreateCampaignRequest_GetGenerateIssues(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	c := &CreateCampaignRequest{GenerateIssues: &zeroValue}
+	c.GetGenerateIssues()
+	c = &CreateCampaignRequest{}
+	c.GetGenerateIssues()
+	c = nil
+	c.GetGenerateIssues()
+}
+
+func TestCreateCampaignRequest_GetManagers(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	c := &CreateCampaignRequest{Managers: zeroValue}
+	c.GetManagers()
+	c = &CreateCampaignRequest{}
+	c.GetManagers()
+	c = nil
+	c.GetManagers()
+}
+
+func TestCreateCampaignRequest_GetName(tt *testing.T) {
+	tt.Parallel()
+	c := &CreateCampaignRequest{}
+	c.GetName()
+	c = nil
+	c.GetName()
+}
+
+func TestCreateCampaignRequest_GetTeamManagers(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	c := &CreateCampaignRequest{TeamManagers: zeroValue}
+	c.GetTeamManagers()
+	c = &CreateCampaignRequest{}
+	c.GetTeamManagers()
+	c = nil
+	c.GetTeamManagers()
+}
+
 func TestCreateCheckRunRequest_GetActions(tt *testing.T) {
 	tt.Parallel()
 	zeroValue := []*CheckRunAction{}
@@ -17452,6 +17756,36 @@ func TestCreatePullRequest_GetTitle(tt *testing.T) {
 	c.GetTitle()
 }
 
+func TestCreatePullRequestArtifactRequest_GetBody(tt *testing.T) {
+	tt.Parallel()
+	c := &CreatePullRequestArtifactRequest{}
+	c.GetBody()
+	c = nil
+	c.GetBody()
+}
+
+func TestCreatePullRequestArtifactRequest_GetCommitOID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreatePullRequestArtifactRequest{CommitOID: &zeroValue}
+	c.GetCommitOID()
+	c = &CreatePullRequestArtifactRequest{}
+	c.GetCommitOID()
+	c = nil
+	c.GetCommitOID()
+}
+
+func TestCreatePullRequestArtifactRequest_GetType(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreatePullRequestArtifactRequest{Type: &zeroValue}
+	c.GetType()
+	c = &CreatePullRequestArtifactRequest{}
+	c.GetType()
+	c = nil
+	c.GetType()
+}
+
 func TestCreatePullRequestCommentRequest_GetBody(tt *testing.T) {
 	tt.Parallel()
 	c := &CreatePullRequestCommentRequest{}
@@ -17795,6 +18129,17 @@ func TestCreateRepositoryRequest_GetHasDiscussions(tt *testing.T) {
 	c.GetHasDiscussions()
 	c = nil
 	c.GetHasDiscussions()
+}
+
+func TestCreateRepositoryRequest_GetHashAlgorithm(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreateRepositoryRequest{HashAlgorithm: &zeroValue}
+	c.GetHashAlgorithm()
+	c = &CreateRepositoryRequest{}
+	c.GetHashAlgorithm()
+	c = nil
+	c.GetHashAlgorithm()
 }
 
 func TestCreateRepositoryRequest_GetHasIssues(tt *testing.T) {
@@ -21082,10 +21427,7 @@ func TestDiscussion_GetAnswerChosenAt(tt *testing.T) {
 
 func TestDiscussion_GetAnswerChosenBy(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue string
-	d := &Discussion{AnswerChosenBy: &zeroValue}
-	d.GetAnswerChosenBy()
-	d = &Discussion{}
+	d := &Discussion{}
 	d.GetAnswerChosenBy()
 	d = nil
 	d.GetAnswerChosenBy()
@@ -31891,6 +32233,30 @@ func TestListArtifactsOptions_GetName(tt *testing.T) {
 	l.GetName()
 }
 
+func TestListCampaignsOptions_GetDirection(tt *testing.T) {
+	tt.Parallel()
+	l := &ListCampaignsOptions{}
+	l.GetDirection()
+	l = nil
+	l.GetDirection()
+}
+
+func TestListCampaignsOptions_GetSort(tt *testing.T) {
+	tt.Parallel()
+	l := &ListCampaignsOptions{}
+	l.GetSort()
+	l = nil
+	l.GetSort()
+}
+
+func TestListCampaignsOptions_GetState(tt *testing.T) {
+	tt.Parallel()
+	l := &ListCampaignsOptions{}
+	l.GetState()
+	l = nil
+	l.GetState()
+}
+
 func TestListCheckRunsOptions_GetAppID(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue int64
@@ -42569,6 +42935,200 @@ func TestPullRequestAddToStackRequest_GetPullRequests(tt *testing.T) {
 	p.GetPullRequests()
 }
 
+func TestPullRequestArtifact_GetBody(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifact{}
+	p.GetBody()
+	p = nil
+	p.GetBody()
+}
+
+func TestPullRequestArtifact_GetCommitOID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	p := &PullRequestArtifact{CommitOID: &zeroValue}
+	p.GetCommitOID()
+	p = &PullRequestArtifact{}
+	p.GetCommitOID()
+	p = nil
+	p.GetCommitOID()
+}
+
+func TestPullRequestArtifact_GetCreatedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	p := &PullRequestArtifact{CreatedAt: &zeroValue}
+	p.GetCreatedAt()
+	p = &PullRequestArtifact{}
+	p.GetCreatedAt()
+	p = nil
+	p.GetCreatedAt()
+}
+
+func TestPullRequestArtifact_GetCreator(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifact{}
+	p.GetCreator()
+	p = nil
+	p.GetCreator()
+}
+
+func TestPullRequestArtifact_GetID(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifact{}
+	p.GetID()
+	p = nil
+	p.GetID()
+}
+
+func TestPullRequestArtifact_GetName(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifact{}
+	p.GetName()
+	p = nil
+	p.GetName()
+}
+
+func TestPullRequestArtifact_GetNumber(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifact{}
+	p.GetNumber()
+	p = nil
+	p.GetNumber()
+}
+
+func TestPullRequestArtifact_GetType(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifact{}
+	p.GetType()
+	p = nil
+	p.GetType()
+}
+
+func TestPullRequestArtifact_GetUpdatedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	p := &PullRequestArtifact{UpdatedAt: &zeroValue}
+	p.GetUpdatedAt()
+	p = &PullRequestArtifact{}
+	p.GetUpdatedAt()
+	p = nil
+	p.GetUpdatedAt()
+}
+
+func TestPullRequestArtifact_GetUpdatedByActor(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifact{}
+	p.GetUpdatedByActor()
+	p = nil
+	p.GetUpdatedByActor()
+}
+
+func TestPullRequestArtifactActor_GetID(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifactActor{}
+	p.GetID()
+	p = nil
+	p.GetID()
+}
+
+func TestPullRequestArtifactActor_GetLogin(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifactActor{}
+	p.GetLogin()
+	p = nil
+	p.GetLogin()
+}
+
+func TestPullRequestArtifactListOptions_GetCommitOID(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifactListOptions{}
+	p.GetCommitOID()
+	p = nil
+	p.GetCommitOID()
+}
+
+func TestPullRequestArtifactVersion_GetActor(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifactVersion{}
+	p.GetActor()
+	p = nil
+	p.GetActor()
+}
+
+func TestPullRequestArtifactVersion_GetBody(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifactVersion{}
+	p.GetBody()
+	p = nil
+	p.GetBody()
+}
+
+func TestPullRequestArtifactVersion_GetCommitOID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	p := &PullRequestArtifactVersion{CommitOID: &zeroValue}
+	p.GetCommitOID()
+	p = &PullRequestArtifactVersion{}
+	p.GetCommitOID()
+	p = nil
+	p.GetCommitOID()
+}
+
+func TestPullRequestArtifactVersion_GetCreatedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	p := &PullRequestArtifactVersion{CreatedAt: &zeroValue}
+	p.GetCreatedAt()
+	p = &PullRequestArtifactVersion{}
+	p.GetCreatedAt()
+	p = nil
+	p.GetCreatedAt()
+}
+
+func TestPullRequestArtifactVersion_GetName(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifactVersion{}
+	p.GetName()
+	p = nil
+	p.GetName()
+}
+
+func TestPullRequestArtifactVersion_GetVersion(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifactVersion{}
+	p.GetVersion()
+	p = nil
+	p.GetVersion()
+}
+
+func TestPullRequestArtifactWithVersions_GetArtifact(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifactWithVersions{}
+	p.GetArtifact()
+	p = nil
+	p.GetArtifact()
+}
+
+func TestPullRequestArtifactWithVersions_GetHasNextPage(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifactWithVersions{}
+	p.GetHasNextPage()
+	p = nil
+	p.GetHasNextPage()
+}
+
+func TestPullRequestArtifactWithVersions_GetVersions(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*PullRequestArtifactVersion{}
+	p := &PullRequestArtifactWithVersions{Versions: zeroValue}
+	p.GetVersions()
+	p = &PullRequestArtifactWithVersions{}
+	p.GetVersions()
+	p = nil
+	p.GetVersions()
+}
+
 func TestPullRequestAutoMerge_GetCommitMessage(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -43323,6 +43883,17 @@ func TestPullRequestListStacksOptions_GetPullRequest(tt *testing.T) {
 	p.GetPullRequest()
 }
 
+func TestPullRequestMergeAsyncDetails_GetBypassRules(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	p := &PullRequestMergeAsyncDetails{BypassRules: &zeroValue}
+	p.GetBypassRules()
+	p = &PullRequestMergeAsyncDetails{}
+	p.GetBypassRules()
+	p = nil
+	p.GetBypassRules()
+}
+
 func TestPullRequestMergeAsyncDetails_GetExpectedHeadSHA(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -43387,6 +43958,17 @@ func TestPullRequestMergeAsyncDetails_GetUUID(tt *testing.T) {
 	p.GetUUID()
 	p = nil
 	p.GetUUID()
+}
+
+func TestPullRequestMergeAsyncRequest_GetBypassRules(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	p := &PullRequestMergeAsyncRequest{BypassRules: &zeroValue}
+	p.GetBypassRules()
+	p = &PullRequestMergeAsyncRequest{}
+	p.GetBypassRules()
+	p = nil
+	p.GetBypassRules()
 }
 
 func TestPullRequestMergeAsyncRequest_GetCommitMessage(tt *testing.T) {
@@ -43929,63 +44511,6 @@ func TestPullRequestReviewsEnforcementRequest_GetRequireLastPushApproval(tt *tes
 	p := &PullRequestReviewsEnforcementRequest{RequireLastPushApproval: &zeroValue}
 	p.GetRequireLastPushApproval()
 	p = &PullRequestReviewsEnforcementRequest{}
-	p.GetRequireLastPushApproval()
-	p = nil
-	p.GetRequireLastPushApproval()
-}
-
-func TestPullRequestReviewsEnforcementUpdate_GetBypassPullRequestAllowancesRequest(tt *testing.T) {
-	tt.Parallel()
-	p := &PullRequestReviewsEnforcementUpdate{}
-	p.GetBypassPullRequestAllowancesRequest()
-	p = nil
-	p.GetBypassPullRequestAllowancesRequest()
-}
-
-func TestPullRequestReviewsEnforcementUpdate_GetDismissalRestrictionsRequest(tt *testing.T) {
-	tt.Parallel()
-	p := &PullRequestReviewsEnforcementUpdate{}
-	p.GetDismissalRestrictionsRequest()
-	p = nil
-	p.GetDismissalRestrictionsRequest()
-}
-
-func TestPullRequestReviewsEnforcementUpdate_GetDismissStaleReviews(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &PullRequestReviewsEnforcementUpdate{DismissStaleReviews: &zeroValue}
-	p.GetDismissStaleReviews()
-	p = &PullRequestReviewsEnforcementUpdate{}
-	p.GetDismissStaleReviews()
-	p = nil
-	p.GetDismissStaleReviews()
-}
-
-func TestPullRequestReviewsEnforcementUpdate_GetRequireCodeOwnerReviews(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &PullRequestReviewsEnforcementUpdate{RequireCodeOwnerReviews: &zeroValue}
-	p.GetRequireCodeOwnerReviews()
-	p = &PullRequestReviewsEnforcementUpdate{}
-	p.GetRequireCodeOwnerReviews()
-	p = nil
-	p.GetRequireCodeOwnerReviews()
-}
-
-func TestPullRequestReviewsEnforcementUpdate_GetRequiredApprovingReviewCount(tt *testing.T) {
-	tt.Parallel()
-	p := &PullRequestReviewsEnforcementUpdate{}
-	p.GetRequiredApprovingReviewCount()
-	p = nil
-	p.GetRequiredApprovingReviewCount()
-}
-
-func TestPullRequestReviewsEnforcementUpdate_GetRequireLastPushApproval(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &PullRequestReviewsEnforcementUpdate{RequireLastPushApproval: &zeroValue}
-	p.GetRequireLastPushApproval()
-	p = &PullRequestReviewsEnforcementUpdate{}
 	p.GetRequireLastPushApproval()
 	p = nil
 	p.GetRequireLastPushApproval()
@@ -48778,6 +49303,14 @@ func TestRepositoryEvent_GetSender(tt *testing.T) {
 	r.GetSender()
 }
 
+func TestRepositoryHashAlgorithm_GetHashAlgorithm(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryHashAlgorithm{}
+	r.GetHashAlgorithm()
+	r = nil
+	r.GetHashAlgorithm()
+}
+
 func TestRepositoryImportEvent_GetOrg(tt *testing.T) {
 	tt.Parallel()
 	r := &RepositoryImportEvent{}
@@ -49185,6 +49718,46 @@ func TestRepositoryListRulesetsOptions_GetIncludesParents(tt *testing.T) {
 	r.GetIncludesParents()
 	r = nil
 	r.GetIncludesParents()
+}
+
+func TestRepositoryListRuleSuitesOptions_GetActorName(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryListRuleSuitesOptions{}
+	r.GetActorName()
+	r = nil
+	r.GetActorName()
+}
+
+func TestRepositoryListRuleSuitesOptions_GetEvaluateStatus(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryListRuleSuitesOptions{}
+	r.GetEvaluateStatus()
+	r = nil
+	r.GetEvaluateStatus()
+}
+
+func TestRepositoryListRuleSuitesOptions_GetRef(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryListRuleSuitesOptions{}
+	r.GetRef()
+	r = nil
+	r.GetRef()
+}
+
+func TestRepositoryListRuleSuitesOptions_GetRuleSuiteResult(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryListRuleSuitesOptions{}
+	r.GetRuleSuiteResult()
+	r = nil
+	r.GetRuleSuiteResult()
+}
+
+func TestRepositoryListRuleSuitesOptions_GetTimePeriod(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryListRuleSuitesOptions{}
+	r.GetTimePeriod()
+	r = nil
+	r.GetTimePeriod()
 }
 
 func TestRepositoryMergeRequest_GetBase(tt *testing.T) {
@@ -50277,6 +50850,14 @@ func TestRepositoryRulesetRules_GetFilePathRestriction(tt *testing.T) {
 	r.GetFilePathRestriction()
 	r = nil
 	r.GetFilePathRestriction()
+}
+
+func TestRepositoryRulesetRules_GetLicenseComplianceScanning(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryRulesetRules{}
+	r.GetLicenseComplianceScanning()
+	r = nil
+	r.GetLicenseComplianceScanning()
 }
 
 func TestRepositoryRulesetRules_GetMaxFilePathLength(tt *testing.T) {
@@ -58799,6 +59380,36 @@ func TestUpdateActionsPolicyRequest_GetRules(tt *testing.T) {
 	u.GetRules()
 }
 
+func TestUpdateAnnouncementBannerRequest_GetAnnouncement(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateAnnouncementBannerRequest{}
+	u.GetAnnouncement()
+	u = nil
+	u.GetAnnouncement()
+}
+
+func TestUpdateAnnouncementBannerRequest_GetExpiresAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	u := &UpdateAnnouncementBannerRequest{ExpiresAt: &zeroValue}
+	u.GetExpiresAt()
+	u = &UpdateAnnouncementBannerRequest{}
+	u.GetExpiresAt()
+	u = nil
+	u.GetExpiresAt()
+}
+
+func TestUpdateAnnouncementBannerRequest_GetUserDismissible(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateAnnouncementBannerRequest{UserDismissible: &zeroValue}
+	u.GetUserDismissible()
+	u = &UpdateAnnouncementBannerRequest{}
+	u.GetUserDismissible()
+	u = nil
+	u.GetUserDismissible()
+}
+
 func TestUpdateAppInstallationRepositoriesRequest_GetRepositories(tt *testing.T) {
 	tt.Parallel()
 	zeroValue := []string{}
@@ -58873,6 +59484,83 @@ func TestUpdateBranchRule_GetParameters(tt *testing.T) {
 	u.GetParameters()
 	u = nil
 	u.GetParameters()
+}
+
+func TestUpdateCampaignRequest_GetContactLink(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateCampaignRequest{ContactLink: &zeroValue}
+	u.GetContactLink()
+	u = &UpdateCampaignRequest{}
+	u.GetContactLink()
+	u = nil
+	u.GetContactLink()
+}
+
+func TestUpdateCampaignRequest_GetDescription(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateCampaignRequest{Description: &zeroValue}
+	u.GetDescription()
+	u = &UpdateCampaignRequest{}
+	u.GetDescription()
+	u = nil
+	u.GetDescription()
+}
+
+func TestUpdateCampaignRequest_GetEndsAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	u := &UpdateCampaignRequest{EndsAt: &zeroValue}
+	u.GetEndsAt()
+	u = &UpdateCampaignRequest{}
+	u.GetEndsAt()
+	u = nil
+	u.GetEndsAt()
+}
+
+func TestUpdateCampaignRequest_GetManagers(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	u := &UpdateCampaignRequest{Managers: zeroValue}
+	u.GetManagers()
+	u = &UpdateCampaignRequest{}
+	u.GetManagers()
+	u = nil
+	u.GetManagers()
+}
+
+func TestUpdateCampaignRequest_GetName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateCampaignRequest{Name: &zeroValue}
+	u.GetName()
+	u = &UpdateCampaignRequest{}
+	u.GetName()
+	u = nil
+	u.GetName()
+}
+
+func TestUpdateCampaignRequest_GetState(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateCampaignRequest{State: &zeroValue}
+	u.GetState()
+	u = &UpdateCampaignRequest{}
+	u.GetState()
+	u = nil
+	u.GetState()
+}
+
+func TestUpdateCampaignRequest_GetTeamManagers(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	u := &UpdateCampaignRequest{TeamManagers: zeroValue}
+	u.GetTeamManagers()
+	u = &UpdateCampaignRequest{}
+	u.GetTeamManagers()
+	u = nil
+	u.GetTeamManagers()
 }
 
 func TestUpdateCheckRunRequest_GetActions(tt *testing.T) {
@@ -60202,6 +60890,28 @@ func TestUpdateProvisionedOrgMembershipRequest_GetUserName(tt *testing.T) {
 	u.GetUserName()
 }
 
+func TestUpdatePullRequestArtifactRequest_GetBody(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdatePullRequestArtifactRequest{Body: &zeroValue}
+	u.GetBody()
+	u = &UpdatePullRequestArtifactRequest{}
+	u.GetBody()
+	u = nil
+	u.GetBody()
+}
+
+func TestUpdatePullRequestArtifactRequest_GetCommitOID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdatePullRequestArtifactRequest{CommitOID: &zeroValue}
+	u.GetCommitOID()
+	u = &UpdatePullRequestArtifactRequest{}
+	u.GetCommitOID()
+	u = nil
+	u.GetCommitOID()
+}
+
 func TestUpdatePullRequestBranchRequest_GetExpectedHeadSHA(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -60219,6 +60929,66 @@ func TestUpdatePullRequestCommentRequest_GetBody(tt *testing.T) {
 	u.GetBody()
 	u = nil
 	u.GetBody()
+}
+
+func TestUpdatePullRequestReviewEnforcementRequest_GetBypassPullRequestAllowances(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdatePullRequestReviewEnforcementRequest{}
+	u.GetBypassPullRequestAllowances()
+	u = nil
+	u.GetBypassPullRequestAllowances()
+}
+
+func TestUpdatePullRequestReviewEnforcementRequest_GetDismissalRestrictions(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdatePullRequestReviewEnforcementRequest{}
+	u.GetDismissalRestrictions()
+	u = nil
+	u.GetDismissalRestrictions()
+}
+
+func TestUpdatePullRequestReviewEnforcementRequest_GetDismissStaleReviews(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdatePullRequestReviewEnforcementRequest{DismissStaleReviews: &zeroValue}
+	u.GetDismissStaleReviews()
+	u = &UpdatePullRequestReviewEnforcementRequest{}
+	u.GetDismissStaleReviews()
+	u = nil
+	u.GetDismissStaleReviews()
+}
+
+func TestUpdatePullRequestReviewEnforcementRequest_GetRequireCodeOwnerReviews(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdatePullRequestReviewEnforcementRequest{RequireCodeOwnerReviews: &zeroValue}
+	u.GetRequireCodeOwnerReviews()
+	u = &UpdatePullRequestReviewEnforcementRequest{}
+	u.GetRequireCodeOwnerReviews()
+	u = nil
+	u.GetRequireCodeOwnerReviews()
+}
+
+func TestUpdatePullRequestReviewEnforcementRequest_GetRequiredApprovingReviewCount(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int
+	u := &UpdatePullRequestReviewEnforcementRequest{RequiredApprovingReviewCount: &zeroValue}
+	u.GetRequiredApprovingReviewCount()
+	u = &UpdatePullRequestReviewEnforcementRequest{}
+	u.GetRequiredApprovingReviewCount()
+	u = nil
+	u.GetRequiredApprovingReviewCount()
+}
+
+func TestUpdatePullRequestReviewEnforcementRequest_GetRequireLastPushApproval(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdatePullRequestReviewEnforcementRequest{RequireLastPushApproval: &zeroValue}
+	u.GetRequireLastPushApproval()
+	u = &UpdatePullRequestReviewEnforcementRequest{}
+	u.GetRequireLastPushApproval()
+	u = nil
+	u.GetRequireLastPushApproval()
 }
 
 func TestUpdateRef_GetForce(tt *testing.T) {

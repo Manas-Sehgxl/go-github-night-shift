@@ -73,31 +73,34 @@ func TestValidatePayload(t *testing.T) {
 		},
 	}
 
-	for _, test := range tests {
-		buf := bytes.NewBufferString(defaultBody)
-		req, err := http.NewRequest("GET", "http://localhost/event", buf)
-		if err != nil {
-			t.Fatalf("NewRequest: %v", err)
-		}
-		if test.signature != "" {
-			if test.signatureHeader != "" {
-				req.Header.Set(test.signatureHeader, test.signature)
-			} else {
-				req.Header.Set(SHA1SignatureHeader, test.signature)
+	for i, test := range tests {
+		t.Run(fmt.Sprintf("case_%v", i), func(t *testing.T) {
+			t.Parallel()
+			buf := bytes.NewBufferString(defaultBody)
+			req, err := http.NewRequest("GET", "http://localhost/event", buf)
+			if err != nil {
+				t.Fatalf("NewRequest: %v", err)
 			}
-		}
-		req.Header.Set("Content-Type", "application/json")
+			if test.signature != "" {
+				if test.signatureHeader != "" {
+					req.Header.Set(test.signatureHeader, test.signature)
+				} else {
+					req.Header.Set(SHA1SignatureHeader, test.signature)
+				}
+			}
+			req.Header.Set("Content-Type", "application/json")
 
-		got, err := ValidatePayload(req, test.secretKey)
-		if err != nil {
-			if test.wantPayload != "" {
-				t.Errorf("ValidatePayload(%#v): err = %v, want nil", test, err)
+			got, err := ValidatePayload(req, test.secretKey)
+			if err != nil {
+				if test.wantPayload != "" {
+					t.Errorf("ValidatePayload(%#v): err = %v, want nil", test, err)
+				}
+				return
 			}
-			continue
-		}
-		if string(got) != test.wantPayload {
-			t.Errorf("ValidatePayload = %q, want %q", got, test.wantPayload)
-		}
+			if string(got) != test.wantPayload {
+				t.Errorf("ValidatePayload = %q, want %q", got, test.wantPayload)
+			}
+		})
 	}
 }
 
@@ -585,17 +588,20 @@ func TestParseWebHook(t *testing.T) {
 	}
 
 	for _, test := range tests {
-		p, err := json.Marshal(test.payload)
-		if err != nil {
-			t.Fatalf("Marshal(%#v): %v", test.payload, err)
-		}
-		got, err := ParseWebHook(test.messageType, p)
-		if err != nil {
-			t.Fatalf("ParseWebHook: %v", err)
-		}
-		if want := test.payload; !cmp.Equal(got, want) {
-			t.Errorf("ParseWebHook(%#v, %#v) = %#v, want %#v", test.messageType, p, got, want)
-		}
+		t.Run(test.messageType, func(t *testing.T) {
+			t.Parallel()
+			p, err := json.Marshal(test.payload)
+			if err != nil {
+				t.Fatalf("Marshal(%#v): %v", test.payload, err)
+			}
+			got, err := ParseWebHook(test.messageType, p)
+			if err != nil {
+				t.Fatalf("ParseWebHook: %v", err)
+			}
+			if want := test.payload; !cmp.Equal(got, want) {
+				t.Errorf("ParseWebHook(%#v, %#v) = %#v, want %#v", test.messageType, p, got, want)
+			}
+		})
 	}
 }
 
@@ -727,5 +733,59 @@ func TestParseWebHook_ReleaseEvent_Edited(t *testing.T) {
 
 	if !cmp.Equal(event, want) {
 		t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(event, want))
+	}
+}
+
+func TestParseWebHook_DiscussionAnswerChosenBy(t *testing.T) {
+	t.Parallel()
+	answered := &Discussion{
+		Number:         new(1),
+		AnswerChosenBy: &User{Login: new("octocat"), ID: new(int64(1))},
+	}
+	unanswered := &Discussion{Number: new(1)}
+
+	tests := []struct {
+		name        string
+		messageType string
+		payload     string
+		want        any
+	}{
+		{
+			name:        "discussion with answer",
+			messageType: "discussion",
+			payload:     `{"action":"answered","discussion":{"number":1,"answer_chosen_by":{"login":"octocat","id":1}}}`,
+			want:        &DiscussionEvent{Action: new("answered"), Discussion: answered},
+		},
+		{
+			name:        "discussion without answer",
+			messageType: "discussion",
+			payload:     `{"action":"edited","discussion":{"number":1,"answer_chosen_by":null}}`,
+			want:        &DiscussionEvent{Action: new("edited"), Discussion: unanswered},
+		},
+		{
+			name:        "discussion comment with answer",
+			messageType: "discussion_comment",
+			payload:     `{"action":"created","discussion":{"number":1,"answer_chosen_by":{"login":"octocat","id":1}}}`,
+			want:        &DiscussionCommentEvent{Action: new("created"), Discussion: answered},
+		},
+		{
+			name:        "discussion comment without answer",
+			messageType: "discussion_comment",
+			payload:     `{"action":"created","discussion":{"number":1,"answer_chosen_by":null}}`,
+			want:        &DiscussionCommentEvent{Action: new("created"), Discussion: unanswered},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			got, err := ParseWebHook(tt.messageType, []byte(tt.payload))
+			if err != nil {
+				t.Fatalf("ParseWebHook returned error: %v", err)
+			}
+			if !cmp.Equal(got, tt.want) {
+				t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(got, tt.want))
+			}
+		})
 	}
 }

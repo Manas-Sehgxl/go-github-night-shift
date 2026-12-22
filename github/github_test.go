@@ -1640,18 +1640,21 @@ func TestNewRequest_errorForNoTrailingSlash(t *testing.T) {
 		{rawurl: "https://example.com/api/v3", wantError: true},
 		{rawurl: "https://example.com/api/v3/", wantError: false},
 	}
-	c := mustNewClient(t)
 	for _, test := range tests {
-		u, err := url.Parse(test.rawurl)
-		if err != nil {
-			t.Fatalf("url.Parse returned unexpected error: %v", err)
-		}
-		c.baseURL = u
-		if _, err := c.NewRequest(t.Context(), "GET", "test", nil); test.wantError && err == nil {
-			t.Fatal("Expected error to be returned.")
-		} else if !test.wantError && err != nil {
-			t.Fatalf("NewRequest returned unexpected error: %v", err)
-		}
+		t.Run(test.rawurl, func(t *testing.T) {
+			t.Parallel()
+			c := mustNewClient(t)
+			u, err := url.Parse(test.rawurl)
+			if err != nil {
+				t.Fatalf("url.Parse returned unexpected error: %v", err)
+			}
+			c.baseURL = u
+			if _, err := c.NewRequest(t.Context(), "GET", "test", nil); test.wantError && err == nil {
+				t.Fatal("Expected error to be returned.")
+			} else if !test.wantError && err != nil {
+				t.Fatalf("NewRequest returned unexpected error: %v", err)
+			}
+		})
 	}
 }
 
@@ -1688,10 +1691,13 @@ func TestCheckURLPathTraversal(t *testing.T) {
 		{"repos/o/r/contents/file%2e%2etxt", nil},
 	}
 	for _, tt := range tests {
-		err := checkURLPathTraversal(tt.input)
-		if !errors.Is(err, tt.wantErr) {
-			t.Errorf("checkURLPathTraversal(%q) = %v, want %v", tt.input, err, tt.wantErr)
-		}
+		t.Run(tt.input, func(t *testing.T) {
+			t.Parallel()
+			err := checkURLPathTraversal(tt.input)
+			if !errors.Is(err, tt.wantErr) {
+				t.Errorf("checkURLPathTraversal(%q) = %v, want %v", tt.input, err, tt.wantErr)
+			}
+		})
 	}
 }
 
@@ -1709,12 +1715,15 @@ func TestNewRequest_pathTraversal(t *testing.T) {
 		{"repos/../admin", true},
 	}
 	for _, tt := range tests {
-		_, err := c.NewRequest(t.Context(), "GET", tt.urlStr, nil)
-		if tt.wantError && !errors.Is(err, ErrPathForbidden) {
-			t.Errorf("NewRequest(%q): want ErrPathForbidden, got %v", tt.urlStr, err)
-		} else if !tt.wantError && err != nil {
-			t.Errorf("NewRequest(%q): unexpected error: %v", tt.urlStr, err)
-		}
+		t.Run(tt.urlStr, func(t *testing.T) {
+			t.Parallel()
+			_, err := c.NewRequest(t.Context(), "GET", tt.urlStr, nil)
+			if tt.wantError && !errors.Is(err, ErrPathForbidden) {
+				t.Errorf("NewRequest(%q): want ErrPathForbidden, got %v", tt.urlStr, err)
+			} else if !tt.wantError && err != nil {
+				t.Errorf("NewRequest(%q): unexpected error: %v", tt.urlStr, err)
+			}
+		})
 	}
 }
 
@@ -1975,18 +1984,21 @@ func TestNewFormRequest_errorForNoTrailingSlash(t *testing.T) {
 		{rawURL: "https://example.com/api/v3", wantError: true},
 		{rawURL: "https://example.com/api/v3/", wantError: false},
 	}
-	c := mustNewClient(t)
 	for _, test := range tests {
-		u, err := url.Parse(test.rawURL)
-		if err != nil {
-			t.Fatalf("url.Parse returned unexpected error: %v", err)
-		}
-		c.baseURL = u
-		if _, err := c.NewFormRequest(t.Context(), "test", nil); test.wantError && err == nil {
-			t.Fatal("Expected error to be returned.")
-		} else if !test.wantError && err != nil {
-			t.Fatalf("NewFormRequest returned unexpected error: %v", err)
-		}
+		t.Run(test.rawURL, func(t *testing.T) {
+			t.Parallel()
+			c := mustNewClient(t)
+			u, err := url.Parse(test.rawURL)
+			if err != nil {
+				t.Fatalf("url.Parse returned unexpected error: %v", err)
+			}
+			c.baseURL = u
+			if _, err := c.NewFormRequest(t.Context(), "test", nil); test.wantError && err == nil {
+				t.Fatal("Expected error to be returned.")
+			} else if !test.wantError && err != nil {
+				t.Fatalf("NewFormRequest returned unexpected error: %v", err)
+			}
+		})
 	}
 }
 
@@ -2029,18 +2041,21 @@ func TestNewUploadRequest_errorForNoTrailingSlash(t *testing.T) {
 		{rawurl: "https://example.com/api/uploads", wantError: true},
 		{rawurl: "https://example.com/api/uploads/", wantError: false},
 	}
-	c := mustNewClient(t)
 	for _, test := range tests {
-		u, err := url.Parse(test.rawurl)
-		if err != nil {
-			t.Fatalf("url.Parse returned unexpected error: %v", err)
-		}
-		c.uploadURL = u
-		if _, err = c.NewUploadRequest(t.Context(), "test", nil, 0, ""); test.wantError && err == nil {
-			t.Fatal("Expected error to be returned.")
-		} else if !test.wantError && err != nil {
-			t.Fatalf("NewUploadRequest returned unexpected error: %v", err)
-		}
+		t.Run(test.rawurl, func(t *testing.T) {
+			t.Parallel()
+			c := mustNewClient(t)
+			u, err := url.Parse(test.rawurl)
+			if err != nil {
+				t.Fatalf("url.Parse returned unexpected error: %v", err)
+			}
+			c.uploadURL = u
+			if _, err = c.NewUploadRequest(t.Context(), "test", nil, 0, ""); test.wantError && err == nil {
+				t.Fatal("Expected error to be returned.")
+			} else if !test.wantError && err != nil {
+				t.Fatalf("NewUploadRequest returned unexpected error: %v", err)
+			}
+		})
 	}
 }
 
@@ -2694,9 +2709,12 @@ func TestDo_rateLimitCategory(t *testing.T) {
 	}
 
 	for _, tt := range tests {
-		if got, want := GetRateLimitCategory(tt.method, tt.url), tt.category; got != want {
-			t.Errorf("expecting category %v, found %v", got, want)
-		}
+		t.Run(tt.method+" "+tt.url, func(t *testing.T) {
+			t.Parallel()
+			if got, want := GetRateLimitCategory(tt.method, tt.url), tt.category; got != want {
+				t.Errorf("expecting category %v, found %v", got, want)
+			}
+		})
 	}
 }
 
@@ -4079,6 +4097,131 @@ func TestRoundTripWithOptionalFollowRedirect_AllowsSameHostRedirect(t *testing.T
 	}
 }
 
+func TestRoundTripWithOptionalFollowRedirect_HonorsHTTPClientTimeout(t *testing.T) {
+	t.Parallel()
+	synctest.Test(t, func(t *testing.T) {
+		const (
+			clientTimeout = time.Second
+			parentTimeout = 2 * clientTimeout
+		)
+
+		transportStarted := make(chan struct{})
+		client, err := NewClient(WithTimeout(clientTimeout), WithTransport(roundTripperFunc(func(req *http.Request) (*http.Response, error) {
+			close(transportStarted)
+			<-req.Context().Done()
+			return nil, req.Context().Err()
+		})))
+		if err != nil {
+			t.Fatalf("NewClient returned error: %v", err)
+		}
+
+		ctx, cancel := context.WithTimeout(t.Context(), parentTimeout)
+		defer cancel()
+
+		errCh := make(chan error, 1)
+		startedAt := time.Now()
+		go func() {
+			_, err := client.roundTripWithOptionalFollowRedirect(ctx, ".", 0)
+			errCh <- err
+		}()
+
+		<-transportStarted
+		err = <-errCh
+		if !errors.Is(err, context.DeadlineExceeded) {
+			t.Fatalf("roundTripWithOptionalFollowRedirect error = %v, want context deadline exceeded", err)
+		}
+		if _, ok := errors.AsType[*url.Error](err); ok {
+			t.Fatalf("roundTripWithOptionalFollowRedirect error = %v, want the underlying transport error", err)
+		}
+		if elapsed := time.Since(startedAt); elapsed != clientTimeout {
+			t.Fatalf("request took %v, want client timeout %v", elapsed, clientTimeout)
+		}
+	})
+}
+
+func TestRoundTripWithOptionalFollowRedirect_RedirectDoesNotResetTimeout(t *testing.T) {
+	t.Parallel()
+	synctest.Test(t, func(t *testing.T) {
+		const (
+			clientTimeout = time.Second
+			firstHop      = clientTimeout * 3 / 5
+		)
+
+		var hops int
+		client, err := NewClient(WithTimeout(clientTimeout), WithTransport(roundTripperFunc(func(req *http.Request) (*http.Response, error) {
+			hops++
+			if hops == 1 {
+				time.Sleep(firstHop)
+				location := *req.URL
+				location.Path += "redirected"
+				return &http.Response{
+					StatusCode: http.StatusMovedPermanently,
+					Header:     http.Header{"Location": []string{location.String()}},
+					Body:       io.NopCloser(strings.NewReader("")),
+				}, nil
+			}
+			<-req.Context().Done()
+			return nil, req.Context().Err()
+		})))
+		if err != nil {
+			t.Fatalf("NewClient returned error: %v", err)
+		}
+
+		startedAt := time.Now()
+		_, err = client.roundTripWithOptionalFollowRedirect(t.Context(), ".", 1)
+		if !errors.Is(err, context.DeadlineExceeded) {
+			t.Fatalf("roundTripWithOptionalFollowRedirect error = %v, want context deadline exceeded", err)
+		}
+		if hops != 2 {
+			t.Fatalf("transport called %v times, want 2", hops)
+		}
+		if elapsed := time.Since(startedAt); elapsed != clientTimeout {
+			t.Fatalf("request took %v, want client timeout %v", elapsed, clientTimeout)
+		}
+	})
+}
+
+func TestRoundTripWithOptionalFollowRedirect_KeepsTimeoutUntilBodyClosed(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	want := strings.Repeat("x", 1<<20)
+	mux.HandleFunc("/archive", func(w http.ResponseWriter, _ *http.Request) {
+		fmt.Fprint(w, want)
+	})
+
+	var reqCtx context.Context
+	transport := client.client.Transport
+	client.client.Transport = roundTripperFunc(func(req *http.Request) (*http.Response, error) {
+		reqCtx = req.Context()
+		return transport.RoundTrip(req)
+	})
+	client.client.Timeout = time.Hour
+
+	resp, err := client.roundTripWithOptionalFollowRedirect(t.Context(), "archive", 0)
+	if err != nil {
+		t.Fatalf("roundTripWithOptionalFollowRedirect returned error: %v", err)
+	}
+	if _, ok := reqCtx.Deadline(); !ok {
+		t.Error("request context has no deadline, want the client timeout")
+	}
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		t.Fatalf("reading the response body returned error: %v", err)
+	}
+	if string(body) != want {
+		t.Errorf("read %v bytes of the response body, want %v", len(body), len(want))
+	}
+
+	if err := resp.Body.Close(); err != nil {
+		t.Fatalf("closing the response body returned error: %v", err)
+	}
+	if err := reqCtx.Err(); !errors.Is(err, context.Canceled) {
+		t.Errorf("request context error after closing the body = %v, want context canceled", err)
+	}
+}
+
 func TestSanitizeURL(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
@@ -4094,16 +4237,19 @@ func TestSanitizeURL(t *testing.T) {
 	}
 
 	for _, tt := range tests {
-		inURL, _ := url.Parse(tt.in)
-		want, _ := url.Parse(tt.want)
-		original := inURL.String()
+		t.Run(tt.in, func(t *testing.T) {
+			t.Parallel()
+			inURL, _ := url.Parse(tt.in)
+			want, _ := url.Parse(tt.want)
+			original := inURL.String()
 
-		if got := SanitizeURL(inURL); !cmp.Equal(got, want) {
-			t.Errorf("SanitizeURL(%v) returned %v, want %v", tt.in, got, want)
-		}
-		if got := inURL.String(); got != original {
-			t.Errorf("SanitizeURL modified its input: got %v, want %v", got, original)
-		}
+			if got := SanitizeURL(inURL); !cmp.Equal(got, want) {
+				t.Errorf("SanitizeURL(%v) returned %v, want %v", tt.in, got, want)
+			}
+			if got := inURL.String(); got != original {
+				t.Errorf("SanitizeURL modified its input: got %v, want %v", got, original)
+			}
+		})
 	}
 }
 
@@ -5417,16 +5563,19 @@ func TestParseTokenExpiration(t *testing.T) {
 	}
 
 	for _, tt := range tests {
-		res := &http.Response{
-			Request: &http.Request{},
-			Header:  http.Header{},
-		}
+		t.Run(tt.header, func(t *testing.T) {
+			t.Parallel()
+			res := &http.Response{
+				Request: &http.Request{},
+				Header:  http.Header{},
+			}
 
-		res.Header.Set(headerTokenExpiration, tt.header)
-		exp := parseTokenExpiration(res)
-		if !exp.Equal(tt.want) {
-			t.Errorf("parseTokenExpiration of %q\nreturned %#v\n    want %#v", tt.header, exp, tt.want)
-		}
+			res.Header.Set(headerTokenExpiration, tt.header)
+			exp := parseTokenExpiration(res)
+			if !exp.Equal(tt.want) {
+				t.Errorf("parseTokenExpiration of %q\nreturned %#v\n    want %#v", tt.header, exp, tt.want)
+			}
+		})
 	}
 }
 
@@ -5525,12 +5674,15 @@ func TestClient_apiPath(t *testing.T) {
 		{"https://ghes.example.com/uploads/repos/o/r", "/uploads/repos/o/r"},
 	}
 	for _, tt := range tests {
-		u, err := url.Parse(tt.in)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if got := client.apiPath(u); got != tt.want {
-			t.Errorf("apiPath(%q) = %q, want %q", tt.in, got, tt.want)
-		}
+		t.Run(tt.in, func(t *testing.T) {
+			t.Parallel()
+			u, err := url.Parse(tt.in)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := client.apiPath(u); got != tt.want {
+				t.Errorf("apiPath(%q) = %q, want %q", tt.in, got, tt.want)
+			}
+		})
 	}
 }

@@ -529,6 +529,66 @@ func TestRepositoriesService_GetByID(t *testing.T) {
 	})
 }
 
+func TestRepositoriesService_Create_hashAlgorithm(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := CreateRepositoryRequest{Name: "n", HashAlgorithm: new("sha256")}
+
+	mux.HandleFunc("/user/repos", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		testJSONBodyRaw(t, r, `{"name":"n","hash_algorithm":"sha256"}`)
+
+		fmt.Fprint(w, `{"id":1}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Repositories.Create(ctx, "", input)
+	if err != nil {
+		t.Errorf("Repositories.Create returned error: %v", err)
+	}
+
+	want := &Repository{ID: new(int64(1))}
+	if !cmp.Equal(got, want) {
+		t.Errorf("Repositories.Create returned %+v, want %+v", got, want)
+	}
+}
+
+func TestRepositoriesService_GetHashAlgorithm(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/repos/o/r/hash-algorithm", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		fmt.Fprint(w, `{"hash_algorithm":"sha256"}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Repositories.GetHashAlgorithm(ctx, "o", "r")
+	if err != nil {
+		t.Errorf("Repositories.GetHashAlgorithm returned error: %v", err)
+	}
+
+	want := &RepositoryHashAlgorithm{HashAlgorithm: "sha256"}
+	if !cmp.Equal(got, want) {
+		t.Errorf("Repositories.GetHashAlgorithm returned %+v, want %+v", got, want)
+	}
+
+	const methodName = "GetHashAlgorithm"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Repositories.GetHashAlgorithm(ctx, "\n", "\n")
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Repositories.GetHashAlgorithm(ctx, "o", "r")
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
 func TestRepositoriesService_Edit(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
@@ -972,8 +1032,6 @@ func TestRepositoriesService_ListBranches(t *testing.T) {
 
 func TestRepositoriesService_GetBranch(t *testing.T) {
 	t.Parallel()
-	client, mux, _ := setup(t)
-
 	tests := []struct {
 		branch  string
 		urlPath string
@@ -983,41 +1041,45 @@ func TestRepositoriesService_GetBranch(t *testing.T) {
 	}
 
 	for _, test := range tests {
-		mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
-			testMethod(t, r, "GET")
-			fmt.Fprint(w, `{"name":"n", "commit":{"sha":"s","commit":{"message":"m"}}, "protected":true, "protection":{"required_status_checks":{"contexts":["c"]}}}`)
-		})
+		t.Run(test.branch, func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "GET")
+				fmt.Fprint(w, `{"name":"n", "commit":{"sha":"s","commit":{"message":"m"}}, "protected":true, "protection":{"required_status_checks":{"contexts":["c"]}}}`)
+			})
 
-		ctx := t.Context()
-		branch, _, err := client.Repositories.GetBranch(ctx, "o", "r", test.branch, 0)
-		if err != nil {
-			t.Errorf("Repositories.GetBranch returned error: %v", err)
-		}
+			ctx := t.Context()
+			branch, _, err := client.Repositories.GetBranch(ctx, "o", "r", test.branch, 0)
+			if err != nil {
+				t.Errorf("Repositories.GetBranch returned error: %v", err)
+			}
 
-		want := &Branch{
-			Name: new("n"),
-			Commit: &RepositoryCommit{
-				SHA: new("s"),
-				Commit: &Commit{
-					Message: new("m"),
+			want := &Branch{
+				Name: new("n"),
+				Commit: &RepositoryCommit{
+					SHA: new("s"),
+					Commit: &Commit{
+						Message: new("m"),
+					},
 				},
-			},
-			Protected: new(true),
-			Protection: &Protection{
-				RequiredStatusChecks: &RequiredStatusChecks{
-					Contexts: &[]string{"c"},
+				Protected: new(true),
+				Protection: &Protection{
+					RequiredStatusChecks: &RequiredStatusChecks{
+						Contexts: &[]string{"c"},
+					},
 				},
-			},
-		}
+			}
 
-		if !cmp.Equal(branch, want) {
-			t.Errorf("Repositories.GetBranch returned %+v, want %+v", branch, want)
-		}
+			if !cmp.Equal(branch, want) {
+				t.Errorf("Repositories.GetBranch returned %+v, want %+v", branch, want)
+			}
 
-		const methodName = "GetBranch"
-		testBadOptions(t, methodName, func() (err error) {
-			_, _, err = client.Repositories.GetBranch(ctx, "\n", "\n", "\n", 0)
-			return err
+			const methodName = "GetBranch"
+			testBadOptions(t, methodName, func() (err error) {
+				_, _, err = client.Repositories.GetBranch(ctx, "\n", "\n", "\n", 0)
+				return err
+			})
 		})
 	}
 }
@@ -1113,8 +1175,8 @@ func TestRepositoriesService_GetBranch_notFound(t *testing.T) {
 			})
 			ctx := t.Context()
 			_, resp, err := client.Repositories.GetBranch(ctx, "o", "r", test.branch, 1)
-			if err == nil {
-				t.Error("Repositories.GetBranch returned error: nil")
+			if _, ok := errors.AsType[*ErrorResponse](err); !ok {
+				t.Errorf("Repositories.GetBranch returned error %T, want *ErrorResponse", err)
 			}
 			if resp.StatusCode != http.StatusNotFound {
 				t.Errorf("Repositories.GetBranch returned status: %v, want %v", resp.StatusCode, http.StatusNotFound)
@@ -1344,8 +1406,6 @@ func TestRepositoriesService_GetBranchProtection(t *testing.T) {
 
 func TestRepositoriesService_GetBranchProtection_noDismissalRestrictions(t *testing.T) {
 	t.Parallel()
-	client, mux, _ := setup(t)
-
 	tests := []struct {
 		branch               string
 		urlPath              string
@@ -1356,10 +1416,13 @@ func TestRepositoriesService_GetBranchProtection_noDismissalRestrictions(t *test
 	}
 
 	for _, test := range tests {
-		mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
-			testMethod(t, r, "GET")
-			testHeader(t, r, "Accept", mediaTypeRequiredApprovingReviewsPreview)
-			fmt.Fprintf(w, `{
+		t.Run(test.branch, func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "GET")
+				testHeader(t, r, "Accept", mediaTypeRequiredApprovingReviewsPreview)
+				fmt.Fprintf(w, `{
 					"required_status_checks":{
 						"strict":true,
 						"contexts":["continuous-integration"],
@@ -1384,46 +1447,47 @@ func TestRepositoriesService_GetBranchProtection_noDismissalRestrictions(t *test
 							"teams":[{"id":2,"slug":"t"}]
 						}
 					}`, test.enforceAdminsURLPath)
-		})
+			})
 
-		ctx := t.Context()
-		protection, _, err := client.Repositories.GetBranchProtection(ctx, "o", "r", test.branch)
-		if err != nil {
-			t.Errorf("Repositories.GetBranchProtection returned error: %v", err)
-		}
+			ctx := t.Context()
+			protection, _, err := client.Repositories.GetBranchProtection(ctx, "o", "r", test.branch)
+			if err != nil {
+				t.Errorf("Repositories.GetBranchProtection returned error: %v", err)
+			}
 
-		want := &Protection{
-			RequiredStatusChecks: &RequiredStatusChecks{
-				Strict:   true,
-				Contexts: &[]string{"continuous-integration"},
-				Checks: &[]*RequiredStatusCheck{
-					{
-						Context: "continuous-integration",
+			want := &Protection{
+				RequiredStatusChecks: &RequiredStatusChecks{
+					Strict:   true,
+					Contexts: &[]string{"continuous-integration"},
+					Checks: &[]*RequiredStatusCheck{
+						{
+							Context: "continuous-integration",
+						},
 					},
 				},
-			},
-			RequiredPullRequestReviews: &PullRequestReviewsEnforcement{
-				DismissStaleReviews:          true,
-				DismissalRestrictions:        nil,
-				RequireCodeOwnerReviews:      true,
-				RequiredApprovingReviewCount: 1,
-			},
-			EnforceAdmins: &AdminEnforcement{
-				URL:     &test.enforceAdminsURLPath,
-				Enabled: true,
-			},
-			Restrictions: &BranchRestrictions{
-				Users: []*User{
-					{Login: new("u"), ID: new(int64(1))},
+				RequiredPullRequestReviews: &PullRequestReviewsEnforcement{
+					DismissStaleReviews:          true,
+					DismissalRestrictions:        nil,
+					RequireCodeOwnerReviews:      true,
+					RequiredApprovingReviewCount: 1,
 				},
-				Teams: []*Team{
-					{Slug: new("t"), ID: new(int64(2))},
+				EnforceAdmins: &AdminEnforcement{
+					URL:     &test.enforceAdminsURLPath,
+					Enabled: true,
 				},
-			},
-		}
-		if !cmp.Equal(protection, want) {
-			t.Errorf("Repositories.GetBranchProtection returned %+v, want %+v", protection, want)
-		}
+				Restrictions: &BranchRestrictions{
+					Users: []*User{
+						{Login: new("u"), ID: new(int64(1))},
+					},
+					Teams: []*Team{
+						{Slug: new("t"), ID: new(int64(2))},
+					},
+				},
+			}
+			if !cmp.Equal(protection, want) {
+				t.Errorf("Repositories.GetBranchProtection returned %+v, want %+v", protection, want)
+			}
+		})
 	}
 }
 
@@ -2907,8 +2971,8 @@ func TestRepositoriesService_UpdatePullRequestReviewEnforcement(t *testing.T) {
 			t.Parallel()
 			client, mux, _ := setup(t)
 
-			input := &PullRequestReviewsEnforcementUpdate{
-				DismissalRestrictionsRequest: &DismissalRestrictionsRequest{
+			body := UpdatePullRequestReviewEnforcementRequest{
+				DismissalRestrictions: &DismissalRestrictionsRequest{
 					Users: &[]string{"u"},
 					Teams: &[]string{"t"},
 					Apps:  &[]string{"a"},
@@ -2917,7 +2981,7 @@ func TestRepositoriesService_UpdatePullRequestReviewEnforcement(t *testing.T) {
 
 			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
 				testMethod(t, r, "PATCH")
-				testJSONBody(t, r, input)
+				testJSONBodyRaw(t, r, `{"dismissal_restrictions":{"users":["u"],"teams":["t"],"apps":["a"]}}`)
 				testHeader(t, r, "Accept", mediaTypeRequiredApprovingReviewsPreview)
 				fmt.Fprint(w, `{
 					"dismissal_restrictions":{
@@ -2932,7 +2996,7 @@ func TestRepositoriesService_UpdatePullRequestReviewEnforcement(t *testing.T) {
 			})
 
 			ctx := t.Context()
-			enforcement, _, err := client.Repositories.UpdatePullRequestReviewEnforcement(ctx, "o", "r", test.branch, input)
+			enforcement, _, err := client.Repositories.UpdatePullRequestReviewEnforcement(ctx, "o", "r", test.branch, body)
 			if err != nil {
 				t.Errorf("Repositories.UpdatePullRequestReviewEnforcement returned error: %v", err)
 			}
@@ -2959,12 +3023,12 @@ func TestRepositoriesService_UpdatePullRequestReviewEnforcement(t *testing.T) {
 
 			const methodName = "UpdatePullRequestReviewEnforcement"
 			testBadOptions(t, methodName, func() (err error) {
-				_, _, err = client.Repositories.UpdatePullRequestReviewEnforcement(ctx, "\n", "\n", "\n", input)
+				_, _, err = client.Repositories.UpdatePullRequestReviewEnforcement(ctx, "\n", "\n", "\n", body)
 				return err
 			})
 
 			testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-				got, resp, err := client.Repositories.UpdatePullRequestReviewEnforcement(ctx, "o", "r", test.branch, input)
+				got, resp, err := client.Repositories.UpdatePullRequestReviewEnforcement(ctx, "o", "r", test.branch, body)
 				if got != nil {
 					t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 				}

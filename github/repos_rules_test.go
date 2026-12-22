@@ -658,3 +658,85 @@ func TestRepositoriesService_DeleteRuleset(t *testing.T) {
 		return client.Repositories.DeleteRuleset(ctx, "o", "repo", 42)
 	})
 }
+
+func TestRepositoriesService_ListRulesForBranchIter_Reuse(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+	mux.HandleFunc("/repos/o/r/rules/branches/b", func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Query().Get("page") == "3" {
+			w.Header().Set("Link", `<https://api.github.com/?page=4>; rel="next"`)
+		}
+		fmt.Fprint(w, `[{"type":"creation"}]`)
+	})
+
+	opts := &ListOptions{Page: 3}
+	seq := client.Repositories.ListRulesForBranchIter(t.Context(), "o", "r", "b", opts)
+	for pass := range 2 {
+		got := 0
+		for _, err := range seq {
+			if err != nil {
+				t.Fatal(err)
+			}
+			got++
+		}
+		if got != 2 {
+			t.Errorf("pass %v: got %v rules, want 2", pass+1, got)
+		}
+	}
+	if opts.Page != 3 {
+		t.Errorf("opts.Page = %v, want 3", opts.Page)
+	}
+}
+
+func TestRepositoriesService_ListRulesForBranchIter_NewRuleTypes(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+	mux.HandleFunc("/", func(w http.ResponseWriter, _ *http.Request) {
+		fmt.Fprint(w, `[{"type":"code_quality","ruleset_source_type":"Repository","ruleset_source":"o/r","ruleset_id":1,"parameters":{"severity":"errors"}},{"type":"code_coverage","ruleset_source_type":"Repository","ruleset_source":"o/r","ruleset_id":1,"parameters":{"minimum_coverage":80.5}},{"type":"license_compliance_scanning","ruleset_source_type":"Repository","ruleset_source":"o/r","ruleset_id":1}]`)
+	})
+
+	var got []string
+	for rule, err := range client.Repositories.ListRulesForBranchIter(t.Context(), "o", "r", "b", nil) {
+		if err != nil {
+			t.Fatalf("Unexpected error: %v", err)
+		}
+		switch typed := rule.(type) {
+		case *CodeQualityBranchRule:
+			got = append(got, "code_quality")
+		case *CodeCoverageBranchRule:
+			got = append(got, "code_coverage")
+		case *BranchRuleMetadata:
+			got = append(got, "license_compliance_scanning")
+		default:
+			t.Fatalf("ListRulesForBranchIter yielded %T (%v); want a typed branch rule", rule, typed)
+		}
+	}
+	want := []string{"code_quality", "code_coverage", "license_compliance_scanning"}
+	if !cmp.Equal(got, want) {
+		t.Errorf("client.Repositories.ListRulesForBranchIter returned %v; want %v", got, want)
+	}
+}
+
+func TestRepositoriesService_ListRulesForBranchIter_NewRuleTypesEarlyStop(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+	mux.HandleFunc("/", func(w http.ResponseWriter, _ *http.Request) {
+		fmt.Fprint(w, `[{"type":"code_quality","ruleset_source_type":"Repository","ruleset_source":"o/r","ruleset_id":1,"parameters":{"severity":"errors"}},{"type":"code_coverage","ruleset_source_type":"Repository","ruleset_source":"o/r","ruleset_id":1,"parameters":{"minimum_coverage":80.5}},{"type":"license_compliance_scanning","ruleset_source_type":"Repository","ruleset_source":"o/r","ruleset_id":1}]`)
+	})
+
+	for stopAt := 1; stopAt <= 3; stopAt++ {
+		got := 0
+		for _, err := range client.Repositories.ListRulesForBranchIter(t.Context(), "o", "r", "b", nil) {
+			if err != nil {
+				t.Fatalf("Unexpected error: %v", err)
+			}
+			got++
+			if got == stopAt {
+				break
+			}
+		}
+		if got != stopAt {
+			t.Errorf("stopAt %v: got %v rules, want %v", stopAt, got, stopAt)
+		}
+	}
+}

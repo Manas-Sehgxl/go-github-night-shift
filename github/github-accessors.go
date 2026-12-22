@@ -2126,6 +2126,30 @@ func (a *AnalysesListOptions) GetSarifID() string {
 	return *a.SarifID
 }
 
+// GetAnnouncement returns the Announcement field if it's non-nil, zero value otherwise.
+func (a *AnnouncementBanner) GetAnnouncement() string {
+	if a == nil || a.Announcement == nil {
+		return ""
+	}
+	return *a.Announcement
+}
+
+// GetExpiresAt returns the ExpiresAt field if it's non-nil, zero value otherwise.
+func (a *AnnouncementBanner) GetExpiresAt() Timestamp {
+	if a == nil || a.ExpiresAt == nil {
+		return Timestamp{}
+	}
+	return *a.ExpiresAt
+}
+
+// GetUserDismissible returns the UserDismissible field if it's non-nil, zero value otherwise.
+func (a *AnnouncementBanner) GetUserDismissible() bool {
+	if a == nil || a.UserDismissible == nil {
+		return false
+	}
+	return *a.UserDismissible
+}
+
 // GetActions returns the Actions slice if it's non-nil, nil otherwise.
 func (a *APIMeta) GetActions() []string {
 	if a == nil || a.Actions == nil {
@@ -4262,6 +4286,14 @@ func (b *BranchRules) GetBranchNamePattern() []*PatternBranchRule {
 	return b.BranchNamePattern
 }
 
+// GetCodeCoverage returns the CodeCoverage slice if it's non-nil, nil otherwise.
+func (b *BranchRules) GetCodeCoverage() []*CodeCoverageBranchRule {
+	if b == nil || b.CodeCoverage == nil {
+		return nil
+	}
+	return b.CodeCoverage
+}
+
 // GetCodeQuality returns the CodeQuality slice if it's non-nil, nil otherwise.
 func (b *BranchRules) GetCodeQuality() []*CodeQualityBranchRule {
 	if b == nil || b.CodeQuality == nil {
@@ -4340,6 +4372,14 @@ func (b *BranchRules) GetFilePathRestriction() []*FilePathRestrictionBranchRule 
 		return nil
 	}
 	return b.FilePathRestriction
+}
+
+// GetLicenseComplianceScanning returns the LicenseComplianceScanning slice if it's non-nil, nil otherwise.
+func (b *BranchRules) GetLicenseComplianceScanning() []*BranchRuleMetadata {
+	if b == nil || b.LicenseComplianceScanning == nil {
+		return nil
+	}
+	return b.LicenseComplianceScanning
 }
 
 // GetMaxFilePathLength returns the MaxFilePathLength slice if it's non-nil, nil otherwise.
@@ -4532,6 +4572,150 @@ func (b *BypassReviewer) GetSecurityConfigurationID() int64 {
 		return 0
 	}
 	return *b.SecurityConfigurationID
+}
+
+// GetAlertStats returns the AlertStats field.
+func (c *Campaign) GetAlertStats() *CampaignAlertStats {
+	if c == nil {
+		return nil
+	}
+	return c.AlertStats
+}
+
+// GetClosedAt returns the ClosedAt field if it's non-nil, zero value otherwise.
+func (c *Campaign) GetClosedAt() Timestamp {
+	if c == nil || c.ClosedAt == nil {
+		return Timestamp{}
+	}
+	return *c.ClosedAt
+}
+
+// GetContactLink returns the ContactLink field.
+func (c *Campaign) GetContactLink() string {
+	if c == nil {
+		return ""
+	}
+	return c.ContactLink
+}
+
+// GetCreatedAt returns the CreatedAt field.
+func (c *Campaign) GetCreatedAt() Timestamp {
+	if c == nil {
+		return Timestamp{}
+	}
+	return c.CreatedAt
+}
+
+// GetDescription returns the Description field.
+func (c *Campaign) GetDescription() string {
+	if c == nil {
+		return ""
+	}
+	return c.Description
+}
+
+// GetEndsAt returns the EndsAt field.
+func (c *Campaign) GetEndsAt() Timestamp {
+	if c == nil {
+		return Timestamp{}
+	}
+	return c.EndsAt
+}
+
+// GetManagers returns the Managers slice if it's non-nil, nil otherwise.
+func (c *Campaign) GetManagers() []*User {
+	if c == nil || c.Managers == nil {
+		return nil
+	}
+	return c.Managers
+}
+
+// GetName returns the Name field if it's non-nil, zero value otherwise.
+func (c *Campaign) GetName() string {
+	if c == nil || c.Name == nil {
+		return ""
+	}
+	return *c.Name
+}
+
+// GetNumber returns the Number field.
+func (c *Campaign) GetNumber() int64 {
+	if c == nil {
+		return 0
+	}
+	return c.Number
+}
+
+// GetPublishedAt returns the PublishedAt field if it's non-nil, zero value otherwise.
+func (c *Campaign) GetPublishedAt() Timestamp {
+	if c == nil || c.PublishedAt == nil {
+		return Timestamp{}
+	}
+	return *c.PublishedAt
+}
+
+// GetState returns the State field.
+func (c *Campaign) GetState() string {
+	if c == nil {
+		return ""
+	}
+	return c.State
+}
+
+// GetTeamManagers returns the TeamManagers slice if it's non-nil, nil otherwise.
+func (c *Campaign) GetTeamManagers() []*Team {
+	if c == nil || c.TeamManagers == nil {
+		return nil
+	}
+	return c.TeamManagers
+}
+
+// GetUpdatedAt returns the UpdatedAt field.
+func (c *Campaign) GetUpdatedAt() Timestamp {
+	if c == nil {
+		return Timestamp{}
+	}
+	return c.UpdatedAt
+}
+
+// GetClosedCount returns the ClosedCount field.
+func (c *CampaignAlertStats) GetClosedCount() int {
+	if c == nil {
+		return 0
+	}
+	return c.ClosedCount
+}
+
+// GetInProgressCount returns the InProgressCount field.
+func (c *CampaignAlertStats) GetInProgressCount() int {
+	if c == nil {
+		return 0
+	}
+	return c.InProgressCount
+}
+
+// GetOpenCount returns the OpenCount field.
+func (c *CampaignAlertStats) GetOpenCount() int {
+	if c == nil {
+		return 0
+	}
+	return c.OpenCount
+}
+
+// GetAlertNumbers returns the AlertNumbers slice if it's non-nil, nil otherwise.
+func (c *CampaignCodeScanningAlert) GetAlertNumbers() []int64 {
+	if c == nil || c.AlertNumbers == nil {
+		return nil
+	}
+	return c.AlertNumbers
+}
+
+// GetRepositoryID returns the RepositoryID field.
+func (c *CampaignCodeScanningAlert) GetRepositoryID() int64 {
+	if c == nil {
+		return 0
+	}
+	return c.RepositoryID
 }
 
 // GetApp returns the App field.
@@ -5492,6 +5676,14 @@ func (c *ClusterStatusNodeServiceItem) GetStatus() string {
 		return ""
 	}
 	return *c.Status
+}
+
+// GetParameters returns the Parameters field.
+func (c *CodeCoverageBranchRule) GetParameters() CodeCoverageRuleParameters {
+	if c == nil {
+		return CodeCoverageRuleParameters{}
+	}
+	return c.Parameters
 }
 
 // GetMaxCoverageDrop returns the MaxCoverageDrop field if it's non-nil, zero value otherwise.
@@ -12550,6 +12742,70 @@ func (c *CreateAutolinkRequest) GetURLTemplate() string {
 	return c.URLTemplate
 }
 
+// GetCodeScanningAlerts returns the CodeScanningAlerts slice if it's non-nil, nil otherwise.
+func (c *CreateCampaignRequest) GetCodeScanningAlerts() []*CampaignCodeScanningAlert {
+	if c == nil || c.CodeScanningAlerts == nil {
+		return nil
+	}
+	return c.CodeScanningAlerts
+}
+
+// GetContactLink returns the ContactLink field if it's non-nil, zero value otherwise.
+func (c *CreateCampaignRequest) GetContactLink() string {
+	if c == nil || c.ContactLink == nil {
+		return ""
+	}
+	return *c.ContactLink
+}
+
+// GetDescription returns the Description field.
+func (c *CreateCampaignRequest) GetDescription() string {
+	if c == nil {
+		return ""
+	}
+	return c.Description
+}
+
+// GetEndsAt returns the EndsAt field.
+func (c *CreateCampaignRequest) GetEndsAt() Timestamp {
+	if c == nil {
+		return Timestamp{}
+	}
+	return c.EndsAt
+}
+
+// GetGenerateIssues returns the GenerateIssues field if it's non-nil, zero value otherwise.
+func (c *CreateCampaignRequest) GetGenerateIssues() bool {
+	if c == nil || c.GenerateIssues == nil {
+		return false
+	}
+	return *c.GenerateIssues
+}
+
+// GetManagers returns the Managers slice if it's non-nil, nil otherwise.
+func (c *CreateCampaignRequest) GetManagers() []string {
+	if c == nil || c.Managers == nil {
+		return nil
+	}
+	return c.Managers
+}
+
+// GetName returns the Name field.
+func (c *CreateCampaignRequest) GetName() string {
+	if c == nil {
+		return ""
+	}
+	return c.Name
+}
+
+// GetTeamManagers returns the TeamManagers slice if it's non-nil, nil otherwise.
+func (c *CreateCampaignRequest) GetTeamManagers() []string {
+	if c == nil || c.TeamManagers == nil {
+		return nil
+	}
+	return c.TeamManagers
+}
+
 // GetActions returns the Actions slice if it's non-nil, nil otherwise.
 func (c *CreateCheckRunRequest) GetActions() []*CheckRunAction {
 	if c == nil || c.Actions == nil {
@@ -13879,6 +14135,30 @@ func (c *CreatePullRequest) GetTitle() string {
 }
 
 // GetBody returns the Body field.
+func (c *CreatePullRequestArtifactRequest) GetBody() string {
+	if c == nil {
+		return ""
+	}
+	return c.Body
+}
+
+// GetCommitOID returns the CommitOID field if it's non-nil, zero value otherwise.
+func (c *CreatePullRequestArtifactRequest) GetCommitOID() string {
+	if c == nil || c.CommitOID == nil {
+		return ""
+	}
+	return *c.CommitOID
+}
+
+// GetType returns the Type field if it's non-nil, zero value otherwise.
+func (c *CreatePullRequestArtifactRequest) GetType() string {
+	if c == nil || c.Type == nil {
+		return ""
+	}
+	return *c.Type
+}
+
+// GetBody returns the Body field.
 func (c *CreatePullRequestCommentRequest) GetBody() string {
 	if c == nil {
 		return ""
@@ -14140,6 +14420,14 @@ func (c *CreateRepositoryRequest) GetHasDiscussions() bool {
 		return false
 	}
 	return *c.HasDiscussions
+}
+
+// GetHashAlgorithm returns the HashAlgorithm field if it's non-nil, zero value otherwise.
+func (c *CreateRepositoryRequest) GetHashAlgorithm() string {
+	if c == nil || c.HashAlgorithm == nil {
+		return ""
+	}
+	return *c.HashAlgorithm
 }
 
 // GetHasIssues returns the HasIssues field if it's non-nil, zero value otherwise.
@@ -16774,12 +17062,12 @@ func (d *Discussion) GetAnswerChosenAt() Timestamp {
 	return *d.AnswerChosenAt
 }
 
-// GetAnswerChosenBy returns the AnswerChosenBy field if it's non-nil, zero value otherwise.
-func (d *Discussion) GetAnswerChosenBy() string {
-	if d == nil || d.AnswerChosenBy == nil {
-		return ""
+// GetAnswerChosenBy returns the AnswerChosenBy field.
+func (d *Discussion) GetAnswerChosenBy() *User {
+	if d == nil {
+		return nil
 	}
-	return *d.AnswerChosenBy
+	return d.AnswerChosenBy
 }
 
 // GetAnswerHTMLURL returns the AnswerHTMLURL field if it's non-nil, zero value otherwise.
@@ -25470,6 +25758,30 @@ func (l *ListArtifactsOptions) GetName() string {
 	return *l.Name
 }
 
+// GetDirection returns the Direction field.
+func (l *ListCampaignsOptions) GetDirection() string {
+	if l == nil {
+		return ""
+	}
+	return l.Direction
+}
+
+// GetSort returns the Sort field.
+func (l *ListCampaignsOptions) GetSort() string {
+	if l == nil {
+		return ""
+	}
+	return l.Sort
+}
+
+// GetState returns the State field.
+func (l *ListCampaignsOptions) GetState() string {
+	if l == nil {
+		return ""
+	}
+	return l.State
+}
+
 // GetAppID returns the AppID field if it's non-nil, zero value otherwise.
 func (l *ListCheckRunsOptions) GetAppID() int64 {
 	if l == nil || l.AppID == nil {
@@ -34006,6 +34318,182 @@ func (p *PullRequestAddToStackRequest) GetPullRequests() []int {
 	return p.PullRequests
 }
 
+// GetBody returns the Body field.
+func (p *PullRequestArtifact) GetBody() string {
+	if p == nil {
+		return ""
+	}
+	return p.Body
+}
+
+// GetCommitOID returns the CommitOID field if it's non-nil, zero value otherwise.
+func (p *PullRequestArtifact) GetCommitOID() string {
+	if p == nil || p.CommitOID == nil {
+		return ""
+	}
+	return *p.CommitOID
+}
+
+// GetCreatedAt returns the CreatedAt field if it's non-nil, zero value otherwise.
+func (p *PullRequestArtifact) GetCreatedAt() Timestamp {
+	if p == nil || p.CreatedAt == nil {
+		return Timestamp{}
+	}
+	return *p.CreatedAt
+}
+
+// GetCreator returns the Creator field.
+func (p *PullRequestArtifact) GetCreator() PullRequestArtifactActor {
+	if p == nil {
+		return PullRequestArtifactActor{}
+	}
+	return p.Creator
+}
+
+// GetID returns the ID field.
+func (p *PullRequestArtifact) GetID() int64 {
+	if p == nil {
+		return 0
+	}
+	return p.ID
+}
+
+// GetName returns the Name field.
+func (p *PullRequestArtifact) GetName() string {
+	if p == nil {
+		return ""
+	}
+	return p.Name
+}
+
+// GetNumber returns the Number field.
+func (p *PullRequestArtifact) GetNumber() int {
+	if p == nil {
+		return 0
+	}
+	return p.Number
+}
+
+// GetType returns the Type field.
+func (p *PullRequestArtifact) GetType() string {
+	if p == nil {
+		return ""
+	}
+	return p.Type
+}
+
+// GetUpdatedAt returns the UpdatedAt field if it's non-nil, zero value otherwise.
+func (p *PullRequestArtifact) GetUpdatedAt() Timestamp {
+	if p == nil || p.UpdatedAt == nil {
+		return Timestamp{}
+	}
+	return *p.UpdatedAt
+}
+
+// GetUpdatedByActor returns the UpdatedByActor field.
+func (p *PullRequestArtifact) GetUpdatedByActor() *PullRequestArtifactActor {
+	if p == nil {
+		return nil
+	}
+	return p.UpdatedByActor
+}
+
+// GetID returns the ID field.
+func (p *PullRequestArtifactActor) GetID() int64 {
+	if p == nil {
+		return 0
+	}
+	return p.ID
+}
+
+// GetLogin returns the Login field.
+func (p *PullRequestArtifactActor) GetLogin() string {
+	if p == nil {
+		return ""
+	}
+	return p.Login
+}
+
+// GetCommitOID returns the CommitOID field.
+func (p *PullRequestArtifactListOptions) GetCommitOID() string {
+	if p == nil {
+		return ""
+	}
+	return p.CommitOID
+}
+
+// GetActor returns the Actor field.
+func (p *PullRequestArtifactVersion) GetActor() *PullRequestArtifactActor {
+	if p == nil {
+		return nil
+	}
+	return p.Actor
+}
+
+// GetBody returns the Body field.
+func (p *PullRequestArtifactVersion) GetBody() string {
+	if p == nil {
+		return ""
+	}
+	return p.Body
+}
+
+// GetCommitOID returns the CommitOID field if it's non-nil, zero value otherwise.
+func (p *PullRequestArtifactVersion) GetCommitOID() string {
+	if p == nil || p.CommitOID == nil {
+		return ""
+	}
+	return *p.CommitOID
+}
+
+// GetCreatedAt returns the CreatedAt field if it's non-nil, zero value otherwise.
+func (p *PullRequestArtifactVersion) GetCreatedAt() Timestamp {
+	if p == nil || p.CreatedAt == nil {
+		return Timestamp{}
+	}
+	return *p.CreatedAt
+}
+
+// GetName returns the Name field.
+func (p *PullRequestArtifactVersion) GetName() string {
+	if p == nil {
+		return ""
+	}
+	return p.Name
+}
+
+// GetVersion returns the Version field.
+func (p *PullRequestArtifactVersion) GetVersion() int {
+	if p == nil {
+		return 0
+	}
+	return p.Version
+}
+
+// GetArtifact returns the Artifact field.
+func (p *PullRequestArtifactWithVersions) GetArtifact() PullRequestArtifact {
+	if p == nil {
+		return PullRequestArtifact{}
+	}
+	return p.Artifact
+}
+
+// GetHasNextPage returns the HasNextPage field.
+func (p *PullRequestArtifactWithVersions) GetHasNextPage() bool {
+	if p == nil {
+		return false
+	}
+	return p.HasNextPage
+}
+
+// GetVersions returns the Versions slice if it's non-nil, nil otherwise.
+func (p *PullRequestArtifactWithVersions) GetVersions() []*PullRequestArtifactVersion {
+	if p == nil || p.Versions == nil {
+		return nil
+	}
+	return p.Versions
+}
+
 // GetCommitMessage returns the CommitMessage field if it's non-nil, zero value otherwise.
 func (p *PullRequestAutoMerge) GetCommitMessage() string {
 	if p == nil || p.CommitMessage == nil {
@@ -34622,6 +35110,14 @@ func (p *PullRequestListStacksOptions) GetPullRequest() int {
 	return p.PullRequest
 }
 
+// GetBypassRules returns the BypassRules field if it's non-nil, zero value otherwise.
+func (p *PullRequestMergeAsyncDetails) GetBypassRules() bool {
+	if p == nil || p.BypassRules == nil {
+		return false
+	}
+	return *p.BypassRules
+}
+
 // GetExpectedHeadSHA returns the ExpectedHeadSHA field if it's non-nil, zero value otherwise.
 func (p *PullRequestMergeAsyncDetails) GetExpectedHeadSHA() string {
 	if p == nil || p.ExpectedHeadSHA == nil {
@@ -34668,6 +35164,14 @@ func (p *PullRequestMergeAsyncDetails) GetUUID() string {
 		return ""
 	}
 	return *p.UUID
+}
+
+// GetBypassRules returns the BypassRules field if it's non-nil, zero value otherwise.
+func (p *PullRequestMergeAsyncRequest) GetBypassRules() bool {
+	if p == nil || p.BypassRules == nil {
+		return false
+	}
+	return *p.BypassRules
 }
 
 // GetCommitMessage returns the CommitMessage field if it's non-nil, zero value otherwise.
@@ -35128,54 +35632,6 @@ func (p *PullRequestReviewsEnforcementRequest) GetRequiredApprovingReviewCount()
 
 // GetRequireLastPushApproval returns the RequireLastPushApproval field if it's non-nil, zero value otherwise.
 func (p *PullRequestReviewsEnforcementRequest) GetRequireLastPushApproval() bool {
-	if p == nil || p.RequireLastPushApproval == nil {
-		return false
-	}
-	return *p.RequireLastPushApproval
-}
-
-// GetBypassPullRequestAllowancesRequest returns the BypassPullRequestAllowancesRequest field.
-func (p *PullRequestReviewsEnforcementUpdate) GetBypassPullRequestAllowancesRequest() *BypassPullRequestAllowancesRequest {
-	if p == nil {
-		return nil
-	}
-	return p.BypassPullRequestAllowancesRequest
-}
-
-// GetDismissalRestrictionsRequest returns the DismissalRestrictionsRequest field.
-func (p *PullRequestReviewsEnforcementUpdate) GetDismissalRestrictionsRequest() *DismissalRestrictionsRequest {
-	if p == nil {
-		return nil
-	}
-	return p.DismissalRestrictionsRequest
-}
-
-// GetDismissStaleReviews returns the DismissStaleReviews field if it's non-nil, zero value otherwise.
-func (p *PullRequestReviewsEnforcementUpdate) GetDismissStaleReviews() bool {
-	if p == nil || p.DismissStaleReviews == nil {
-		return false
-	}
-	return *p.DismissStaleReviews
-}
-
-// GetRequireCodeOwnerReviews returns the RequireCodeOwnerReviews field if it's non-nil, zero value otherwise.
-func (p *PullRequestReviewsEnforcementUpdate) GetRequireCodeOwnerReviews() bool {
-	if p == nil || p.RequireCodeOwnerReviews == nil {
-		return false
-	}
-	return *p.RequireCodeOwnerReviews
-}
-
-// GetRequiredApprovingReviewCount returns the RequiredApprovingReviewCount field.
-func (p *PullRequestReviewsEnforcementUpdate) GetRequiredApprovingReviewCount() int {
-	if p == nil {
-		return 0
-	}
-	return p.RequiredApprovingReviewCount
-}
-
-// GetRequireLastPushApproval returns the RequireLastPushApproval field if it's non-nil, zero value otherwise.
-func (p *PullRequestReviewsEnforcementUpdate) GetRequireLastPushApproval() bool {
 	if p == nil || p.RequireLastPushApproval == nil {
 		return false
 	}
@@ -39030,6 +39486,14 @@ func (r *RepositoryEvent) GetSender() *User {
 	return r.Sender
 }
 
+// GetHashAlgorithm returns the HashAlgorithm field.
+func (r *RepositoryHashAlgorithm) GetHashAlgorithm() string {
+	if r == nil {
+		return ""
+	}
+	return r.HashAlgorithm
+}
+
 // GetOrg returns the Org field.
 func (r *RepositoryImportEvent) GetOrg() *Organization {
 	if r == nil {
@@ -39380,6 +39844,46 @@ func (r *RepositoryListRulesetsOptions) GetIncludesParents() bool {
 		return false
 	}
 	return *r.IncludesParents
+}
+
+// GetActorName returns the ActorName field.
+func (r *RepositoryListRuleSuitesOptions) GetActorName() string {
+	if r == nil {
+		return ""
+	}
+	return r.ActorName
+}
+
+// GetEvaluateStatus returns the EvaluateStatus field.
+func (r *RepositoryListRuleSuitesOptions) GetEvaluateStatus() string {
+	if r == nil {
+		return ""
+	}
+	return r.EvaluateStatus
+}
+
+// GetRef returns the Ref field.
+func (r *RepositoryListRuleSuitesOptions) GetRef() string {
+	if r == nil {
+		return ""
+	}
+	return r.Ref
+}
+
+// GetRuleSuiteResult returns the RuleSuiteResult field.
+func (r *RepositoryListRuleSuitesOptions) GetRuleSuiteResult() string {
+	if r == nil {
+		return ""
+	}
+	return r.RuleSuiteResult
+}
+
+// GetTimePeriod returns the TimePeriod field.
+func (r *RepositoryListRuleSuitesOptions) GetTimePeriod() string {
+	if r == nil {
+		return ""
+	}
+	return r.TimePeriod
 }
 
 // GetBase returns the Base field.
@@ -40316,6 +40820,14 @@ func (r *RepositoryRulesetRules) GetFilePathRestriction() *FilePathRestrictionRu
 		return nil
 	}
 	return r.FilePathRestriction
+}
+
+// GetLicenseComplianceScanning returns the LicenseComplianceScanning field.
+func (r *RepositoryRulesetRules) GetLicenseComplianceScanning() *EmptyRuleParameters {
+	if r == nil {
+		return nil
+	}
+	return r.LicenseComplianceScanning
 }
 
 // GetMaxFilePathLength returns the MaxFilePathLength field.
@@ -47158,6 +47670,30 @@ func (u *UpdateActionsPolicyRequest) GetRules() []*ActionsPolicyRule {
 	return u.Rules
 }
 
+// GetAnnouncement returns the Announcement field.
+func (u *UpdateAnnouncementBannerRequest) GetAnnouncement() string {
+	if u == nil {
+		return ""
+	}
+	return u.Announcement
+}
+
+// GetExpiresAt returns the ExpiresAt field if it's non-nil, zero value otherwise.
+func (u *UpdateAnnouncementBannerRequest) GetExpiresAt() Timestamp {
+	if u == nil || u.ExpiresAt == nil {
+		return Timestamp{}
+	}
+	return *u.ExpiresAt
+}
+
+// GetUserDismissible returns the UserDismissible field if it's non-nil, zero value otherwise.
+func (u *UpdateAnnouncementBannerRequest) GetUserDismissible() bool {
+	if u == nil || u.UserDismissible == nil {
+		return false
+	}
+	return *u.UserDismissible
+}
+
 // GetRepositories returns the Repositories slice if it's non-nil, nil otherwise.
 func (u *UpdateAppInstallationRepositoriesRequest) GetRepositories() []string {
 	if u == nil || u.Repositories == nil {
@@ -47220,6 +47756,62 @@ func (u *UpdateBranchRule) GetParameters() UpdateRuleParameters {
 		return UpdateRuleParameters{}
 	}
 	return u.Parameters
+}
+
+// GetContactLink returns the ContactLink field if it's non-nil, zero value otherwise.
+func (u *UpdateCampaignRequest) GetContactLink() string {
+	if u == nil || u.ContactLink == nil {
+		return ""
+	}
+	return *u.ContactLink
+}
+
+// GetDescription returns the Description field if it's non-nil, zero value otherwise.
+func (u *UpdateCampaignRequest) GetDescription() string {
+	if u == nil || u.Description == nil {
+		return ""
+	}
+	return *u.Description
+}
+
+// GetEndsAt returns the EndsAt field if it's non-nil, zero value otherwise.
+func (u *UpdateCampaignRequest) GetEndsAt() Timestamp {
+	if u == nil || u.EndsAt == nil {
+		return Timestamp{}
+	}
+	return *u.EndsAt
+}
+
+// GetManagers returns the Managers slice if it's non-nil, nil otherwise.
+func (u *UpdateCampaignRequest) GetManagers() []string {
+	if u == nil || u.Managers == nil {
+		return nil
+	}
+	return u.Managers
+}
+
+// GetName returns the Name field if it's non-nil, zero value otherwise.
+func (u *UpdateCampaignRequest) GetName() string {
+	if u == nil || u.Name == nil {
+		return ""
+	}
+	return *u.Name
+}
+
+// GetState returns the State field if it's non-nil, zero value otherwise.
+func (u *UpdateCampaignRequest) GetState() string {
+	if u == nil || u.State == nil {
+		return ""
+	}
+	return *u.State
+}
+
+// GetTeamManagers returns the TeamManagers slice if it's non-nil, nil otherwise.
+func (u *UpdateCampaignRequest) GetTeamManagers() []string {
+	if u == nil || u.TeamManagers == nil {
+		return nil
+	}
+	return u.TeamManagers
 }
 
 // GetActions returns the Actions slice if it's non-nil, nil otherwise.
@@ -48222,6 +48814,22 @@ func (u *UpdateProvisionedOrgMembershipRequest) GetUserName() string {
 	return u.UserName
 }
 
+// GetBody returns the Body field if it's non-nil, zero value otherwise.
+func (u *UpdatePullRequestArtifactRequest) GetBody() string {
+	if u == nil || u.Body == nil {
+		return ""
+	}
+	return *u.Body
+}
+
+// GetCommitOID returns the CommitOID field if it's non-nil, zero value otherwise.
+func (u *UpdatePullRequestArtifactRequest) GetCommitOID() string {
+	if u == nil || u.CommitOID == nil {
+		return ""
+	}
+	return *u.CommitOID
+}
+
 // GetExpectedHeadSHA returns the ExpectedHeadSHA field if it's non-nil, zero value otherwise.
 func (u *UpdatePullRequestBranchRequest) GetExpectedHeadSHA() string {
 	if u == nil || u.ExpectedHeadSHA == nil {
@@ -48236,6 +48844,54 @@ func (u *UpdatePullRequestCommentRequest) GetBody() string {
 		return ""
 	}
 	return u.Body
+}
+
+// GetBypassPullRequestAllowances returns the BypassPullRequestAllowances field.
+func (u *UpdatePullRequestReviewEnforcementRequest) GetBypassPullRequestAllowances() *BypassPullRequestAllowancesRequest {
+	if u == nil {
+		return nil
+	}
+	return u.BypassPullRequestAllowances
+}
+
+// GetDismissalRestrictions returns the DismissalRestrictions field.
+func (u *UpdatePullRequestReviewEnforcementRequest) GetDismissalRestrictions() *DismissalRestrictionsRequest {
+	if u == nil {
+		return nil
+	}
+	return u.DismissalRestrictions
+}
+
+// GetDismissStaleReviews returns the DismissStaleReviews field if it's non-nil, zero value otherwise.
+func (u *UpdatePullRequestReviewEnforcementRequest) GetDismissStaleReviews() bool {
+	if u == nil || u.DismissStaleReviews == nil {
+		return false
+	}
+	return *u.DismissStaleReviews
+}
+
+// GetRequireCodeOwnerReviews returns the RequireCodeOwnerReviews field if it's non-nil, zero value otherwise.
+func (u *UpdatePullRequestReviewEnforcementRequest) GetRequireCodeOwnerReviews() bool {
+	if u == nil || u.RequireCodeOwnerReviews == nil {
+		return false
+	}
+	return *u.RequireCodeOwnerReviews
+}
+
+// GetRequiredApprovingReviewCount returns the RequiredApprovingReviewCount field if it's non-nil, zero value otherwise.
+func (u *UpdatePullRequestReviewEnforcementRequest) GetRequiredApprovingReviewCount() int {
+	if u == nil || u.RequiredApprovingReviewCount == nil {
+		return 0
+	}
+	return *u.RequiredApprovingReviewCount
+}
+
+// GetRequireLastPushApproval returns the RequireLastPushApproval field if it's non-nil, zero value otherwise.
+func (u *UpdatePullRequestReviewEnforcementRequest) GetRequireLastPushApproval() bool {
+	if u == nil || u.RequireLastPushApproval == nil {
+		return false
+	}
+	return *u.RequireLastPushApproval
 }
 
 // GetForce returns the Force field if it's non-nil, zero value otherwise.
