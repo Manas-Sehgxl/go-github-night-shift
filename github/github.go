@@ -569,8 +569,8 @@ func WithDisableRateLimitCheck() ClientOptionsFunc {
 
 // WithRateLimitRedirectionalEndpoints returns a ClientOptionsFunc that
 // configures the Client to respect rate limit headers on endpoints that
-// return 302 redirection to artifacts. If not set, the client will not
-// respect rate limit headers on these endpoints.
+// return 302 redirection to artifacts, and on [RepositoriesService.GetBranch].
+// If not set, the client will not respect rate limit headers on these endpoints.
 func WithRateLimitRedirectionalEndpoints() ClientOptionsFunc {
 	return func(o *clientOptions) error {
 		o.rateLimitRedirectionalEndpoints = true
